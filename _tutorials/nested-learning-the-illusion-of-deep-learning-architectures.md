@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Nested Learning: The Illusion of Deep Learning Architectures"
-description: "打破深度学习“幻觉”：哥大&谷歌提出Nested Learning，重构大模型记忆与进化。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "打破深度学习“幻觉”：哥大&谷歌提出Nested Learning，重构大模型记忆与进化。无论我们在对话框中输入多少新知识，一旦窗口关闭或上下文溢出，这些模型就会瞬间“失忆”，永远活在“永远崭新的当下”。"
 topics:
   - "基础模型"
 related_tutorials:

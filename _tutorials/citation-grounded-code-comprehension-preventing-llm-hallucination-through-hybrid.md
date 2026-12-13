@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Citation-Grounded Code Comprehension: Preventing LLM Hallucination Through Hybrid Retrieval and Graph-Augmented Context"
-description: "告别代码幻觉：混合检索+图增强，实现92%引用准确率与零错误。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "告别代码幻觉：混合检索+图增强，实现92%引用准确率与零错误。为了解决这个问题，来自奥本大学的研究团队提出了一种全新的基于引用的代码理解（Citation-Grounded Code Comprehension）框架。"
 topics:
   - "RAG"
   - "AI安全"

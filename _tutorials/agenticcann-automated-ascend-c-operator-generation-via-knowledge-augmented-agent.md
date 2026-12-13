@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AgenticCANN：攻破昇腾算子冷启动瓶颈，推理提速达6.65倍"
-description: "来自香港城市大学与香港宇唯科技的研究团队近日提出了 AgenticCANN 框架。这项工作并非简单地将提示工程搬运到国产硬件上，而是直击非 CUDA 架构低语料环境下的核心症结。"
+description: "在大模型基础设施的底层软件栈中，高性能算子（Kernel）通常被视作决定推理吞吐与延迟的“最后一公里”。长久以来，利用大语言模型自动编写与优化算子（如基于 CUDA 的 KernelBench、EvoEngineer 等工作）取得了一定进展。"
 arxiv_id: "2607.26661"
 paper_published: "2026-07-29"
 published_at: "2026-09-16T13:15:08.728194+08:00"

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Towards Automated Kernel Generation in the Era of LLMs"
-description: "告别手写CUDA噩梦：LLM+Agent自动生成高性能Kernel技术全景。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "告别手写CUDA噩梦：LLM+Agent自动生成高性能Kernel技术全景。在当今的AI大模型时代，算力就是黄金。但你是否知道，昂贵的GPU集群往往并没有被“吃干抹净”？现代AI系统的性能瓶颈，很大程度上不再取决于硬件的峰值算力，而在于底层的算子（Kernel）质量。"
 topics:
   - "AI工程"
 related_tutorials:

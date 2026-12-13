@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Latent learning: episodic memory complements parametric learning by enabling flexible reuse of experiences"
-description: "本文的核心论点建立在对认知科学概念的借鉴和对机器学习泛化能力的重新审视之上。以下是理解本文至关重要的核心概念。"
+description: "本文认为当前AI系统的一个核心泛化缺陷是无法进行“潜在学习”（即学习与当前任务无关但可能对未来有用的信息），并证明了通过模拟情景记忆的检索机制可以弥补这一缺陷，使模型能更灵活地重用过往经验。本文的核心论点建立在对认知科学概念的借鉴和对机器学习泛化能力的重新审视之上。"
 topics:
   - "知识系统"
 related_tutorials:

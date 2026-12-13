@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Paper2Agent: Reimagining Research Papers As Interactive and Reliable AI Agents"
-description: "本文提出了 Paper2Agent，一个自动化框架，它能将研究论文及其代码库转化为交互式、可靠的AI智能体，让用户能通过自然语言使用论文中的方法，从而加速科学知识的传播和应用。"
+description: "本文提出了 Paper2Agent，一个自动化框架，它能将研究论文及其代码库转化为交互式、可靠的AI智能体，让用户能通过自然语言使用论文中的方法，从而加速科学知识的传播和应用。本文主要建立在一个现有协议之上，并围绕它构建了新的概念：。"
 topics:
   - "AI Agent"
 related_tutorials:
@@ -9,6 +9,7 @@ related_tutorials:
   - "process-supervised-reinforcement-learning-for-interactive-multimodal-tool-use-ag"
   - "how-far-are-we-from-genuinely-useful-deep-research-agents"
   - "failure-makes-the-agent-stronger-enhancing-accuracy-through-structured-reflectio"
+seo_title: "Paper2Agent论文解读：把科研论文与代码库自动转化为交互式AI智能体"
 ---
 
 

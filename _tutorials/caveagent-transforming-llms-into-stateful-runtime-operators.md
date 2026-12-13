@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "CaveAgent: Transforming LLMs into Stateful Runtime Operators"
-description: "告别上下文遗忘！CaveAgent引入“双流架构”，数据密集任务Token暴降59%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "告别上下文遗忘！CaveAgent引入“双流架构”，数据密集任务Token暴降59%。本文要介绍的 CaveAgent 正是这样一个颠覆性的框架。它将LLM从单纯的“文本生成器”升级为“有状态的运行时操作员”。"
 topics:
   - "基础模型"
 related_tutorials:

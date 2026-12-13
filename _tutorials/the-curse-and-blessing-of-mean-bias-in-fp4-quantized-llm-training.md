@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "The Curse and Blessing of Mean Bias in FP4-Quantized LLM Training"
-description: "FP4训练的诅咒与祝福：简单“减均值”，性能直追BF16。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "FP4训练的诅咒与祝福：简单“减均值”，性能直追BF16。过去，研究者们认为问题出在模型激活值的“尖峰”上，并试图用奇异值分解（SVD）等复杂且昂贵的“屠龙之术”来驯服它。更妙的是，这个发现不仅揭示了问题的根源（诅咒），更带来了一个异常简单的解决方案（祝福）。"
 topics:
   - "模型训练"
 related_tutorials:

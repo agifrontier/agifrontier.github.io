@@ -9,6 +9,7 @@ related_tutorials:
   - "deepseek-v3-technical-report"
   - "gpt-4-technical-report"
   - "hunyuanvideo-15-technical-report"
+seo_title: "Tongyi DeepResearch技术报告解读：开源深度研究智能体两阶段训练框架"
 ---
 
 

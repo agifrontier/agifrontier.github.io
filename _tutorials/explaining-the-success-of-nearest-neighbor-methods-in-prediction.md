@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Explaining the Success of Nearest Neighbor Methods in Prediction"
-description: "解释预测中最近邻方法的成功。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "最近邻 (Nearest Neighbor, NN) 方法是一种历史悠久且至今仍广受欢迎的预测技术，其核心思想是“相似的事物可能具有相似的属性”。本文旨在解释最近邻方法在理论和实践中取得成功的原因。"
 topics:
   - "基础模型"
 related_tutorials:

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "MIND：不靠LLM重复审计，信息瓶颈降噪将Agent记忆注入削减55%"
-description: "针对这种“重型审计太慢、轻量模型太噪”的矛盾，最新的研究提出了一种名为 MIND （Memory Intent-Aware Neural Denoising）的防御框架。"
+description: "赋予大语言模型长期记忆能力，是让智能体（Agent）胜任软件工程、深度研究和复杂工作流的关键一步。无论采用向量数据库做语义检索，还是通过多轮交互动态沉淀经验，外部记忆模块都为智能体突破上下文窗口限制提供了底层支撑。"
 arxiv_id: "2607.28103"
 paper_published: "2026-07-30"
 published_at: "2026-10-02T13:15:07.788891+08:00"

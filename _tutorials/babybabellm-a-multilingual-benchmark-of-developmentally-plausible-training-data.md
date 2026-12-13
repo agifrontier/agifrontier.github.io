@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "BabyBabelLM: A Multilingual Benchmark of Developmentally Plausible Training Data"
-description: "本文提出了 BabyBabelLM，一个包含45种语言、模拟人类语言习得环境的多语言基准，旨在推动语言模型在数据效率和认知合理性方面的跨语言研究。"
+description: "本文提出了 BabyBabelLM，一个包含45种语言、模拟人类语言习得环境的多语言基准，旨在推动语言模型在数据效率和认知合理性方面的跨语言研究。本文提出或沿用了以下几个关键概念：这包括优先选择儿童导向语音（CDS）、教育材料、儿童读物等，并特意排除了合成数据。"
 topics:
   - "AI评测"
   - "模型训练"

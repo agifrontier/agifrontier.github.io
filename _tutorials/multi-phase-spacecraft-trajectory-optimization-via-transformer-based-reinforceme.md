@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Multi-Phase Spacecraft Trajectory Optimization via Transformer-Based Reinforcement Learning"
-description: "MIT新突破：Transformer实现火箭全程自主驾驶，成本仅高出最优解3%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "MIT新突破：Transformer实现火箭全程自主驾驶，成本仅高出最优解3%。现在，来自麻省理工学院（MIT）的一项研究，让Transformer化身“全能舵手”，仅用一个AI模型就搞定了从地面到太空的全程轨迹优化。"
 topics:
   - "强化学习"
   - "模型优化"

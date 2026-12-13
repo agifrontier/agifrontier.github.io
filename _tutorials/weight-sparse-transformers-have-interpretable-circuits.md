@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Weight-sparse transformers have interpretable circuits"
-description: "OpenAI重磅发现：让Transformer“瘦身”99.9%，电路可解释性暴增16倍！。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "OpenAI重磅发现：让Transformer“瘦身”99.9%，电路可解释性暴增16倍！大语言模型（LLM）的能力日益强大，但其内部工作机制却像一个难以捉摸的“黑箱”，这让无数研究者头疼不已。我们真的能彻底理解Transformer内部的算法吗？"
 topics:
   - "模型优化"
 related_tutorials:

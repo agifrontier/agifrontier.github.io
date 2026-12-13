@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "21款博弈测出LLM社交短板！CMU提SPaRTan免微调自进化战术"
-description: "为了打破这种主观评测与单一场景的局限，卡耐基梅隆大学（CMU）的研究团队提出了一套完整的评估基准与无须微调的自优化框架： Social Gym 与 SPaRTan 。"
+description: "在数学证明或代码生成任务中，评测往往拥有绝对客观的真值；但在社交互动中，既没有单步标准答案，也不存在非黑即白的逻辑判断。长期以来，学界评估大模型社交能力要么依赖静态的心理理论（Theory of Mind）问卷，要么退回到“以模型评判模型（LLM-as-judge）”的互动评分中。"
 arxiv_id: "2608.09128"
 paper_published: "2026-08-10"
 published_at: "2026-10-04T13:15:08.348415+08:00"

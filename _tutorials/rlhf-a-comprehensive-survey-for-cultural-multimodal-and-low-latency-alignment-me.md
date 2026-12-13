@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "RLHF: A comprehensive Survey for Cultural, Multimodal and Low Latency Alignment Methods"
-description: "RLHF: A comprehensive Survey for Cultural, Multimodal and Low Latency Alignment Methods。"
+description: "它将大型语言模型 (Large Language Models, LLMs) 从简单的文本生成器转变为能够交互的、有帮助的助手。然而，这种“一刀切”的对齐策略也暴露了其局限性，尤其是在多模态对齐、文化公平性和低延迟优化等方面。"
 topics:
   - "多模态&视觉"
   - "AI安全"

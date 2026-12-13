@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "ActFovea：无需重训VLA！视动一致性守卫让受扰成功率从49%回弹至90%"
-description: "针对这一核心瓶颈，最新研究提出了 ActFovea 。这是一个完全即插即用（Plug-and-play）、无需重新训练或微调底层 VLA 模型的运行时安全守卫框架。"
+description: "在具身智能领域，基于视觉-语言-动作（Vision-Language-Action, VLA）的大模型正成为通用机器人操控的核心方案。从 RT-2、OpenVLA 到采用流匹配（Flow Matching）的 \\pi_0，策略模型直接根据环境图像与自然语言指令输出连续控制指令。"
 arxiv_id: "2607.29169"
 paper_published: "2026-07-31"
 published_at: "2026-10-02T13:15:07.788891+08:00"

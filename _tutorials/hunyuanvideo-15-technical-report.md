@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "HunyuanVideo 1.5 Technical Report"
-description: "83亿参数新SOTA！混元Video 1.5开源，推理加速87%，RTX 4090轻松跑。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "83亿参数新SOTA！混元Video 1.5开源，推理加速87%，RTX 4090轻松跑。当Kling、Veo、Sora等闭源模型不断刷新视频生成的上限时，开源社区却在性能与效率的平衡木上艰难前行。"
 topics:
   - "基础模型"
 related_tutorials:
@@ -9,6 +9,7 @@ related_tutorials:
   - "gpt-4-technical-report"
   - "kling-omni-technical-report"
   - "mimo-v2-flash-technical-report"
+seo_title: "混元HunyuanVideo 1.5解读：8.3B开源视频生成架构与消费级GPU推理优化"
 ---
 
 ## 83亿参数新SOTA！混元Video 1.5开源，推理加速87%，RTX 4090轻松跑

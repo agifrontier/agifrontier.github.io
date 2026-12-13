@@ -3,7 +3,7 @@ layout: default
 permalink: /
 title: 首页
 seo_title: AI前沿分享：AI论文解读与前沿技术指南
-description: 聚合大模型、AI Agent、RAG、推理优化、多模态与具身智能论文解读，提炼核心方法、实验结果与工程实践启示。
+description: 聚合大模型、AI Agent、RAG、推理优化、强化学习、多模态与具身智能等前沿AI论文深度解读，系统提炼核心方法、实验结论、适用边界与工程落地实践启示。
 nav: true
 nav_order: 1
 wide: true

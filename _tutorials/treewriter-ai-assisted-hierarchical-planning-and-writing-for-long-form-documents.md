@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "TreeWriter: AI-Assisted Hierarchical Planning and Writing for Long-Form Documents"
-description: "TreeWriter来了：打破线性束缚，用“树状结构”让AI长文写作更可控。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "TreeWriter来了：打破线性束缚，用“树状结构”让AI长文写作更可控。来自多伦多大学、英伟达（NVIDIA）等机构的研究团队给出了答案。他们推出了一款名为 TreeWriter 的新型写作系统，通过将文档建模为“树状结构”，并深度集成AI代理，完美解决了长文档写作中的结构混乱和上下文丢失问题。"
 topics:
   - "推理"
 related_tutorials:

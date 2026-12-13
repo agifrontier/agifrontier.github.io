@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Dual LoRA: Enhancing LoRA with Magnitude and Direction Updates"
-description: "AMD力作Dual LoRA：性能最高提升1.8%！将参数更新分解为“幅值”与“方向”。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "AMD力作Dual LoRA：性能最高提升1.8%！将参数更新分解为“幅值”与“方向”。现在，来自AMD的研究团队给出了一个全新的答案，并带来了一个优雅而强大的解决方案——Dual LoRA。它的核心假设是：模型在适应下游任务时，参数的改变量是“低秩”的。"
 topics:
   - "模型训练"
 related_tutorials:

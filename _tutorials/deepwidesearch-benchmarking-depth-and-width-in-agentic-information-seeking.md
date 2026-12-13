@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "DeepWideSearch: Benchmarking Depth and Width in Agentic Information Seeking"
-description: "现有用于评估智能体的基准测试主要沿着两个维度发展：搜索宽度与搜索深度。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "本文提出了首个专为评估智能体（agent）信息搜寻中“深度”（多跳推理）与“宽度”（规模化信息收集）结合能力的基准测试——DeepWideSearch，并揭示了即便是最先进的智能体在该任务上的成功率也极低，暴露出当前智能体架构的根本性局限。"
 topics:
   - "AI Agent"
 related_tutorials:

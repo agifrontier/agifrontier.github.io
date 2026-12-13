@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Empowering Real-World: A Survey on the Technology, Practice, and Evaluation of LLM-driven Industry Agents"
-description: "好的，我已判断这是一篇 [综述] 论文。我将严格遵循综述报告的模板，以原文结构为基础，重点剖析其提出的分类体系，并提炼核心内容。"
+description: "本文系统性地回顾了基于大型语言模型（LLM）的行业智能体 (Industry Agents) 的技术、应用和评估方法，旨在为理解和构建下一代行业智能体提供清晰的路线图和理论基础。近年来，基于LLM的通用智能体在处理开放域复杂任务上取得了显著进展。"
 topics:
   - "AI Agent"
   - "AI评测"

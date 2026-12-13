@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Scaling Environments for LLM Agents in the Era of Learning from Interaction: A Survey"
-description: "Agent智能进化论：阿里港科大万字综述，揭秘GEF三步循环。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "Agent智能进化论：阿里港科大万字综述，揭秘GEF三步循环。大模型Agent正以前所未有的速度发展，但一个巨大的瓶颈也随之浮现：静态数据集已经喂不饱它们了！依赖人工标注、知识水平受限于人类的数据集，不仅成本高昂，更缺乏真实世界的动态性。"
 topics:
   - "AI Agent"
 related_tutorials:

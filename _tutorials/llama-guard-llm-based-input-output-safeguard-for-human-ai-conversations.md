@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations"
-description: "本文提出 Llama Guard，一个基于 Llama2-7b 的开源模型，通过将其构建为一种遵循指令的分类器，为人类与AI的对话提供可定制的、高效的输入-输出内容安全防护。"
+description: "本文提出 Llama Guard，一个基于 Llama2-7b 的开源模型，通过将其构建为一种遵循指令的分类器，为人类与AI的对话提供可定制的、高效的输入-输出内容安全防护。本文提出了一套用于评估对话安全的风险分类体系，并基于此构建了 Llama Guard。"
 topics:
   - "基础模型"
 related_tutorials:

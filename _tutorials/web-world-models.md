@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Web World Models"
-description: "Web World Model：用普通代码构建“物理法则”，让LLM只负责“想象”。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "Web World Model：用普通代码构建“物理法则”，让LLM只负责“想象”。如果说传统的Web应用像是在逛博物馆（只能看固定的展品），而完全生成的AI世界像是在做梦（光怪陆离但容易失控），那么今天介绍的这项研究，就是试图在“现实”与“梦境”之间搭建一座桥梁。"
 topics:
   - "基础模型"
 related_tutorials:

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Beyond Two-Stage Training: Cooperative SFT and RL for LLM Reasoning"
-description: "本文的核心是提出了一种新的训练框架，其关键概念根植于双层优化理论。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "本文提出了一种名为 BRIDGE 的新型训练框架，它通过双层优化 (bilevel optimization) 将监督微调 (SFT) 和强化学习 (RL) 紧密结合，从而超越传统的两阶段训练范式，更高效、更有效地提升大语言模型的推理能力。"
 topics:
   - "推理"
   - "模型训练"

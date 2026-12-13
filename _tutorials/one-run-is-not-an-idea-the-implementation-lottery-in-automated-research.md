@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "CMU揭示AI科研“实现抽签”：换套实现代码，43.6%最佳想法直接反转"
-description: "从提出假设、编写实验代码到跑出基准测试分数，像 The AI Scientist、Agent Laboratory 等自动化科研系统正试图将科研探索闭环全部交给智能体。"
+description: "从提出假设、编写实验代码到跑出基准测试分数，像 The AI Scientist、Agent Laboratory 等自动化科研系统正试图将科研探索闭环全部交给智能体。然而，一个科学想法在被翻译成可执行代码时，存在大量的自由度——比如超参数设定、验证集划分比例、库函数接口选择等。"
 arxiv_id: "2607.26587"
 paper_published: "2026-07-29"
 published_at: "2026-10-02T13:15:07.788891+08:00"

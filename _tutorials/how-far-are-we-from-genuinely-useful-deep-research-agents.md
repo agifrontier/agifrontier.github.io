@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "How Far Are We from Genuinely Useful Deep Research Agents?"
-description: "千份报告揭示AI研究助手致命弱点：OPPO发布FINDER基准与DEFT分类法。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "千份报告揭示AI研究助手致命弱点：OPPO发布FINDER基准与DEFT分类法。AI研究助手（Deep Research Agents, DRA）正火，号称能自动检索、分析并撰写出分析师级别的深度报告。"
 topics:
   - "AI Agent"
 related_tutorials:

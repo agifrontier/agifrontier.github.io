@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI4X Roadmap: Artificial Intelligence for the advancement of scientific pursuit and its future directions"
-description: "诺奖得主领衔！AI4X路线图发布：AI如何重塑8大前沿科学的未来？。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "诺奖得主领衔！AI4X路线图发布：AI如何重塑8大前沿科学的未来？最近，一篇名为《AI4X Roadmap》的重磅综述在科学界引起了广泛关注。它系统性地描绘了AI在生物、化学、气候、数学、材料、物理等8大核心科学领域的现状、挑战与未来方向。"
 topics:
   - "行业应用"
 related_tutorials:

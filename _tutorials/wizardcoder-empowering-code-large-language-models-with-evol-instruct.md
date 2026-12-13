@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "WizardCoder: Empowering Code Large Language Models with Evol-Instruct"
-description: "本文提出了一种名为 的方法，通过自动进化和增强编程指令的复杂性，来精调（fine-tune）代码大语言模型，从而创造出在多个基准测试中性能卓越的 模型系列。"
+description: "本文提出了一种名为 的方法，通过自动进化和增强编程指令的复杂性，来精调（fine-tune）代码大语言模型，从而创造出在多个基准测试中性能卓越的 模型系列。本文的核心是围绕 这一新方法展开的，并由此产生了 模型。"
 topics:
   - "基础模型"
 related_tutorials:

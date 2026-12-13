@@ -9,6 +9,7 @@ related_tutorials:
   - "cogflow-bridging-perception-and-reasoning-through-knowledge-internalization-for-"
   - "the-reasoning-creativity-trade-off-toward-creativity-driven-problem-solving"
   - "loong-synthesize-long-chain-of-thoughts-at-scale-through-verifiers"
+seo_title: "Tree of Thoughts思维树论文解读：前瞻搜索与回溯提升大模型复杂推理"
 ---
 
 

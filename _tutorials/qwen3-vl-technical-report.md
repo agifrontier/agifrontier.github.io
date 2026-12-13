@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Qwen3-VL Technical Report"
-description: "Qwen3-VL重磅发布：256K上下文，三大架构升级打造全能多模态。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "Qwen3-VL重磅发布：256K上下文，三大架构升级打造全能多模态。多模态大模型早已不是“看图说话”那么简单了。如今，它们必须能消化长篇图文报告，理解视频内容，甚至完成复杂的数理推理。就在最近，Qwen系列迎来了迄今最强的多模态模型——Qwen3-VL。"
 topics:
   - "基础模型"
 related_tutorials:
@@ -9,6 +9,7 @@ related_tutorials:
   - "gpt-4-technical-report"
   - "hunyuanvideo-15-technical-report"
   - "kling-omni-technical-report"
+seo_title: "Qwen3-VL技术报告解读：256K上下文与交错MRoPE多模态架构升级"
 ---
 
 ## Qwen3-VL重磅发布：256K上下文，三大架构升级打造全能多模态

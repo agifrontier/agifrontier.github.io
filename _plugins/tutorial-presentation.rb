@@ -77,6 +77,35 @@ module Jekyll
       anchor&.add_next_sibling(Nokogiri::HTML::DocumentFragment.parse(information.to_s))
       fragment.to_html
     end
+
+    def with_promo_tldr(html, promo_html)
+      return html.to_s if promo_html.to_s.strip.empty?
+
+      fragment = Nokogiri::HTML::DocumentFragment.parse(html.to_s)
+      return fragment.to_html if fragment.at_css('.kb-promo-tldr')
+
+      tldr_heading = fragment.css('h2, h3').find do |node|
+        node.text.strip.match?(/\A(?:TL;?DR|核心结论|一句话总结)\b/i)
+      end
+
+      anchor = nil
+      if tldr_heading
+        cursor = tldr_heading.next_element
+        while cursor && !cursor.name.match?(/\Ah[1-6]\z/i)
+          anchor = cursor
+          break if %w[p ul ol blockquote].include?(cursor.name.downcase)
+          cursor = cursor.next_element
+        end
+        anchor ||= tldr_heading
+      else
+        anchor = fragment.at_css('.paper-information') || fragment.at_css('p.paper-original-title') || fragment.at_css('h1')
+      end
+
+      if anchor
+        anchor.add_next_sibling(Nokogiri::HTML::DocumentFragment.parse(promo_html.to_s))
+      end
+      fragment.to_html
+    end
   end
 end
 

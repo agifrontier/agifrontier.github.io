@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Rethinking Retrieval-Augmented Generation for Medicine: A Large-Scale, Systematic Expert Evaluation and Practical Insights"
-description: "Rethinking Retrieval-Augmented Generation for Medicine: A Large-Scale, Systematic Expert Evaluation and Practical Insights。"
+description: "本文通过大规模专家评估，系统性地揭示了标准检索增强生成 (Retrieval-Augmented Generation, RAG) 在医学领域非但不能稳定提升性能，反而常因证据检索和选择不佳而降低响应的真实性和完整性，并证明通过证据过滤和查询重构等简单策略可显著改善此问题。"
 topics:
   - "RAG"
   - "AI评测"

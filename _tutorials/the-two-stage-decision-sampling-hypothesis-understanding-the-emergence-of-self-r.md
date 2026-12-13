@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "The Two-Stage Decision-Sampling Hypothesis: Understanding the Emergence of Self-Reflection in RL-Trained LLMs"
-description: "RL为何能让大模型“学会自省”？双阶段决策采样假说揭秘SFT的死穴。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "RL为何能让大模型“学会自省”？双阶段决策采样假说揭秘SFT的死穴。亚利桑那州立大学、上海人工智能实验室和上海科技大学的研究团队提出了一项极具洞察力的理论——双阶段决策采样（Two-Stage Decision-Sampling, DS）假说。"
 topics:
   - "基础模型"
 related_tutorials:

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A Comprehensive Survey on Benchmarks and Solutions in Software Engineering of LLM-Empowered Agentic System"
-description: "好的，我将遵循您的指示，撰写一份关于该论文的报告。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "软件工程 (Software Engineering) 旨在通过系统化的方法、工具和实践，开发高质量、可靠且可维护的软件系统。传统方法如基于规则和模板的系统，在应对复杂编程场景时显得力不从心。LLM的出现从根本上改变了软件工程的面貌。"
 topics:
   - "AI Agent"
   - "AI工程"

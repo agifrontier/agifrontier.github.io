@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Reinforcement Learning Improves Traversal of Hierarchical Knowledge in LLMs"
-description: "告别“对齐税”！Meta新研究：RL将LLM变身知识导航员，分层知识检索飙升24%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "告别“对齐税”！Meta新研究：RL将LLM变身知识导航员，分层知识检索飙升24%。然而，来自苏黎世联邦理工学院、Meta和西蒙弗雷泽大学的最新研究，对这一传统观念发起了颠覆性质疑。在医疗编码查询这类任务上，性能差距竟高达惊人的24个百分点。"
 topics:
   - "强化学习"
 related_tutorials:

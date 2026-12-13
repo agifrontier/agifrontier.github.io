@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "TARL：告别粗暴二元写入，面向长程Agent的可执行三账本记忆架构"
-description: "来自厦门大学等机构的研究团队提出了 TARL（Transaction-Aware Reliable Ledgers） ，从状态机与数据库事务的视角重新审视智能体记忆管理。"
+description: "大语言模型智能体（LLM Agent）在迈向多轮交互与长期任务时，持久化记忆（Persistent Memory）是保证其拥有连贯认知、避免“转头就忘”的核心基础设施。然而，记忆的持久性也是一把双刃剑：一旦在某一步写入了错误、过时或矛盾的信息，这个错误就会像慢性毒药一样潜伏在知识库中。"
 arxiv_id: "2608.03699"
 paper_published: "2026-08-04"
 published_at: "2026-09-15T13:15:08.126145+08:00"

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Group Representational Position Encoding"
-description: "群表示位置编码（GRAPE）：统一RoPE与ALiBi的理论框架。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "群表示位置编码（GRAPE）：统一RoPE与ALiBi的理论框架。Transformer架构的核心是自注意力机制，但它本身无法感知序列中Token的顺序，即具有置换不变性（Permutation-Invariance）。"
 topics:
   - "AI理论"
 related_tutorials:

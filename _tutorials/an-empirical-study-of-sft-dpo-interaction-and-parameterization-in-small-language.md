@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "An Empirical Study of SFT-DPO Interaction and Parameterization in Small Language Models"
-description: "DPO收益甚微，LoRA竟被反超？斯坦福揭秘小模型微调的“最优解”。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "DPO收益甚微，LoRA竟被反超？斯坦福揭秘小模型微调的“最优解”。当前，直接偏好优化（Direct Preference Optimization, DPO）和低秩适配（Low-Rank Adaptation, LoRA）几乎已成为大模型对齐与微调的“标准动作”。"
 topics:
   - "强化学习"
 related_tutorials:

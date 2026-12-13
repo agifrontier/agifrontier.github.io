@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Agent Systems: Architectures, Applications, and Evaluation"
-description: "JACM重磅综述：拆解AI Agent三大核心架构与“Agent Transformer”新范式。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "JACM重磅综述：拆解AI Agent三大核心架构与“Agent Transformer”新范式。大模型（LLM）的出现让自然语言成为了计算的通用接口，但我们面临的一个尴尬现实是：大多数现实世界的任务并非简单的单轮问答。"
 topics:
   - "AI Agent"
   - "AI评测"

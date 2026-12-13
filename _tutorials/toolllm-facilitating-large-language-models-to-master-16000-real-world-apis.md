@@ -9,6 +9,7 @@ related_tutorials:
   - "empowering-real-world-a-survey-on-the-technology-practice-and-evaluation-of-llm-"
   - "mai-ui-technical-report-real-world-centric-foundation-gui-agents"
   - "statistical-reinforcement-learning-in-the-real-world-a-survey-of-challenges-and-"
+seo_title: "ToolLLM论文解读：ToolBench万级API数据集与DFSDT工具调用搜索树"
 ---
 
 

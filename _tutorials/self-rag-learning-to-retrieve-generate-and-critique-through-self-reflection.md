@@ -9,6 +9,7 @@ related_tutorials:
   - "bge-m3-embedding-multi-lingual-multi-functionality-multi-granularity-text-embedd"
   - "rags-to-riches-rag-like-few-shot-learning-for-large-language-model-role-playing"
   - "memrl-self-evolving-agents-via-runtime-reinforcement-learning-on-episodic-memory"
+seo_title: "Self-RAG论文解读：反思Token驱动大模型按需检索与自我批判生成"
 ---
 
 

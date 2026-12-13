@@ -9,6 +9,7 @@ related_tutorials:
   - "nrgpt-an-energy-based-alternative-for-gpt"
   - "capabilities-of-gpt-4-on-medical-challenge-problems"
   - "learning-to-reason-training-llms-with-gpt-oss-or-deepseek-r1-reasoning-traces"
+seo_title: "GPT-4o系统卡解读：端到端原生多模态能力、实时语音与安全红队评测"
 ---
 
 

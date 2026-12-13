@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A Prompt Pattern Catalog to Enhance Prompt Engineering with ChatGPT"
-description: "软件模式与提示模式的比较。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "本文提出，大型语言模型（LLM）输出的质量直接取决于用户提供提示（Prompt）的质量。提示是一种对LLM进行编程的形式，通过设定上下文、规则和期望的输出形式，可以定制化LLM的行为和输出。提示模式在知识传递上类似于软件模式（Software Patterns）。"
 topics:
   - "基础模型"
 related_tutorials:

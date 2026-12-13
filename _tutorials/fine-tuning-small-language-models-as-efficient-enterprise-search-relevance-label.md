@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Fine-tuning Small Language Models as Efficient Enterprise Search Relevance Labelers"
-description: "速度飙升17倍，成本仅1/19：微软亚马逊用小模型“蒸馏”搞定企业搜索标注。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "速度飙升17倍，成本仅1/19：微软亚马逊用小模型“蒸馏”搞定企业搜索标注。虽然利用 GPT-4 这样的大语言模型（Large Language Models, LLMs）进行自动标注已成为一种流行方案，但其昂贵的推理成本和缓慢的吞吐量，使其难以在生产环境中大规模应用。"
 topics:
   - "行业应用"
 related_tutorials:

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Optimizing Mixture of Block Attention"
-description: "MIT联手英伟达发布FlashMoBA：稀疏注意力提速14.7倍，长文本处理迎来新篇章。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "MIT联手英伟达发布FlashMoBA：稀疏注意力提速14.7倍，长文本处理迎来新篇章。当大语言模型（LLM）试图理解长视频、分析海量文档时，一个巨大的瓶颈便显现出来：自注意力机制的计算成本会随序列长度二次方增长。"
 topics:
   - "模型优化"
 related_tutorials:

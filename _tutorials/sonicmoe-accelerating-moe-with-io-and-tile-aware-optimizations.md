@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SonicMoE: Accelerating MoE with IO and Tile-aware Optimizations"
-description: "SonicMoE：64张H100顶96张用，MoE训练显存暴降45%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "SonicMoE：64张H100顶96张用，MoE训练显存暴降45%。DeepSeek V3、Qwen2.5-MoE 等模型的爆火，让 混合专家模型（Mixture of Experts, MoE）成为了大模型扩展的“版本答案”。"
 topics:
   - "模型训练"
   - "模型优化"

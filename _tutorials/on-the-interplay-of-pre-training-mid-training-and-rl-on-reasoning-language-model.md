@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "On the Interplay of Pre-Training, Mid-Training, and RL on Reasoning Language Models"
-description: "CMU揭秘大模型推理训练“三部曲”：性能飙升60%的黄金法则。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "CMU揭秘大模型推理训练“三部曲”：性能飙升60%的黄金法则。尽管像DeepSeek和OpenAI的o1这样的模型通过RL在推理上取得了惊人进展，但这个根本问题一直悬而未决。其中的一大挑战是，现代大模型的训练过程就像一个“黑箱”。"
 topics:
   - "推理"
   - "模型训练"

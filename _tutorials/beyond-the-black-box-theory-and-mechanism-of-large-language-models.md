@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Beyond the Black Box: Theory and Mechanism of Large Language Models"
-description: "告别“黑盒”炼丹：人大&厦大联合发布，LLM全生命周期理论图谱。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "告别“黑盒”炼丹：人大&厦大联合发布，LLM全生命周期理论图谱。当 DeepSeek、ChatGPT 和 Claude 这样的模型在我们的屏幕上流畅地生成代码、撰写诗歌甚至进行复杂推理时，我们往往会惊叹于人工智能的“魔力”。"
 topics:
   - "AI理论"
 related_tutorials:

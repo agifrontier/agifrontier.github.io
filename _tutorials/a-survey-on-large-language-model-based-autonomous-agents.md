@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A Survey on Large Language Model based Autonomous Agents"
-description: "LLM Agent全面爆发：人大重磅综述，一套统一架构读懂通往AGI的未来。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "LLM Agent全面爆发：人大重磅综述，一套统一架构读懂通往AGI的未来。最近，来自中国人民大学的研究团队发布了一篇重磅综述，不仅系统地梳理了基于大语言模型的自主智能体（LLM-based Autonomous Agents）领域，更提出了一个通用的统一架构框架。"
 topics:
   - "AI Agent"
 related_tutorials:

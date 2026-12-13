@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Fast-weight Product Key Memory"
-description: "Sakana AI新作：赋予模型“即时记忆”，4K训练竟能泛化至128K长文。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "Sakana AI新作：赋予模型“即时记忆”，4K训练竟能泛化至128K长文。有没有一种架构，既能保持线性的高效率，又能像人脑一样灵活地进行“情景记忆”？以“进化算法”闻名的 Sakana AI 团队近日提出了一种全新的架构——（FwPKM）。"
 topics:
   - "知识系统"
 related_tutorials:

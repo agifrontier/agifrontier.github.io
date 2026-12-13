@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Beyond Gemini-3-Pro: Revisiting LLM Routing and Aggregation at Scale"
-description: "超越Gemini-3-Pro：开源模型“组团”打怪，成本仅47%！。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "超越Gemini-3-Pro：开源模型“组团”打怪，成本仅47%！在通往AGI（通用人工智能）的道路上，我们似乎陷入了一种“军备竞赛”：模型参数越来越大，训练数据越来越多。Google 最新的 Gemini-3-Pro 刚刚树立了性能新标杆，仿佛在告诉大家：“大，就是正义。"
 topics:
   - "基础模型"
 related_tutorials:

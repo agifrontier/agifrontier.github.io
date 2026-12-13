@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Step-DeepResearch Technical Report"
-description: "32B模型媲美OpenAI？Step-DeepResearch揭秘：低成本实现专家级深度研究。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "32B模型媲美OpenAI？Step-DeepResearch揭秘：低成本实现专家级深度研究。在大模型向自主智能体（Autonomous Agents）演进的浪潮中，我们经常混淆两个概念：“搜索”与“研究”。"
 topics:
   - "基础模型"
 related_tutorials:

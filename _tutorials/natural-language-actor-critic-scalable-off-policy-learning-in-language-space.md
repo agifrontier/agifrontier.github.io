@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Natural Language Actor-Critic: Scalable Off-Policy Learning in Language Space"
-description: "Agent训练告别数值奖励：字节跳動NLAC让AI用“人话”指导，性能最高提升24%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "Agent训练告别数值奖励：字节跳動NLAC让AI用“人话”指导，性能最高提升24%。当今，我们正目睹 LLM Agent（大语言模型智能体）的浪潮，它们被寄予厚望，以期能自主处理网页浏览、工具使用甚至与人对话等复杂任务。"
 topics:
   - "基础模型"
 related_tutorials:

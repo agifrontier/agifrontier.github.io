@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Let's (not) just put things in Context: Test-Time Training for Long-Context LLMs"
-description: "别再堆Thinking Tokens了！qTTT让长文本性能暴涨14%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "别再堆Thinking Tokens了！qTTT让长文本性能暴涨14%。长文本（Long Context）已经成为大模型竞赛的必争之地，百万级 Token 的上下文窗口似乎已成标配。然而，也就是在我们将海量文档塞给模型时，一个尴尬的现实浮出水面：模型“读得进去”，但未必“找得出来”。"
 topics:
   - "模型训练"
 related_tutorials:

@@ -9,6 +9,7 @@ related_tutorials:
   - "a-circular-argument-does-rope-need-to-be-equivariant-for-vision"
   - "beyond-patch-aggregation-3-pass-pyramid-indexing-for-vision-enhanced-document-re"
   - "instructblip-towards-general-purpose-vision-language-models-with-instruction-tun"
+seo_title: "Qwen2-VL论文解读：原生动态分辨率与M-RoPE实现任意尺度图文视频理解"
 ---
 
 

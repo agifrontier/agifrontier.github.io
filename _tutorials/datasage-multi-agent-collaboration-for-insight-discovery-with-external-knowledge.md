@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "DataSage: Multi-agent Collaboration for Insight Discovery with External Knowledge Retrieval, Multi-role Debating, and Multi-path Reasoning"
-description: "AI分析师天团来了！字节DataSage引入辩论机制，洞察力飙升13.9%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "AI分析师天团来了！字节DataSage引入辩论机制，洞察力飙升13.9%。来自字节跳动的最新研究DataSage给出了响亮的回答：不！他们打造了一个由多个AI智能体组成的“分析师天团”，通过引入外部知识检索、多角色辩论和多路径推理，让AI的数据洞察力实现了质的飞跃。"
 topics:
   - "RAG"
   - "AI Agent"

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Matrix: Peer-to-Peer Multi-Agent Synthetic Data Generation Framework"
-description: "数据生成提速15倍！Meta开源Matrix框架，用P2P架构颠覆多智能体协作。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "数据生成提速15倍！Meta开源Matrix框架，用P2P架构颠覆多智能体协作。大模型训练越来越依赖高质量的合成数据，而让多个AI智能体（Agent）协作生成数据，正成为前沿趋势。但当成千上万个智能体工作流同时运行时，传统的中心化“总指挥”模式很快就会不堪重负，成为效率瓶瓶颈。"
 topics:
   - "AI Agent"
   - "数据工程"

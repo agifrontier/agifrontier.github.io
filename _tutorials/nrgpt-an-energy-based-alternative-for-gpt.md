@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "NRGPT: An Energy-based Alternative for GPT"
-description: "NRGPT重构GPT底层逻辑：推理即能量下降，抗过拟合能力显著提升。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "NRGPT重构GPT底层逻辑：推理即能量下降，抗过拟合能力显著提升。在大语言模型（LLM）的统治时代，Transformer 架构几乎成为了唯一的真理。无论是 GPT-4 还是 Llama，本质上都是在做同一件事：将输入序列通过层层映射，预测下一个 Token。"
 topics:
   - "基础模型"
 related_tutorials:

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "EvoRoute: Experience-Driven Self-Routing LLM Agent Systems"
-description: "破解Agent“不可能三角”：EvoRoute实现成本降80%、速度提升3倍。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "破解Agent“不可能三角”：EvoRoute实现成本降80%、速度提升3倍。当我们在惊叹于 AgentOrchestra 或 Devin 等顶尖 AI Agent 处理复杂任务的能力时，往往忽略了一个尴尬的现实：这些系统正在疯狂地“烧钱”。"
 topics:
   - "AI Agent"
 related_tutorials:

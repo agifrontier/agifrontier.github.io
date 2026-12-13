@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "EASy：告别无脑堆算力，莫纳什用强化学习让智能体按预算精明办大事"
-description: "针对这一长期被忽视的痛点，莫纳什大学（Monash University）的研究团队提出了名为 EASy （Efficient Agentic System）的可训练智能体框架。"
+description: "在过去一年多的智能体（Agent）演化路径中，大家普遍形成了一种默认的工程共识：遇到复杂问题，就调集最强的旗舰大模型，搭上两三个甚至五六个辅助角色，反复执行“思考-行动-自我反思”的循环，直到把答案砸出来为止。"
 arxiv_id: "2608.04588"
 paper_published: "2026-08-05"
 published_at: "2026-09-06T13:15:07.886648+08:00"

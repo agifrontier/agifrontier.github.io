@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AdamHD: Decoupled Huber Decay Regularization for Language Model Pre-Training"
-description: "AdamW的继任者？AdamHD让LLM训练提速15%，性能提升4.7%，显存再省30%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "AdamW的继任者？AdamHD让LLM训练提速15%，性能提升4.7%，显存再省30%。在训练大语言模型（LLM）时，我们常常聚焦于模型架构、数据质量和训练规模，但一个“幕后英雄”同样至关重要——优化器。"
 topics:
   - "模型训练"
 related_tutorials:

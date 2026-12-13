@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "MemEvolve: Meta-Evolution of Agent Memory Systems"
-description: "让Agent自己“进化”大脑？MemEvolve实现17%性能跃升与跨模型泛化。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "让Agent自己“进化”大脑？MemEvolve实现17%性能跃升与跨模型泛化。如果说现在的AI Agent像是一个勤奋的学生，那么它的“记忆系统”就是它的笔记本。目前的Agent虽然能把做过的题（轨迹）、学到的技巧（经验）记在笔记本上，但无论遇到数学题还是语文题，它都死板地用同一种格式记笔记。"
 topics:
   - "知识系统"
   - "AI Agent"

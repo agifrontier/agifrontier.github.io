@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Memoria: A Scalable Agentic Memory Framework for Personalized Conversational AI"
-description: "告别AI“健忘症”：Memoria利用加权知识图谱打造可扩展的个性化记忆。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "告别AI“健忘症”：Memoria利用加权知识图谱打造可扩展的个性化记忆。目前的LLM（大语言模型）聊天机器人往往像是一个患有严重“健忘症”的过客：无论你们之前的对话多么深入，一旦开启新会话，它就会把你忘得一干二净。"
 topics:
   - "知识系统"
   - "AI Agent"

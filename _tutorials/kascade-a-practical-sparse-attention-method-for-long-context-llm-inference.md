@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Kascade: A Practical Sparse Attention Method for Long-Context LLM Inference"
-description: "微软Kascade：无需训练，H100上长文本推理提速4.1倍！。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "微软Kascade：无需训练，H100上长文本推理提速4.1倍！在当今的大模型应用中，长上下文（Long-Context）能力已成为“兵家必争之地”。无论是RAG（检索增强生成）、代码助手，还是复杂的Agent推理，都依赖于模型处理海量Token的能力。"
 topics:
   - "模型训练"
   - "模型优化"

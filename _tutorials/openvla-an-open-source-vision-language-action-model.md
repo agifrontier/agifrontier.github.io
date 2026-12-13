@@ -10,6 +10,7 @@ related_tutorials:
   - "octo-an-open-source-generalist-robot-policy"
   - "g05-one-autoregressive-stream-for-robot-reasoning-and-action"
   - "atlasvla-persistent-world-ego-state-modeling-for-vision-language-action-models"
+seo_title: "OpenVLA论文解读：7B开源视觉语言动作模型架构、LoRA微调与部署"
 ---
 
 

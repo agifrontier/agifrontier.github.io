@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "HL-Gauss PPO：把Critic回归改为分类，pass@256提升9.6分"
-description: "为此，本文提出了 HL-Gauss PPO ：彻底放弃标量的 MSE 回归头，改用带有高斯平滑的离散分类头来学习价值分布，最后仅通过求期望还原出标量值供 PPO 使用。"
+description: "在以可验证奖励强化学习（RLVR，Reinforcement Learning with Verifiable Rewards）为主导的大语言模型推理训练中，PPO 与各类 Critic-free 算法（如 GRPO、DAPO）的博弈一直是社区的核心焦点。"
 arxiv_id: "2608.02181"
 paper_published: "2026-08-03"
 published_at: "2026-09-25T13:15:08.328161+08:00"

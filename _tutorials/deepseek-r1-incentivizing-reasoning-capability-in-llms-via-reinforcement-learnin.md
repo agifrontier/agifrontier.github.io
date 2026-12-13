@@ -10,6 +10,7 @@ related_tutorials:
   - "learning-to-reason-training-llms-with-gpt-oss-or-deepseek-r1-reasoning-traces"
   - "a-survey-of-reinforcement-learning-for-large-reasoning-models"
   - "does-reinforcement-learning-really-incentivize-reasoning-capacity-in-llms-beyond"
+seo_title: "DeepSeek-R1论文解读：大规模强化学习激发推理能力与小模型蒸馏实践"
 ---
 
 

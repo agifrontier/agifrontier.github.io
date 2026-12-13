@@ -26,12 +26,16 @@
       {% assign rendered_content = content | ensure_single_h1: page.title %}
       {% capture paper_information %}{% include paper-information.liquid %}{% endcapture %}
       {% assign rendered_content = rendered_content | with_paper_information: paper_information %}
+      {% if site.promo and site.promo.enabled %}
+        {% capture promo_tldr %}{% include promo-tldr.liquid %}{% endcapture %}
+        {% assign rendered_content = rendered_content | with_promo_tldr: promo_tldr %}
+      {% endif %}
     {% endif %}
     {% if page.collection == 'tutorials' or page.layout == 'post' %}
       {% assign rendered_content = rendered_content | optimize_article_images: site.data.image_metadata, page.title %}
     {% endif %}
 
-    <div class="container{% if page.wide %} container--wide{% endif %} mt-5" role="main">
+    <div class="container{% if page.wide %} container--wide{% endif %}{% if page.collection == 'tutorials' and site.promo and site.promo.enabled %} container--has-promo-rail{% endif %} mt-5" role="main">
       {% if page.toc and page.toc.sidebar %}
         {% if page.toc.sidebar == 'right' %}
           <div class="row">
@@ -52,23 +56,45 @@
             <div class="col-sm-9">{{ rendered_content }}</div>
           </div>
         {% endif %}
+      {% elsif page.collection == 'tutorials' and site.promo and site.promo.enabled %}
+        <div class="kb-promo-shell">
+          <div class="kb-promo-shell__main">
+            {{ rendered_content }}
+            {% if page.reading_guides.size > 0 %}
+              <nav class="reading-guide-links reading-guide-backlinks" aria-label="本文所属专题">
+                <span class="reading-guide-links__heading">本文所属专题</span>
+                <ul>
+                  {% for guide in page.reading_guides %}
+                    <li><a href="{{ guide.path | relative_url }}">{{ guide.title | escape }} · 阅读路线</a></li>
+                  {% endfor %}
+                </ul>
+              </nav>
+            {% endif %}
+            {% include promo-footer.liquid %}
+            {% include related_tutorials.liquid %}
+            {% include tutorial-navigation.liquid %}
+          </div>
+          {% include promo-sidebar.liquid %}
+        </div>
       {% else %}
         {{ rendered_content }}
       {% endif %}
 
       {% if page.collection == 'tutorials' %}
-        {% if page.reading_guides.size > 0 %}
-          <nav class="reading-guide-links reading-guide-backlinks" aria-label="本文所属专题">
-            <span class="reading-guide-links__heading">本文所属专题</span>
-            <ul>
-              {% for guide in page.reading_guides %}
-                <li><a href="{{ guide.path | relative_url }}">{{ guide.title | escape }} · 阅读路线</a></li>
-              {% endfor %}
-            </ul>
-          </nav>
-        {% endif %}
-        {% include related_tutorials.liquid %}
-        {% include tutorial-navigation.liquid %}
+        {% unless site.promo and site.promo.enabled %}
+          {% if page.reading_guides.size > 0 %}
+            <nav class="reading-guide-links reading-guide-backlinks" aria-label="本文所属专题">
+              <span class="reading-guide-links__heading">本文所属专题</span>
+              <ul>
+                {% for guide in page.reading_guides %}
+                  <li><a href="{{ guide.path | relative_url }}">{{ guide.title | escape }} · 阅读路线</a></li>
+                {% endfor %}
+              </ul>
+            </nav>
+          {% endif %}
+          {% include related_tutorials.liquid %}
+          {% include tutorial-navigation.liquid %}
+        {% endunless %}
       {% endif %}
     </div>
 

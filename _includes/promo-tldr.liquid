@@ -1,0 +1,11 @@
+{%- assign promo = site.promo -%}
+{%- if promo and promo.enabled and promo.tldr_text and promo.tldr_cta -%}
+  {%- capture tldr_href %}{% include promo-url.liquid url=promo.nav_url slot="tldr" %}{% endcapture -%}
+  {%- assign tldr_href = tldr_href | strip -%}
+  {%- assign is_external = false -%}
+  {%- if tldr_href contains '://' -%}{%- assign is_external = true -%}{%- endif -%}
+  <p class="kb-promo-tldr" role="note">
+    <span class="kb-promo-tldr__text">{{ promo.tldr_text | escape }}</span>
+    <a class="kb-promo-tldr__link" href="{{ tldr_href | escape }}"{% if is_external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ promo.tldr_cta | escape }} &rarr;</a>
+  </p>
+{%- endif -%}

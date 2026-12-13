@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Trainable Log-linear Sparse Attention for Efficient Diffusion Transformers"
-description: "LLSA：让Diffusion Transformer提速28倍的“对数级”稀疏注意力机制。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "LLSA：让Diffusion Transformer提速28倍的“对数级”稀疏注意力机制。从Sora到FLUX，这些模型正在重塑视觉生成的边界。但在这光鲜亮丽的背后，隐藏着一个巨大的痛点：随着图像分辨率的提升，计算成本呈爆炸式增长。"
 topics:
   - "多模态&视觉"
   - "模型优化"

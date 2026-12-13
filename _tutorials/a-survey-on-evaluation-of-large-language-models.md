@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A Survey on Evaluation of Large Language Models"
-description: "A Survey on Evaluation of Large Language Models。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "人工智能（AI）研究人员专注于发展基于机器的智能。在AI领域，图灵测试（Turing Test）长期以来被视为评估智能的黄金标准。AI的发展史也可以看作是智能模型与算法的创造和评估史。每一次新模型或算法的出现，都伴随着对其在真实场景中能力的审视。"
 topics:
   - "AI评测"
 related_tutorials:

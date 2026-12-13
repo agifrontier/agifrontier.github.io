@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "UI-TARS-2 Technical Report: Advancing GUI Agent with Multi-Turn Reinforcement Learning"
-description: "UI-TARS-2：多轮强化学习炼成！达60%人类水平，AI智能体自主操作电脑。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "UI-TARS-2：多轮强化学习炼成！达60%人类水平，AI智能体自主操作电脑。它不仅在多个主流GUI（图形用户界面）基准测试中超越了Claude和OpenAI的智能体，更是在游戏测试中达到了接近60%的人类水平！"
 topics:
   - "AI Agent"
   - "强化学习"

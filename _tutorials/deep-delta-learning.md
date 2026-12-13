@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Deep Delta Learning"
-description: "超越ResNet！普林斯顿Deep Delta Learning：让神经网络学会“遗忘”与“反思”。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "超越ResNet！普林斯顿Deep Delta Learning：让神经网络学会“遗忘”与“反思”。自从何恺明大神提出 x + F(x) 这一神来之笔后，几乎所有现代深层网络都建立在这个简单的加法公式之上。"
 topics:
   - "基础模型"
 related_tutorials:

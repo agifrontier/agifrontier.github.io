@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Semiparametric Preference Optimization: Your Language Model is Secretly a Single-Index Model"
-description: "DPO假设失效？康奈尔联合Netflix提出SPO：大模型对齐的“单指标”革命。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "DPO假设失效？康奈尔联合Netflix提出SPO：大模型对齐的“单指标”革命。在当今的大模型对齐（Alignment）领域，直接偏好优化（Direct Preference Optimization, DPO）几乎成为了事实上的标准。"
 topics:
   - "推理"
   - "模型优化"

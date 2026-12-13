@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SKILLER：自然语言强化学习优化技能，让4B模型性能反超9B！"
-description: "为了解决这种典型的“模型不匹配”（Model-Mismatch）难题，来自哈工大、上海人工智能实验室、上海交通大学以及清华大学的研究团队提出了 SKILLER 。"
+description: "在大模型智能体（Agent）系统的构建中，“智能体技能”（Agent Skills）正在迅速成为一种标准的基础设施。它就像是给大模型配置的一套标准作业程序（SOP），通过持续约束模型的行为空间，保障复杂任务能够在多步交互中稳定、高质地复现。"
 arxiv_id: "2608.10538"
 paper_published: "2026-08-11"
 published_at: "2026-09-08T13:15:08.162312+08:00"

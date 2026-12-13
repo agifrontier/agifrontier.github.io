@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Mathematical Framing for Different Agent Strategies"
-description: "告别炼丹玄学：谷歌用概率统一AI Agent，提出“自由度”新思路。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "告别炼丹玄学：谷歌用概率统一AI Agent，提出“自由度”新思路。AI Agent的浪潮正席卷而来，从能自主思考和使用工具的ReAct，到分工协作的多智能体（Multi-Agent）系统，各种新架构层出不穷。"
 topics:
   - "AI Agent"
 related_tutorials:

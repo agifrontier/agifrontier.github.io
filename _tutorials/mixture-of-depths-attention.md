@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Mixture-of-Depths Attention"
-description: "LLM越深越“健忘”？字节MoDA架构：性能+2.11%，开销仅3.7%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "LLM越深越“健忘”？字节MoDA架构：性能+2.11%，开销仅3.7%。大模型（LLM）的竞赛似乎很简单：堆更多的层，模型就会更强大。但现实却给了我们一记重拳——模型越深，反而越容易“忘记”浅层学到的关键信息。"
 topics:
   - "模型优化"
 related_tutorials:

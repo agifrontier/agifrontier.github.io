@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AppliancePlan：看说明书操作家电，7B端到端模型规划成功率超基线10倍"
-description: "为打破这一僵局，来自北京航空航天大学、京东科技与北京大学的研究团队提出了可扩展的数据合成管线 MAGE ，并基于其构建了首个大规模家电操作规划数据集 UseAppliance 。"
+description: "虽然此前学界推出了包含高保真数字资产与真实说明书的评估基准 RealAppliance-Bench，但现有的多模态大模型（MLLM）在上面的表现近乎瘫痪。即使是目前顶尖的闭源通用大模型，在该基准上的开环任务成功率也仅有可怜的 2.68%。"
 arxiv_id: "2608.15863"
 paper_published: "2026-08-16"
 published_at: "2026-09-06T13:15:07.886648+08:00"

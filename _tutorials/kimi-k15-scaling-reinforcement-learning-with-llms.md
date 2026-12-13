@@ -10,6 +10,7 @@ related_tutorials:
   - "scaling-reinforcement-learning-for-content-moderation-with-large-language-models"
   - "the-art-of-scaling-reinforcement-learning-compute-for-llms"
   - "a-multiobjective-reinforcement-learning-framework-for-microgrid-energy-managemen"
+seo_title: "Kimi k1.5论文解读：长上下文强化学习扩展与免树搜索多模态推理"
 ---
 
 

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "腾讯 WorkBuddy Bench：逆向重构真实 PR，破解 Agent 评测污染"
-description: "评估代码智能体（CodingAgent）的能力正在陷入一种尴尬的困境：榜单上的分数越来越高，但在真实工程环境里写起代码来依然漏洞百出。这种落差背后的核心症结在于两点。"
+description: "针对这一痛点，腾讯推出了全新的多领域代码智能体评测套件 Tencent WorkBuddy Bench。这从源头上切断了模型通过公网检索原帖作弊的路径，同时全量开源了包含环境镜像、测试断言和参考解答的执行套件，确保了评测的绝对可审计性与可复现性。"
 arxiv_id: "2607.20911"
 published_at: "2026-09-04T13:15:08.122237+08:00"
 topics:

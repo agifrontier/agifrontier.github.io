@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Learning to Reason: Training LLMs with GPT-OSS or DeepSeek R1 Reasoning Traces"
-description: "推理成本直降75%！英伟达新研究：LLM学会“长话短说”，数学能力还不减。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "推理成本直降75%！英伟达新研究：LLM学会“长话短说”，数学能力还不减。让大模型（LLM）学会像人一样思考和推理，是AI领域的一大难题。但更强的推理能力，往往意味着更长的“思考”过程和更高的计算成本。"
 topics:
   - "推理"
   - "模型训练"

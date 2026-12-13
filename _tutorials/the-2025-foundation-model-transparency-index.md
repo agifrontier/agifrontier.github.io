@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "The 2025 Foundation Model Transparency Index"
-description: "2025 AI透明度大倒退：均分跌至40，IBM夺冠，xAI与Midjourney垫底。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "2025 AI透明度大倒退：均分跌至40，IBM夺冠，xAI与Midjourney垫底。随着AI模型的能力以惊人的速度进化，我们对这些“黑盒”背后的运作机制却似乎知之甚少。结果令人咋舌：平均分从去年的58分暴跌至40分，甚至低于2023年的水平。"
 topics:
   - "基础模型"
 related_tutorials:

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "An Empirical Study on Noisy Data and LLM Pretraining Loss Divergence"
-description: "Meta/牛津重磅：噪声数据引爆LLM训练崩溃！深度比宽度更致命，诊断新法公开。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "Meta/牛津重磅：噪声数据引爆LLM训练崩溃！深度比宽度更致命，诊断新法公开。长期以来，工程师们往往将训练不稳定归咎于学习率（Learning Rate）过高或架构设计问题。然而，Meta和牛津大学的一项最新联合研究揭示了一个常被忽视却致命的元凶：数据噪声。"
 topics:
   - "数据工程"
 related_tutorials:

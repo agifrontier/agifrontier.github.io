@@ -9,6 +9,7 @@ related_tutorials:
   - "gatepro-parameter-free-expert-selection-optimization-for-mixture-of-experts-mode"
   - "revffn-memory-efficient-full-parameter-fine-tuning-of-mixture-of-experts-llms-wi"
   - "a-component-based-survey-of-interactions-between-large-language-models-and-multi"
+seo_title: "Mixtral 8x7B论文解读：稀疏混合专家架构与13B激活参数高效推理"
 ---
 
 

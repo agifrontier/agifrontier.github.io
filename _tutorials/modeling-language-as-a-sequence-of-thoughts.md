@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Modeling Language as a Sequence of Thoughts"
-description: "拒绝Token流水账！斯坦福新作Thought Gestalt：让AI像人类一样“思考”，参数效率暴涨40%。"
+description: "当前的语言模型（LLM）虽然能写出流畅的诗歌和代码，但它们本质上更像是高明的“统计学家”而非“思考者”。它们通过预测下一个Token来生成文本，过度依赖表层的共现统计，却往往缺乏对实体和事件的全局一致性理解。"
 topics:
   - "基础模型"
 related_tutorials:

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "MemRL: Self-Evolving Agents via Runtime Reinforcement Learning on Episodic Memory"
-description: "告别微调！MemRL：用“记忆RL”让Agent在运行时实现自我进化。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "告别微调！MemRL：用“记忆RL”让Agent在运行时实现自我进化。大模型（LLM）看似无所不知，但它们往往面临一个尴尬的困境：一旦训练完成，它们就停止了“学习”。为了让 Agent 在部署后继续变强，传统的做法通常是微调（Fine-tuning）。"
 topics:
   - "知识系统"
   - "AI Agent"

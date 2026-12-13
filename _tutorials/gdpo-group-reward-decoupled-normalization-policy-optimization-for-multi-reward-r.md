@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "GDPO: Group reward-Decoupled Normalization Policy Optimization for Multi-reward RL Optimization"
-description: "GRPO多奖励训练“失效”？GDPO解耦归一化：AIME准确率提升6.3%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "GRPO多奖励训练“失效”？GDPO解耦归一化：AIME准确率提升6.3%。随着 DeepSeek-R1 等模型的爆火，组相对策略优化（Group Relative Policy Optimization, GRPO）几乎成了强化学习（RL）微调的标配。"
 topics:
   - "模型训练"
   - "模型优化"

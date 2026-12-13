@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Agentic Software Engineering: Foundational Pillars and a Research Roadmap"
-description: "结构化智能体软件工程（SASE）：基本支柱与研究路线图。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "结构化智能体软件工程（SASE）：基本支柱与研究路线图。为了解决这一根本矛盾，本文提出了一个名为结构化智能体软件工程（Structured Agentic Software Engineering, SASE） 的愿景。"
 topics:
   - "AI Agent"
   - "AI工程"

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Inter-Agent Trust Models: A Comparative Study of Brief, Claim, Proof, Stake, Reputation and Constraint in Agentic Web Protocol Design-A2A, AP2, ERC-8004, and Beyond"
-description: "智能体间信任模型：Brief、Claim、Proof、Stake、Reputation 和 Constraint 在智能体网络协议设计中的比较研究。"
+description: "大规模AI智能体生态系统毫秒级的动态协调与验证需求，是传统互联网信任机制无法满足的。由于AI智能体将被赋予处理金融交易、个人数据等敏感任务，确保它们之间的稳健信任至关重要。本文识别并比较了智能体间协议设计中（隐式或显式）采用的六种不同信任模型：。"
 topics:
   - "AI Agent"
 related_tutorials:

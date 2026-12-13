@@ -9,6 +9,7 @@ related_tutorials:
   - "a-survey-on-llm-as-a-judge"
   - "llm-as-a-judge-toward-world-models-for-slate-recommendation-systems"
   - "swe-bench-can-language-models-resolve-real-world-github-issues"
+seo_title: "LLM-as-a-Judge论文解读：MT-Bench、Arena与大模型自动评审研究"
 ---
 
 
@@ -81,11 +82,11 @@ Chatbot Arena 是一个众包基准平台，采用匿名“对战”模式。用
     | 裁判 | 提示词 | 一致性 | 偏向第一个 | 偏向第二个 | 错误 |
     | --- | --- | --- | --- | --- | --- |
     | Claude-v1 | default | 23.8% | **75.0%** | 0.0% | 1.2% |
-    | rename | 56.2% | 11.2% | 28.7% | 3.8% |
+    | Claude-v1 | rename | 56.2% | 11.2% | 28.7% | 3.8% |
     | GPT-3.5 | default | 46.2% | 50.0% | 1.2% | 2.5% |
-    | rename | 51.2% | 38.8% | 6.2% | 3.8% |
+    | GPT-3.5 | rename | 51.2% | 38.8% | 6.2% | 3.8% |
     | GPT-4 | default | **65.0%** | 30.0% | 5.0% | 0.0% |
-    | rename | **66.2%** | 28.7% | 5.0% | 0.0% |
+    | GPT-4 | rename | **66.2%** | 28.7% | 5.0% | 0.0% |
 
 *   **冗长偏见**：实验通过“重复列表”攻击（将原文列表内容换一种说法再重复一遍，使回答变长但信息量不变）发现，LLM裁判容易偏爱更长的回答。GPT-4对此类攻击的抵抗力较强，但仍有8.7%的失败率，而Claude-v1和GPT-3.5的失败率则高达91.3%。
     **“重复列表”攻击下的裁判失败率**

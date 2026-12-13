@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A Survey of Reinforcement Learning for Large Reasoning Models"
-description: "对用于大型推理模型的强化学习的综述。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "对用于大型推理模型的强化学习的综述。强化学习 (Reinforcement Learning, RL) 已多次证明，通过狭义且明确的奖励信号，可以驱动智能体在复杂任务中达到超人水平。这种动态引入了一条与预训练中的数据和参数扩展相辅相成的能力提升路径，同时利用了奖励最大化目标和可靠的自动可检查奖励。"
 topics:
   - "强化学习"
   - "推理"

@@ -9,6 +9,7 @@ related_tutorials:
   - "hunyuanvideo-15-technical-report"
   - "kling-omni-technical-report"
   - "mimo-v2-flash-technical-report"
+seo_title: "DeepSeek-V3技术报告解读：671B MoE、MLA与558万美元训练架构"
 ---
 
 
@@ -132,7 +133,7 @@ DeepSeek-V3在极低的训练成本下，取得了卓越的性能，其基座模
 | 训练成本 | 预训练 | 上下文扩展 | 后训练 | 总计 |
 | :--- | :--- | :--- | :--- | :--- |
 | H800 GPU小时 | 2664K | 119K | 5K | **2788K** |
-| 美元（假设$2/h）  \mid  $5.328M | $0.238M  \mid  $0.01M | **$5.576M** |
+| 美元（假设 \$2/h） | \$5.328M | \$0.238M | \$0.01M | **\$5.576M** |
 
 *注：总训练成本（不含研究和消融实验）仅为约279万H800 GPU小时。*
 

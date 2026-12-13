@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "DeepSeekMath-V2: Towards Self-Verifiable Mathematical Reasoning"
-description: "普特南118分超人类！DeepSeekMath-V2：AI如何学会“自我审日志”？。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "普特南118分超人类！DeepSeekMath-V2：AI如何学会“自我审日志”？这一次，DeepSeek-AI推出的DeepSeekMath-V2在顶级的大学生数学竞赛普特南（Putnam）2024中取得了118/120的近乎满分的成绩，远超人类最高分90分。"
 topics:
   - "推理"
 related_tutorials:
@@ -9,6 +9,7 @@ related_tutorials:
   - "cogflow-bridging-perception-and-reasoning-through-knowledge-internalization-for-"
   - "mathvista-evaluating-mathematical-reasoning-of-foundation-models-in-visual-conte"
   - "reasoning-over-mathematical-objects-on-policy-reward-modeling-and-test-time-aggr"
+seo_title: "DeepSeekMath-V2论文解读：面向可自验证数学推理的证明生成与审查"
 ---
 
 ## 普特南118分超人类！DeepSeekMath-V2：AI如何学会“自我审日志”？

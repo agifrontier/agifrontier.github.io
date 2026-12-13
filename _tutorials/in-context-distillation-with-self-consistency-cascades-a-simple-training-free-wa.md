@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "In-Context Distillation with Self-Consistency Cascades: A Simple, Training-Free Way to Reduce LLM Agent Costs"
-description: "Agent推理成本降低2.5倍：斯坦福提出“上下文蒸馏”，免训练让小模型偷师大模型。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "Agent推理成本降低2.5倍：斯坦福提出“上下文蒸馏”，免训练让小模型偷师大模型。构建强大的LLM Agent是当下的热门趋势，但一个残酷的现实摆在所有开发者面前：使用GPT-4或Claude这类顶级模型的推理成本实在太高了！"
 topics:
   - "AI Agent"
   - "模型训练"

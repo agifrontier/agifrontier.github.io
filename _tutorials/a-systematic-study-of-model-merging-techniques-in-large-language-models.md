@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A Systematic Study of Model Merging Techniques in Large Language Models"
-description: "大模型融合实测：6种先进方法惨败，竟不敌最简单的“加减法”？。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "大模型融合实测：6种先进方法惨败，竟不敌最简单的“加减法”？模型融合（Model Merging）技术就承诺了这样一个美好的未来。它旨在将多个针对特定任务微调过的模型检查点（checkpoints）合并成一个单一的、更强大的模型。"
 topics:
   - "模型优化"
 related_tutorials:

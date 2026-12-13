@@ -9,6 +9,7 @@ related_tutorials:
   - "a-concise-review-of-hallucinations-in-llms-and-their-mitigation"
   - "a-definition-of-agi"
   - "a-general-theoretical-paradigm-to-understand-learning-from-human-preferences"
+seo_title: "Mistral 7B论文解读：GQA分组查询注意力与滑动窗口机制的高效设计"
 ---
 
 

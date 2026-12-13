@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Algorithmic Thinking Theory"
-description: "LLM推理的“系统2”觉醒：谷歌、斯坦福联手揭秘“算法思维”理论。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "LLM推理的“系统2”觉醒：谷歌、斯坦福联手揭秘“算法思维”理论。大语言模型（LLM）在解决复杂推理任务上已展现出惊人能力，但一个有趣的悖论也随之浮现：即使是顶尖模型，在面对国际数学奥林匹克（IMO）这类顶级难题时，一次性给出正确答案（pass@1）的概率极低。"
 topics:
   - "AI理论"
 related_tutorials:

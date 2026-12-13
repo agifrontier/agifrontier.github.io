@@ -111,6 +111,21 @@
               {% endif %}
             {% endif %}
           {% endfor %}
+          {% if site.promo and site.promo.enabled and site.promo.nav_enabled != false and site.promo.nav_label %}
+            {%- capture nav_promo_href %}{% include promo-url.liquid url=site.promo.nav_url slot="top_nav" %}{% endcapture -%}
+            {%- assign nav_promo_href = nav_promo_href | strip -%}
+            {%- assign nav_promo_external = false -%}
+            {%- if nav_promo_href contains '://' -%}{%- assign nav_promo_external = true -%}{%- endif -%}
+            <li class="nav-item kb-promo-nav-item">
+              <a
+                class="nav-link kb-promo-nav-link"
+                href="{{ nav_promo_href | escape }}"
+                {% if nav_promo_external %}target="_blank" rel="noopener noreferrer"{% endif %}
+              >
+                {{- site.promo.nav_label | escape -}}
+              </a>
+            </li>
+          {% endif %}
           {% if site.search_enabled %}
             <!-- Search -->
             <li class="nav-item">

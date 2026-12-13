@@ -9,6 +9,7 @@ related_tutorials:
   - "bridgedata-v2-a-dataset-for-robot-learning-at-scale"
   - "π_0-a-vision-language-action-flow-model-for-general-robot-control"
   - "dapo-an-open-source-llm-reinforcement-learning-system-at-scale"
+seo_title: "Octo论文解读：基于80万条Open X-Embodiment轨迹的开源通用机器人策略"
 ---
 
 

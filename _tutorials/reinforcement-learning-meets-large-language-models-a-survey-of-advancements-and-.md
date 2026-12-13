@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Reinforcement Learning Meets Large Language Models: A Survey of Advancements and Applications Across the LLM Lifecycle"
-description: "Reinforcement Learning Meets Large Language Models: A Survey of Advancements and Applications Across the LLM Lifecycle。"
+description: "近年来，以ChatGPT为代表的大语言模型（Large Language Models, LLMs）在通用对话、代码生成和数学推理等任务中展现了卓越的性能。然而，当前的LLMs仍存在关键缺陷：它们难以可靠地捕捉细微的人类意图，可能产生误导性或不安全的输出，并且其推理能力仍有显著不足。"
 topics:
   - "强化学习"
 related_tutorials:

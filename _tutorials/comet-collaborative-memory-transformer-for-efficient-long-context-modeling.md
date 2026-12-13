@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "CoMeT: Collaborative Memory Transformer for Efficient Long Context Modeling"
-description: "阿里CoMeT：32k训练解锁100万长文，显存恒定，告别KV Cache爆炸。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "阿里CoMeT：32k训练解锁100万长文，显存恒定，告别KV Cache爆炸。在大模型（LLM）的竞赛中，“长文本能力”一直是兵家必争之地。然而，现有的Transformer架构面临着一个物理定律般的诅咒：随着上下文长度增加，计算复杂度呈二次方爆炸，KV Cache更是像无底洞一样吞噬显存。"
 topics:
   - "知识系统"
 related_tutorials:

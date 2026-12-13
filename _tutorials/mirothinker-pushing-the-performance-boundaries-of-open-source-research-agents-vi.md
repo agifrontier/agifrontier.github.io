@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "MiroThinker: Pushing the Performance Boundaries of Open-Source Research Agents via Model, Context, and Interactive Scaling"
-description: "AI Agent的第三维度：MiroThinker单任务600次工具调用，性能直逼GPT-5。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "AI Agent的第三维度：MiroThinker单任务600次工具调用，性能直逼GPT-5。当整个AI领域还在疯狂“卷”模型参数和上下文长度时，一个新的性能提升维度已经悄然出现。如果一个AI Agent在执行单个任务时，能与外部工具交互多达600次，它的研究和推理能力会达到何种恐怖的水平？"
 topics:
   - "AI Agent"
 related_tutorials:

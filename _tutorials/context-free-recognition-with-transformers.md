@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Context-Free Recognition with Transformers"
-description: "Transformer 突破理论极限： 循环层解锁 CFL 语法识别。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "Transformer 突破理论极限： 循环层解锁 CFL 语法识别。这意味着，虽然 GPT-4 能写出优美的诗歌，但从计算复杂度的严格证明来看，它可能连最基本的、具有严格嵌套结构的语法（如编程语言中的括号匹配）都无法完美处理。"
 topics:
   - "AI理论"
 related_tutorials:

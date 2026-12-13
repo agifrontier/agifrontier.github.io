@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A Comprehensive Survey on World Models for Embodied AI"
-description: "面向具身智能的世界模型综合综述。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "世界模型（World Models）作为环境动态的内部模拟器，其功能建立在三个核心支柱之上：想象 (Imagination)：利用学习到的动态模型生成未来可能发生的场景，允许智能体在不与真实世界交互的情况下，通过“想象”来评估潜在行动的后果。"
 topics:
   - "具身智能"
 related_tutorials:

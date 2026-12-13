@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "ContinualSkillBench：大模型智能体真能自主进化出通用技能吗？"
-description: "来自北京通用人工智能研究院（BIGAI）与北京大学的研究团队在最新工作中，通过构建动态评测基准 ContinualSkillBench ，对这一假说进行了严格检验。"
+description: "赋予大语言模型（LLM）调用外部“技能库”（Skill Libraries）的能力，是让智能体走出玩具Demo、迈向复杂工作流的核心设计。从 Claude Code 到各类专业代码与业务 Agent，业内习惯预设一组由人类专家编写好的规范文档与操作脚本。"
 arxiv_id: "2608.03874"
 paper_published: "2026-08-04"
 published_at: "2026-09-30T13:15:08.320273+08:00"

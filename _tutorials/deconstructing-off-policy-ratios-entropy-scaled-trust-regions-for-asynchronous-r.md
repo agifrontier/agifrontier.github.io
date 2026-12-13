@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "ESTR：用熵缩放驯服异步RL脱靶偏差，提速2.6倍且效果比肩同步GRPO"
-description: "为此，研究者提出了 熵缩放信任域（Entropy-Scaled Trust Region，简称 ESTR） ，根据每个 Token 位置的局部熵自适应地伸缩信任边界。"
+description: "在大模型后训练（Post-training）向长链条推理与复杂智能体（Agent）演进的进程中，强化学习（RL）的算力瓶颈愈发突出。传统的同步强化学习（如同步 GRPO）中，策略模型的采样生成与梯度反传是串行交替进行的。"
 arxiv_id: "2607.22186"
 paper_published: "2026-07-24"
 published_at: "2026-10-03T13:15:07.852414+08:00"

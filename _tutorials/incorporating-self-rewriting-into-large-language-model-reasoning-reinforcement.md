@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Incorporating Self-Rewriting into Large Language Model Reasoning Reinforcement"
-description: "告别思维混乱：自重写技术让LLM推理长度锐减46%，质量反而更高。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "告别思维混乱：自重写技术让LLM推理长度锐减46%，质量反而更高。大模型在解决复杂问题时，其推理过程常常显得冗长、混乱，甚至充满无效思考。这不仅消耗了大量计算资源，也降低了我们对模型决策的信任度。"
 topics:
   - "推理"
 related_tutorials:

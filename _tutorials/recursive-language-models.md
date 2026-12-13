@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Recursive Language Models"
-description: "打破上下文诅咒：递归语言模型（RLM）让GPT-5处理无限长文本。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "打破上下文诅咒：递归语言模型（RLM）让GPT-5处理无限长文本。在长文本处理领域，我们一直试图把“书”塞进模型的“脑子”（Context Window）里，但递归语言模型（Recursive Language Models, RLMs） 告诉我们：别塞了，让模型学会自己“翻书”和“做笔记”吧。"
 topics:
   - "基础模型"
 related_tutorials:

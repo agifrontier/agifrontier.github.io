@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Tackling the Inherent Difficulty of Noise Filtering in RAG"
-description: "RAG去噪为何这么难？人大清华揭秘“三元困境”，非线性微调让LLM自带“过滤器”。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "RAG去噪为何这么难？人大清华揭秘“三元困境”，非线性微调让LLM自带“过滤器”。在构建 检索增强生成（Retrieval-Augmented Generation, RAG）系统时，我们往往面临一个令人头秃的现实：无论检索器（Retriever）优化得多么好，总会有“噪声文档”混入上下文。"
 topics:
   - "RAG"
 related_tutorials:

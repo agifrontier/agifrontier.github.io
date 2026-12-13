@@ -9,6 +9,7 @@ related_tutorials:
   - "scaling-test-time-compute-to-achieve-ioi-gold-medal-with-open-weight-models"
   - "learning-to-discover-at-test-time"
   - "browseconf-confidence-guided-test-time-scaling-for-web-agents"
+seo_title: "s1论文解读：1000条样本与预算强制实现极简高效的测试时计算扩展"
 ---
 
 

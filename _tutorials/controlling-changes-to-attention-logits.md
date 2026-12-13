@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Controlling changes to attention logits"
-description: "Mistral AI新作QuacK：不靠归一化，动态学习率让Transformer训练提速10%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "Mistral AI新作QuacK：不靠归一化，动态学习率让Transformer训练提速10%。Transformer模型的训练过程，有时就像驾驶一辆狂野的赛车，稍有不慎就可能“翻车”——训练过程突然崩溃，损失函数（Loss）直接飙升到无穷大。"
 topics:
   - "模型训练"
   - "模型优化"

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Fourier Neural Operators Explained: A Practical Perspective"
-description: "NVIDIA万字长文：别再误用FNO了！傅里叶神经算子终极实践指南。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "NVIDIA万字长文：别再误用FNO了！傅里叶神经算子终极实践指南。求解这些由偏微分方程（PDEs）描述的系统，需要极高的计算资源和漫长的时间。但如果有一种方法，能让AI直接学习物理规律，将模拟速度提升数个量级呢？"
 topics:
   - "基础模型"
 related_tutorials:
@@ -9,6 +9,7 @@ related_tutorials:
   - "relative-based-scaling-law-for-neural-language-models"
   - "who-said-neural-networks-arent-linear"
   - "gemma-2-improving-open-language-models-at-a-practical-size"
+seo_title: "FNO傅里叶神经算子实践指南：NVIDIA与加州理工PDE建模避坑解读"
 ---
 
 ## NVIDIA万字长文：别再误用FNO了！傅里叶神经算子终极实践指南

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Agentic Memory: Learning Unified Long-Term and Short-Term Memory Management for Large Language Model Agents"
-description: "Agentic Memory：让LLM像人类一样“自主管理”记忆，长程推理能力暴涨49%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "Agentic Memory：让LLM像人类一样“自主管理”记忆，长程推理能力暴涨49%。在人工智能的浩瀚星空中，大语言模型（LLM）无疑是最耀眼的那颗星。然而，这颗“星”一直有一个挥之不去的阴影——记忆力。"
 topics:
   - "知识系统"
   - "AI Agent"

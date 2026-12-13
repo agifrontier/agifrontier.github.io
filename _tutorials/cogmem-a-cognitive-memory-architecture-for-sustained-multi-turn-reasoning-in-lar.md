@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "CogMem: A Cognitive Memory Architecture for Sustained Multi-Turn Reasoning in Large Language Models"
-description: "给大模型装上“类脑记忆”：CogMem三层架构破解长对话遗忘难题，多轮推理更像人。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "给大模型装上“类脑记忆”：CogMem三层架构破解长对话遗忘难题，多轮推理更像人。大语言模型（LLM）往往是“短跑冠军”却也是“马拉松低手”。在单轮对话中，它们能展现出惊人的推理能力，但一旦进入漫长的多轮交互，随着上下文的拉长，模型往往会陷入“失忆”、幻觉频发、逻辑前后矛盾的泥潭。"
 topics:
   - "知识系统"
   - "推理"

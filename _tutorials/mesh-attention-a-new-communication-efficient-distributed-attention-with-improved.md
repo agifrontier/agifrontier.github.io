@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Mesh-Attention: A New Communication-Efficient Distributed Attention with Improved Data Locality"
-description: "挑战Ring-Attention霸主地位：Mesh-Attention实现3.4倍加速，通信暴降85%。"
+description: "在大模型（LLM）的“军备竞赛”中，上下文窗口（Context Window）的长度已经成为各大厂商争夺的制高点。从Gemini的100万token到Llama 4 Scout号称的1000万token，我们对模型处理超长文本、视频的需求似乎永无止境。"
 topics:
   - "模型优化"
   - "数据工程"

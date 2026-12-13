@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A Survey of Vibe Coding with Large Language Models"
-description: "关于使用大型语言模型进行 Vibe Coding 的综述。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "关于使用大型语言模型进行 Vibe Coding 的综述。大型语言模型 (Large Language Models, LLMs) 通过能够流畅理解和生成自然语言的对话系统，显著推动了人工智能的发展。"
 topics:
   - "基础模型"
 related_tutorials:

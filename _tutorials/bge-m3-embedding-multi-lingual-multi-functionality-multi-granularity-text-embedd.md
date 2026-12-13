@@ -10,6 +10,7 @@ related_tutorials:
   - "in-context-distillation-with-self-consistency-cascades-a-simple-training-free-wa"
   - "self-rag-learning-to-retrieve-generate-and-critique-through-self-reflection"
   - "datasage-multi-agent-collaboration-for-insight-discovery-with-external-knowledge"
+seo_title: "BGE-M3论文解读：自蒸馏统一多语言、稠密稀疏与多向量长文本检索"
 ---
 
 

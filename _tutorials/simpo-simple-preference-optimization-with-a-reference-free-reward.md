@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SimPO: Simple Preference Optimization with a Reference-Free Reward"
-description: "本文提出了一种名为 SimPO 的简单偏好优化算法，它通过使用一个无需参考模型、与生成过程对齐的长度归一化奖励，在提升模型性能的同时，显著提高了训练的计算和内存效率。"
+description: "本文提出了一种名为 SimPO 的简单偏好优化算法，它通过使用一个无需参考模型、与生成过程对齐的长度归一化奖励，在提升模型性能的同时，显著提高了训练的计算和内存效率。本文的核心创新在于对奖励函数和优化目标的重新设计，关键定义如下：。"
 topics:
   - "强化学习"
   - "模型训练"

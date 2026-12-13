@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Rethinking Supervised Fine-Tuning: Emphasizing Key Answer Tokens for Improved LLM Accuracy"
-description: "SFTKey：别让CoT喧宾夺主！两阶段微调让大模型准确率提升超5%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "SFTKey：别让CoT喧宾夺主！两阶段微调让大模型准确率提升超5%。在大模型微调的江湖里，思维链（Chain-of-Thought, CoT）几乎成了提升推理能力的“标配”。然而，你是否想过，过长的推理过程可能会产生副作用？"
 topics:
   - "基础模型"
 related_tutorials:

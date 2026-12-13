@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Scaling Beyond Context: A Survey of Multimodal Retrieval-Augmented Generation for Document Understanding"
-description: "(a) 在长文档理解任务中，使用与不使用多模态RAG的多模态大语言模型（MLLM）的对比。(b) 2024年至2025年相关出版物的增长情况。"
+description: "(a) 在长文档理解任务中，使用与不使用多模态RAG的多模态大语言模型（MLLM）的对比。(b) 2024年至2025年相关出版物的增长情况。文档理解是信息时代的一项关键任务，它使机器能够自动解释、组织和推理海量非结构化和半结构化文档。"
 topics:
   - "多模态&视觉"
   - "RAG"

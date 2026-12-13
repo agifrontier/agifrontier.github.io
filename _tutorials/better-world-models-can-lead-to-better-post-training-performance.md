@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Better World Models Can Lead to Better Post-Training Performance"
-description: "AI解魔方新突破：预训练一个“世界模型”，强化学习性能提升40%！。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "AI解魔方新突破：预训练一个“世界模型”，强化学习性能提升40%！大型语言模型在预训练、微调和强化学习等一系列“修炼”后，展现出惊人的能力。但我们是否想过，这些训练阶段是如何塑造模型内部的“世界观”的？"
 topics:
   - "模型训练"
 related_tutorials:

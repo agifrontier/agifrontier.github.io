@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A Concise Review of Hallucinations in LLMs and their Mitigation"
-description: "终结AI幻觉：全面剖析大模型“胡说八道”的根源与应对策略。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "终结AI幻觉：全面剖析大模型“胡说八道”的根源与应对策略。简单来说，AI幻觉指的是模型生成了看似合理、流畅，但实际上与事实不符、逻辑不通或无中生有的内容。研究人员将幻觉大致分为两类：事实性幻觉（Factual Hallucination）：这是最常见的一种，即模型提供了虚假或错误的信息。"
 topics:
   - "基础模型"
 related_tutorials:

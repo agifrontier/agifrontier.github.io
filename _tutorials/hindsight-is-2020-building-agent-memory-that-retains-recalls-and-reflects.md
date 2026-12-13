@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Hindsight is 20/20: Building Agent Memory that Retains, Recalls, and Reflects"
-description: "准确率飙升至91%！Hindsight：让20B模型记忆力超越GPT-4o。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "准确率飙升至91%！Hindsight：让20B模型记忆力超越GPT-4o。目前的AI Agent（智能体）记忆系统存在一个致命缺陷：它们大多只是简单的“搬运工”。针对这一痛点，一项名为 Hindsight 的全新记忆架构横空出世。"
 topics:
   - "知识系统"
   - "AI Agent"

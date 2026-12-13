@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Scaling Reinforcement Learning for Content Moderation with Large Language Models"
-description: "数据效率暴涨100倍！Meta AI揭秘强化学习在内容审核中的Scaling Law。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "数据效率暴涨100倍！Meta AI揭秘强化学习在内容审核中的Scaling Law。在当今的数字生态系统中，内容审核（Content Moderation）就像是一场永无止境的猫鼠游戏。面对数十亿条用户生成和AI生成的推文、图片和视频，传统的审核系统往往力不从心。"
 topics:
   - "强化学习"
 related_tutorials:

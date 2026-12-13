@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Quagmires in SFT-RL Post-Training: When High SFT Scores Mislead and What to Use Instead"
-description: "本文挑战了“高SFT分数能带来更好RL效果”的普遍假设，通过实验证明SFT分数具有误导性，并提出使用“泛化损失”和“Pass@large k”作为更可靠的RL后性能预测指标。"
+description: "本文挑战了“高SFT分数能带来更好RL效果”的普遍假设，通过实验证明SFT分数具有误导性，并提出使用“泛化损失”和“Pass@large k”作为更可靠的RL后性能预测指标。本文沿用了领域内的一些关键定义，并在此基础上提出了新的评估思路。"
 topics:
   - "模型训练"
 related_tutorials:

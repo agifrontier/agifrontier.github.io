@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "CAMformer: Associative Memory is All You Need"
-description: "CAMformer横空出世：Attention能效飙升10倍，用联想记忆取代矩阵乘法。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "CAMformer横空出世：Attention能效飙升10倍，用联想记忆取代矩阵乘法。Transformer模型几乎主宰了整个AI领域，但其核心的自注意力（Self-Attention）机制始终存在一个“阿喀琉斯之踵”：计算和内存开销会随序列长度呈二次方增长。"
 topics:
   - "知识系统"
 related_tutorials:

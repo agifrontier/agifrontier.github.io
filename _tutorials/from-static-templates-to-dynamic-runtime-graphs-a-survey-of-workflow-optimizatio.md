@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "From Static Templates to Dynamic Runtime Graphs: A Survey of Workflow Optimization for LLM Agents"
-description: "告别“写死”的工作流：IBM万字综述，定义Agent动态进化新范式。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "告别“写死”的工作流：IBM万字综述，定义Agent动态进化新范式。LLM Agent正以前所未有的速度涌现，但驱动它们解决复杂任务的工作流设计，却常常像一个“手工作坊”：结构固定、难以优化、复用性差。"
 topics:
   - "AI Agent"
   - "模型优化"

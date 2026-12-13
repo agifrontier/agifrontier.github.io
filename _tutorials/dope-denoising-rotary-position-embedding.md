@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "DoPE: Denoising Rotary Position Embedding"
-description: "LLM长文本“失效”有救了！DoPE：免训练为RoPE降噪，解锁64K超长上下文。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "LLM长文本“失效”有救了！DoPE：免训练为RoPE降噪，解锁64K超长上下文。当大语言模型（LLM）处理的文本越来越长，我们常常会发现一个令人沮丧的现象：模型好像“忘记”了开头的内容，注意力过度集中在最近的文本上。"
 topics:
   - "RAG"
 related_tutorials:

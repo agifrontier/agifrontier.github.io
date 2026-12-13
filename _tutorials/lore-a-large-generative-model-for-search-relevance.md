@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "LORE: A Large Generative Model for Search Relevance"
-description: "阿里LORE：电商搜索相关性暴涨27%！大模型训练心法全公开。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "阿里LORE：电商搜索相关性暴涨27%！大模型训练心法全公开。他们推出了名为LORE的大模型框架，历时三年、三轮迭代，最终在线上实现了高达 +27% 的“好评率”（GoodRate）累计提升！这不仅仅是一个模型的胜利，更是一套可复制、可借鉴的完整方法论。"
 topics:
   - "行业应用"
 related_tutorials:

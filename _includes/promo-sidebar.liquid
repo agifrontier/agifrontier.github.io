@@ -1,0 +1,32 @@
+{%- assign promo = site.promo -%}
+{%- if promo and promo.enabled and promo.sidebar_title -%}
+  {%- assign sb_raw = promo.sidebar_url | default: promo.nav_url | default: '/go/kb/' -%}
+  {%- capture sb_href %}{% include promo-url.liquid url=sb_raw slot="sidebar" %}{% endcapture -%}
+  {%- assign sb_href = sb_href | strip -%}
+  {%- assign is_external = false -%}
+  {%- if sb_href contains '://' -%}{%- assign is_external = true -%}{%- endif -%}
+  <aside class="kb-promo-sidebar" aria-label="{{ promo.sidebar_title | escape }}">
+    <div class="kb-promo-sidebar__card">
+      <p class="kb-promo-sidebar__title">{{ promo.sidebar_title | escape }}</p>
+      {%- if promo.sidebar_desc -%}
+        <p class="kb-promo-sidebar__desc">{{ promo.sidebar_desc | escape }}</p>
+      {%- endif -%}
+      {%- if promo.qr_image and promo.qr_image != '' -%}
+        <figure class="kb-promo-sidebar__qr">
+          <img
+            src="{% if promo.qr_image contains '://' %}{{ promo.qr_image | escape }}{% else %}{{ promo.qr_image | relative_url | escape }}{% endif %}"
+            alt="{{ promo.qr_caption | default: promo.sidebar_title | escape }}"
+            loading="lazy"
+            decoding="async"
+          >
+          {%- if promo.qr_caption -%}
+            <figcaption>{{ promo.qr_caption | escape }}</figcaption>
+          {%- endif -%}
+        </figure>
+      {%- endif -%}
+      {%- if promo.sidebar_cta -%}
+        <a class="kb-promo-sidebar__cta" href="{{ sb_href | escape }}"{% if is_external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ promo.sidebar_cta | escape }}</a>
+      {%- endif -%}
+    </div>
+  </aside>
+{%- endif -%}

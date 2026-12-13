@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Scaling Latent Reasoning via Looped Language Models"
-description: "好的，我将以世界顶级AI研究科学家的身份，遵循您的指示，撰写这份论文笔记。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "本文提出了一种名为Ouro的循环语言模型(Looped Language Model, LoopLM)，通过在预训练阶段引入潜在空间中的迭代计算，使得1.4B和2.6B参数的小模型能够达到比自身大2-3倍的SOTA模型（最高12B）的性能，从而开辟了一条提升模型参数效率的全新扩展路径。"
 topics:
   - "推理"
 related_tutorials:

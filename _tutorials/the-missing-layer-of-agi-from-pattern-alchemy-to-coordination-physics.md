@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "The Missing Layer of AGI: From Pattern Alchemy to Coordination Physics"
-description: "反驳“LLM死路论”！斯坦福提出AGI“缺失层”，用一个公式定义通往AGI之路。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "反驳“LLM死路论”！斯坦福提出AGI“缺失层”，用一个公式定义通往AGI之路。关于大型语言模型（LLM）的未来，AI领域正上演一场激烈的辩论。这场争论的核心究竟是什么？斯坦福大学的一篇重磅论文《The Missing Layer of AGI》给出了一个振聋发聩的答案：我们可能都搞错了重点。"
 topics:
   - "基础模型"
 related_tutorials:

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Generative AI"
-description: "Generative AI。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "通过学习数据分布，生成式模型能够生成新的合成样本。本文将相关概念定义如下：生成式AI模型：指使用机器学习架构（如深度神经网络）实现的生成式建模，能够基于从训练数据中学到的模式创建新数据样本。生成式AI系统：包含模型、数据处理和用户界面等组件的完整基础设施。"
 topics:
   - "基础模型"
 related_tutorials:

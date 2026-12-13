@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "QwenLong-L1.5: Post-Training Recipe for Long-Context Reasoning and Memory Management"
-description: "QwenLong-L1.5：挑战GPT-5，揭秘400万字长文本推理的“后训练”秘籍。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "QwenLong-L1.5：挑战GPT-5，揭秘400万字长文本推理的“后训练”秘籍。阿里巴巴通义实验室（Tongyi Lab）最新发布的 QwenLong-L1.5 给出了强有力的回应。这项研究并没有止步于模型架构的微调，而是提出了一套完整的后训练配方（Post-Training Recipe）。"
 topics:
   - "知识系统"
   - "推理"
@@ -10,6 +10,7 @@ related_tutorials:
   - "comet-collaborative-memory-transformer-for-efficient-long-context-modeling"
   - "rmaat-astrocyte-inspired-memory-compression-and-replay-for-efficient-long-contex"
   - "every-attention-matters-an-efficient-hybrid-architecture-for-long-context-reason"
+seo_title: "QwenLong-L1.5论文解读：超长上下文推理与记忆管理的后训练配方"
 ---
 
 ## QwenLong-L1.5：挑战GPT-5，揭秘400万字长文本推理的“后训练”秘籍

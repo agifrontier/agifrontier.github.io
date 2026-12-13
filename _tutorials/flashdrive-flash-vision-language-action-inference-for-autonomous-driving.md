@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "FlashDrive：打破VLA四级瓶颈，10B自动驾驶大模型提速4.7倍跨入实用门槛"
-description: "针对这一核心痛点，研究团队提出了名为 FlashDrive 的算法-系统协同优化框架。FlashDrive 并没有大动干戈去重构模型底座，而是针对流水线中四个阶段的具体冗余。"
+description: "端到端自动驾驶正在经历一场由视觉-语言-动作（Vision-Language-Action, VLA）模型引领的技术转向。然而，这类大模型通向车载落地的路径上横亘着一块巨大的绊脚石：计算开销极其昂贵。"
 arxiv_id: "2608.12932"
 paper_published: "2026-08-13"
 published_at: "2026-09-18T13:15:07.871050+08:00"

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "On the Convergence Rate of LoRA Gradient Descent"
-description: "LoRA收敛性之谜破解：首个 非渐进收敛速率证明。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "LoRA收敛性之谜破解：首个 非渐进收敛速率证明。在大模型微调的江湖中，低秩适配（Low-Rank Adaptation, LoRA）无疑是当之无愧的“顶流”。它以极低的计算成本和显存占用，实现了与全量微调相媲美的效果。"
 topics:
   - "模型训练"
 related_tutorials:

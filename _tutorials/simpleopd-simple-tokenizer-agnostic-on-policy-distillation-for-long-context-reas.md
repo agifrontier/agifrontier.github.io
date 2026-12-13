@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SimpleOPD：跨分词器在线蒸馏，数学证明提升21.2分超Gemini"
-description: "来自上海人工智能实验室（Shanghai Artificial Intelligence Laboratory）等机构的研究团队提出了全新的蒸馏框架 SimpleOPD 。"
+description: "在当前大语言模型的后训练进程中，提升复杂长链推理（Long Chain-of-Thought）能力几乎成为了各大实验室竞相攻坚的核心战场。无论是 OpenAI 的 o1 系列还是各类在国际数学奥赛（IMO）中斩获金牌水平的顶级系统，往往依赖数万甚至十万 Token 级别的严密推导演绎。"
 arxiv_id: "2608.14277"
 paper_published: "2026-08-14"
 published_at: "2026-09-27T13:15:07.328975+08:00"

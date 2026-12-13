@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "What Does Loss Optimization Actually Teach, If Anything? Knowledge Dynamics in Continual Pre-training of LLMs"
-description: "Loss一直降，模型却没学会？揭秘LLM持续预训练的“学习假象”。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "Loss一直降，模型却没学会？揭秘LLM持续预训练的“学习假象”。在大模型训练的常识中，有一个根深蒂固的信仰：Loss（损失函数）是真理。我们默认只要 Loss 曲线平滑下降，模型就在稳步变强，新的知识就在被“吸收”。"
 topics:
   - "模型训练"
   - "模型优化"

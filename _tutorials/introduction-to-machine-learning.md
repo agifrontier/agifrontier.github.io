@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Introduction to Machine Learning"
-description: "本文是一部综合性的教科书或讲义，旨在介绍机器学习领域的数学基础和核心技术。其内容组织体现了对该领域的系统性分类。"
+description: "本文是一部综合性的教科书或讲义，旨在介绍机器学习领域的数学基础和核心技术。其内容组织体现了对该领域的系统性分类。本文的结构本身就是一套对机器学习领域的分类体系 (taxonomy)。作者从数学基础出发，逐步深入到具体的算法和理论，其分类维度主要包括：。"
 topics:
   - "基础模型"
 related_tutorials:

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "An Information-Theoretic Framework for Robust Large Language Model Editing"
-description: "阿里IBKE：用“信息瓶颈”给大模型做脑部微创，知识编辑SOTA。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "阿里IBKE：用“信息瓶颈”给大模型做脑部微创，知识编辑SOTA。大模型（LLM）虽然博学，但它们也有一个致命弱点：知识会过时，且容易产生幻觉。当我们需要修正模型中的错误（例如“现任英国首相是谁”）时，重新训练整个模型无异于为了换个灯泡而重建整栋大楼——成本高昂且效率低下。"
 topics:
   - "基础模型"
 related_tutorials:

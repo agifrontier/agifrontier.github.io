@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Top 10 Open Challenges Steering the Future of Diffusion Language Model and Its Variants"
-description: "扩散模型能否颠覆GPT？华为诺亚详解阻碍DLM爆发的十大核心挑战。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "扩散模型能否颠覆GPT？华为诺亚详解阻碍DLM爆发的十大核心挑战。当下的 AI 领域，大语言模型（Large Language Models, LLMs）几乎等同于自回归（Auto-Regressive, AR）架构。"
 topics:
   - "多模态&视觉"
 related_tutorials:

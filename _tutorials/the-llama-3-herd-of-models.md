@@ -9,6 +9,7 @@ related_tutorials:
   - "llama-guard-llm-based-input-output-safeguard-for-human-ai-conversations"
   - "llama-adapter-efficient-fine-tuning-of-language-models-with-zero-init-attention"
   - "a-component-based-survey-of-interactions-between-large-language-models-and-multi"
+seo_title: "Llama 3技术报告解读：405B稠密架构、15T数据配方与多模态扩展"
 ---
 
 
@@ -87,9 +88,9 @@ Llama 3 采用了标准的密集型 Transformer 架构，其性能提升主要�
 | 注意力头数 | 32 | 64 | 128 |
 | 键/值头数 | 8 | 8 | 8 |
 | 峰值学习率 | 3 × 10⁻⁴ | 1.5 × 10⁻⁴ | 8 × 10⁻⁵ |
-| 激活函数 | SwiGLU |
-| 词汇表大小 | 128,000 |
-| 位置嵌入 | RoPE (θ = 500,000) |
+| 激活函数 | SwiGLU | SwiGLU | SwiGLU |
+| 词汇表大小 | 128,000 | 128,000 | 128,000 |
+| 位置嵌入 | RoPE (θ = 500,000) | RoPE (θ = 500,000) | RoPE (θ = 500,000) |
 
 **Table 3: Llama 3 关键超参数概览**
 

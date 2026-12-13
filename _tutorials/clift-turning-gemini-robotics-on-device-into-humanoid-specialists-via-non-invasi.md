@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "CLIFT：不碰权重做闭环，人形机器人两轮成功率逼近100%"
-description: "面对这一两难困境，来自具身智能前沿的研究团队提出了一套创新的非侵入式闭环迭代微调框架—— CLIFT （Closed-Loop Iterative Fine-Tuning）。"
+description: "在大模型技术重构具身智能（Embodied AI）的浪潮中，视觉-语言-动作（Vision-Language-Action, VLA）模型正迅速演进为人形机器人操纵的核心大脑。下游用户面对的是一个抽象的算子 。"
 arxiv_id: "2607.29172"
 paper_published: "2026-07-31"
 published_at: "2026-09-16T13:15:08.728194+08:00"

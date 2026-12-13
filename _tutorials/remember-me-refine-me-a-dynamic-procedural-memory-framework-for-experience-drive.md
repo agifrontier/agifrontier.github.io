@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Remember Me, Refine Me: A Dynamic Procedural Memory Framework for Experience-Driven Agent Evolution"
-description: "记忆即算力？阿里ReMe让8B模型超越14B，揭秘动态记忆进化论。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "记忆即算力？阿里ReMe让8B模型超越14B，揭秘动态记忆进化论。在这个“大力出奇迹”的时代，我们习惯了认为模型参数越大，能力越强。但阿里巴巴和上海交通大学的一项最新研究给出了一个反直觉的结论：一个拥有“聪明大脑”的小模型，完全可以战胜一个“健忘”的大模型。"
 topics:
   - "知识系统"
   - "AI Agent"

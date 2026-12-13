@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Large language models are not about language"
-description: "剑桥等名校联合檄文：LLM根本不懂语言！70MW能耗下的概率游戏。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "剑桥等名校联合檄文：LLM根本不懂语言！70MW能耗下的概率游戏。当全世界都在为 大语言模型 (Large Language Models, LLMs) 的流畅对话和惊人能力欢呼时，来自剑桥大学、麦考瑞大学等顶尖学府的语言学家们却泼下了一盆冷水。"
 topics:
   - "基础模型"
 related_tutorials:

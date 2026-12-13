@@ -1,0 +1,19 @@
+{%- assign promo = site.promo -%}
+{%- assign raw_url = include.url | default: promo.nav_url | default: '/go/kb/' | strip -%}
+{%- assign slot = include.slot | default: 'link' | strip -%}
+{%- assign slug = page.slug | default: page.url | remove_first: '/' | remove: 'index.html' | replace: '/', '-' | strip -%}
+{%- if slug == '' -%}{%- assign slug = 'home' -%}{%- endif -%}
+{%- assign utm_source = promo.utm_source | default: 'agifrontier_gh' | url_encode -%}
+{%- assign utm_medium = slot | url_encode -%}
+{%- assign utm_campaign = slug | url_encode -%}
+{%- if raw_url contains '://' -%}
+  {%- assign resolved_url = raw_url -%}
+{%- else -%}
+  {%- assign resolved_url = raw_url | relative_url -%}
+{%- endif -%}
+{%- if resolved_url contains '?' -%}
+  {%- assign sep = '&' -%}
+{%- else -%}
+  {%- assign sep = '?' -%}
+{%- endif -%}
+{{- resolved_url -}}{{- sep -}}utm_source={{- utm_source -}}&utm_medium={{- utm_medium -}}&utm_campaign={{- utm_campaign -}}

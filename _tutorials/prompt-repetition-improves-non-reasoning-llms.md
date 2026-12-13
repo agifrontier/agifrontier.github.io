@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Prompt Repetition Improves Non-Reasoning LLMs"
-description: "谷歌新发现：简单重复Prompt，大模型准确率暴涨且零额外延迟。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "谷歌新发现：简单重复Prompt，大模型准确率暴涨且零额外延迟。这听起来像是一个“愚人节玩笑”，或者某种玄学，但来自 Google Research 的最新研究表明：这不仅有效，而且效果惊人。要理解为什么“复读机”策略有效，我们需要回到大模型（LLM）的基本原理。"
 topics:
   - "推理"
 related_tutorials:

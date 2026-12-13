@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Memorization Dynamics in Knowledge Distillation for Language Models"
-description: "蒸馏即遗忘？大模型记忆率暴跌50%，揭秘知识蒸馏的“隐私红利”。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "蒸馏即遗忘？大模型记忆率暴跌50%，揭秘知识蒸馏的“隐私红利”。在当今的大模型（LLM）时代，知识蒸馏（Knowledge Distillation, KD）已经成为一种标准的“降本增效”手段。通常我们认为，蒸馏只是为了让小模型“变强”。"
 topics:
   - "模型优化"
 related_tutorials:

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A Survey of Weight Space Learning: Understanding, Representation, and Generation"
-description: "模型即数据！英伟达领衔，三大维度解读AI新前沿：权重空间学习。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "模型即数据！英伟达领衔，三大维度解读AI新前沿：权重空间学习。当今的AI世界，我们仿佛置身于一个由海量预训练模型构成的“模型动物园”（Model Zoo）。从GPT系列到Stable Diffusion，无数强大的模型被创造和分享。"
 topics:
   - "基础模型"
 related_tutorials:

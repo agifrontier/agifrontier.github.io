@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Sparse Attention Post-Training for Mechanistic Interpretability"
-description: "大模型“瘦身”革命：砍掉99.7%注意力连接，内部电路清晰100倍且性能不降！。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "大模型“瘦身”革命：砍掉99.7%注意力连接，内部电路清晰100倍且性能不降！大型语言模型（LLM）的能力日益强大，但其内部工作机制却像一个难以捉摸的“黑箱”，这极大地限制了我们对它的信任和进一步优化。"
 topics:
   - "模型训练"
   - "模型优化"

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "MoEBlaze: Breaking the Memory Wall for Efficient MoE Training on Modern GPUs"
-description: "MoEBlaze：打破显存墙！Meta提出MoE训练新框架，速度飙升4倍。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "MoEBlaze：打破显存墙！Meta提出MoE训练新框架，速度飙升4倍。在当今的大模型时代，混合专家模型（Mixture-of-Experts, MoE） 已经成为了扩展模型参数量的首选架构。但 MoE 的训练并非一帆风顺。"
 topics:
   - "知识系统"
   - "模型训练"

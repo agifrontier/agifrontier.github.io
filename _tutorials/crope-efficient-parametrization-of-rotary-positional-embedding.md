@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "CRoPE: Efficient Parametrization of Rotary Positional Embedding"
-description: "RoPE“瘦身”术：砍掉Attention层50%参数，性能却几乎无损。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "RoPE“瘦身”术：砍掉Attention层50%参数，性能却几乎无损。Transformer 架构如今已是大语言模型的绝对基石，而 旋转位置编码（Rotary Positional Embedding, RoPE） 更是其中的“标配”。"
 topics:
   - "RAG"
 related_tutorials:

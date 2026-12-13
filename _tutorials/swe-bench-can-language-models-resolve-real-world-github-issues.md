@@ -9,6 +9,7 @@ related_tutorials:
   - "better-world-models-can-lead-to-better-post-training-performance"
   - "empowering-real-world-a-survey-on-the-technology-practice-and-evaluation-of-llm-"
   - "mai-ui-technical-report-real-world-centric-foundation-gui-agents"
+seo_title: "SWE-bench论文解读：真实GitHub仓库代码修复基准与大模型工程能力评估"
 ---
 
 

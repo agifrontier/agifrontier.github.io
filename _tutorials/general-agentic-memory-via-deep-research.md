@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "General Agentic Memory Via Deep Research"
-description: "AI记忆革命GAM：用“即时研究”取代静态压缩，长文本任务准确率超90%！。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "AI记忆革命GAM：用“即时研究”取代静态压缩，长文本任务准确率超90%！传统的记忆方法就像考前死记硬背，试图把所有知识都压缩进一个“小抄”里。这种方式不可避免地会丢失大量细节，导致AI在处理复杂任务时“失忆”。"
 topics:
   - "知识系统"
   - "AI Agent"

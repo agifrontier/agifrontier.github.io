@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Adaptation of Agentic AI"
-description: "13所顶尖名校联手：Agentic AI 适配的 4 大核心范式与未来路线图。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "13所顶尖名校联手：Agentic AI 适配的 4 大核心范式与未来路线图。核心症结在于：通用的基础模型（Foundation Models）并不等同于专业的智能体系统。为了填补这一鸿沟，“适配”（Adaptation）成为了连接通用模型与特定任务的关键桥梁。"
 topics:
   - "AI Agent"
 related_tutorials:

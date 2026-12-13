@@ -9,6 +9,7 @@ related_tutorials:
   - "a-multitask-multilingual-multimodal-evaluation-of-chatgpt-on-reasoning-hallucina"
   - "a-survey-on-agentic-multimodal-large-language-models"
   - "a-survey-on-multimodal-large-language-models"
+seo_title: "多模态深度学习技术手册解读：跨模态融合、对齐架构与核心演进"
 ---
 
 

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "DR Tulu: Reinforcement Learning with Evolving Rubrics for Deep Research"
-description: "AI自己当“考官”：DR Tulu-8B用进化标尺实现顶级研究，成本降低近1000倍。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "AI自己当“考官”：DR Tulu-8B用进化标尺实现顶级研究，成本降低近1000倍。当AI Agent被要求撰写一篇深度研究报告时，它不仅要规划、搜索、综合信息，还要给出可靠的引用。这正是“深度研究”（Deep Research）任务的难点所在。"
 topics:
   - "强化学习"
 related_tutorials:

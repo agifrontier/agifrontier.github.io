@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Wait, Wait, Wait... Why Do Reasoning Models Loop?"
-description: "DeepSeek-R1变“复读机”？MIT揭秘：蒸馏导致死循环暴增，调高温度治标不治本。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "DeepSeek-R1变“复读机”？MIT揭秘：蒸馏导致死循环暴增，调高温度治标不治本。这种“死循环”（Looping）现象并非个例，而是当前长思维链推理模型面临的一个普遍顽疾。虽然大多数开发者建议通过调高“温度”（Temperature）参数来缓解这一问题，但这真的触及病灶了吗？"
 topics:
   - "推理"
 related_tutorials:

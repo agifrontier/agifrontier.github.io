@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Understanding and Steering the Cognitive Behaviors of Reasoning Models at Test-Time"
-description: "拒绝“过度思考”！CREST让大模型推理提速37.6%，精度暴涨17.5%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "拒绝“过度思考”！CREST让大模型推理提速37.6%，精度暴涨17.5%。来自Together AI、悉尼大学和德克萨斯大学奥斯汀分校的研究团队给出了答案。他们不仅发现了大模型中专门负责“纠结”的认知注意力头（Cognitive Heads），还提出了一种无需训练的推理解码策略——CREST。"
 topics:
   - "推理"
 related_tutorials:

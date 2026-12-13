@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "QueryProof：7B规则Agent击败32B，单次正确成本降低71%"
-description: "研究提出了一个名为 WarehouseReliabilityBench（WRB）的全新评测基准，并设计了一个名为 QueryProof 的 7B 级别分析 Agent。"
+description: "在大模型落地企业数据分析的浪潮中，Text-to-SQL 一直被视作最标准、最直接的落地场景。无论是早期的 Spider 基准，还是近年来强调脏数据和复杂查询的 BIRD，整个学术界和工业界的评测逻辑几乎都建立在一个默认前提之上：用户的每一个提问背后，都存在一段唯一正确的标准 SQL。"
 arxiv_id: "2608.09254"
 paper_published: "2026-08-10"
 published_at: "2026-09-28T13:15:07.830421+08:00"

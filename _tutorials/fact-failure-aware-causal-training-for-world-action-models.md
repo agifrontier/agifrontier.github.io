@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "FACT：颠倒动作与未来生成顺序，把失败轨迹变成因果监督"
-description: "他们提出了 FACT（Failure-Aware Causal Training）框架，打破了“先脑补未来、再倒推动作”的定势，颠倒为“先决策动作、再因果推演未来与任务进展”。"
+description: "在具身智能与机器人策略学习中，世界动作模型（World-Action Models，简称 WAMs）正逐渐成为一股核心力量。然而，现有的世界模型在落地时普遍遭遇了一个尴尬的理论悖论。这两种范式几乎都建立在人类专家的“成功演示数据”之上。"
 arxiv_id: "2608.10232"
 paper_published: "2026-08-10"
 published_at: "2026-09-18T13:15:07.871050+08:00"

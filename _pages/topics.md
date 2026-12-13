@@ -3,7 +3,7 @@ layout: default
 permalink: /topics/
 title: AI 主题导航
 seo_title: AI 主题导航：Agent、RAG、推理、多模态论文
-description: 按 AI Agent、RAG、知识系统、推理、强化学习、多模态、具身智能等独立主题浏览 AI 前沿论文解读。
+description: 按 AI Agent、RAG、知识系统、大模型推理、强化学习、模型训练与优化、多模态、具身智能等16个独立研究主题浏览全站AI前沿论文深度解读与专题导航。
 nav: true
 nav_order: 2
 ---

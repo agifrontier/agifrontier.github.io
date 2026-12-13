@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Transformers learn factored representations"
-description: "Transformer的世界观：自动将指数级复杂世界拆解为线性正交因子。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "Transformer的世界观：自动将指数级复杂世界拆解为线性正交因子。DeepMind、牛津大学等机构的最新研究给出了肯定的答案。这不仅解释了 Transformer 为何高效，更揭示了其内部“世界模型”的几何构造。"
 topics:
   - "基础模型"
 related_tutorials:

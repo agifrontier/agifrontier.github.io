@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A Survey of Inductive Reasoning for Large Language Models"
-description: "本节介绍归纳推理的相关概念、应用场景及其重要性。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "本文是首篇针对大语言模型（LLMs）归纳推理能力的全面综述，系统性地梳理了增强方法、评测基准和理论分析，为该领域的研究奠定了基础。大语言模型 (Large Language Models, LLMs)：自 Transformer 架构成为主流以来，预训练语言模型（PLMs）迅速发展。"
 topics:
   - "推理"
 related_tutorials:

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP：多轮工具调用翻车往往不是选错工具，而是参数断了因果链"
-description: "华为与独立研究者共同提出的 SAP（State-Guided Data Synthesis with Argument Provenance） 框架，正是为了补齐这块拼图。"
+description: "在当前大语言模型向自主智能体（Agent）演进的路线中，多轮工具调用（Multi-turn Tool Use）被公认为最关键、但也最脆弱的一环。很多时候，智能体面对复杂长链路任务并非“不知道该调用哪个 API”，而是在漫长的交互和多轮环境反馈中，把函数参数填错了。"
 arxiv_id: "2609.06124"
 paper_published: "2026-09-05"
 published_at: "2026-09-12T13:15:08.779692+08:00"

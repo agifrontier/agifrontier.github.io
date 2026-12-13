@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Short-Context Dominance: How Much Local Context Natural Language Actually Needs?"
-description: "80%的预测只需96个Token！DeepMind揭示大模型“短视”的秘密。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "80%的预测只需96个Token！DeepMind揭示大模型“短视”的秘密。最近，Google DeepMind的一项研究给出了一个惊人的答案。他们发现，对于高达7000 Token的序列，75-80%的预测任务，模型其实只需要最后96个Token就足够了！"
 topics:
   - "基础模型"
 related_tutorials:

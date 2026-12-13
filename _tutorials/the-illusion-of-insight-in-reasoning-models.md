@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "The Illusion of Insight in Reasoning Models"
-description: "普林斯顿揭秘：模型“顿悟”竟是幻觉？百万推理轨迹拆解“自我修正”真相。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "普林斯顿揭秘：模型“顿悟”竟是幻觉？百万推理轨迹拆解“自我修正”真相。DeepSeek-R1-Zero 的横空出世，让一种现象备受瞩目：模型在推理过程中突然输出一句“Wait... let’s re-evaluate”（等等，让我们重新评估一下），然后神奇地修正了之前的错误。"
 topics:
   - "推理"
 related_tutorials:

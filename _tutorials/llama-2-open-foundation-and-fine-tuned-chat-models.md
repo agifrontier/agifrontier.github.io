@@ -9,6 +9,7 @@ related_tutorials:
   - "llama-guard-llm-based-input-output-safeguard-for-human-ai-conversations"
   - "the-llama-3-herd-of-models"
   - "the-2025-foundation-model-transparency-index"
+seo_title: "Llama 2论文解读：7B至70B开源大模型预训练、RLHF对齐与安全微调"
 ---
 
 
@@ -62,7 +63,8 @@ Llama 2 基础模型是对 Llama 1 的一次重大升级，其改进主要体现
 | **上下文长度** | 2048 | 4096 |
 | **GQA** | ✗ | 仅 34B 和 70B 模型使用 ✓ |
 | **Tokens** | 1.0T / 1.4T | 2.0T |
-| *表1：Llama 1 与 Llama 2 模型属性对比。* |
+
+*表1：Llama 1 与 Llama 2 模型属性对比。*
 
 ### 微调 Llama 2-Chat
 

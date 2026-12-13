@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Larger Datasets Can Be Repeated More: A Theoretical Analysis of Multi-Epoch Scaling in Linear Regression"
-description: "数据告急？北大清华发现：数据集越大，重复训练收益越高，价值可达logN倍。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "这个理论结果带来了一个极其重要的实践启示：数据集越大，重复训练的边际效益递减得越慢，数据复用的上限也越高。换句话说，拥有一个10TB数据集的研究者，可能会发现训练8轮、10轮依然有显著收益；而对于一个只有1TB数据集的团队，可能在4轮之后效果就大打折扣了。"
 topics:
   - "AI理论"
 related_tutorials:

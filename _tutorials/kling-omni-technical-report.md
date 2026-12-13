@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Kling-Omni Technical Report"
-description: "10步推理生成电影级视频：快手Kling-Omni全能架构揭秘。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "10步推理生成电影级视频：快手Kling-Omni全能架构揭秘。视频生成领域长期存在着一种“割裂感”：有的模型擅长文生视频，有的专精于视频编辑，而有的则需要借助外部工具才能理解复杂的视觉指令。这种“流水线式”的拼凑方案，不仅效率低下，更难以捕捉用户细腻的创作意图。"
 topics:
   - "基础模型"
 related_tutorials:

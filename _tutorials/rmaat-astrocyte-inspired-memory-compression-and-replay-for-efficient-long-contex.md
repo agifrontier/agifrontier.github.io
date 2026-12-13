@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "RMAAT: Astrocyte-Inspired Memory Compression and Replay for Efficient Long-Context Transformers"
-description: "模拟大脑“胶质细胞”！RMAAT解锁线性注意力，长序列训练显存效率暴涨。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "模拟大脑“胶质细胞”！RMAAT解锁线性注意力，长序列训练显存效率暴涨。Transformer 架构虽然统治了自然语言处理领域，但它一直背负着一个沉重的“包袱”：自注意力机制的二次方复杂度（O(N^2)）。"
 topics:
   - "知识系统"
 related_tutorials:

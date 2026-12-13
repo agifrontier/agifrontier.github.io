@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Every Token Counts: Generalizing 16M Ultra-Long Context in Large Language Models"
-description: "1600万Token上下文！蚂蚁HSA模型实现90%准确率，揭秘超长记忆关键。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "1600万Token上下文！蚂蚁HSA模型实现90%准确率，揭秘超长记忆关键。如果模型能处理无限长的上下文，它就能将世界知识、用户偏好甚至专业技能都从上下文中即时获取，而非依赖于昂贵且缓慢的模型重训。"
 topics:
   - "基础模型"
 related_tutorials:

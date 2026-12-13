@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Decide Then Retrieve: A Training-Free Framework with Uncertainty-Guided Triggering and Dual-Path Retrieval"
-description: "告别“无脑”检索：无需训练，DTR框架利用不确定性让RAG性能全面提升。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "告别“无脑”检索：无需训练，DTR框架利用不确定性让RAG性能全面提升。现有的检索增强生成（RAG）系统往往患有一种“强迫症”：无论用户的问题是简单如“1+1等于几”，还是复杂如“量子纠缠的原理”，它们都会机械地触发检索流程。"
 topics:
   - "RAG"
   - "模型训练"

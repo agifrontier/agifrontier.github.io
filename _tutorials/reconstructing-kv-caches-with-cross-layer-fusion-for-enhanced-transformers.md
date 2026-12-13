@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Reconstructing KV Caches with Cross-layer Fusion For Enhanced Transformers"
-description: "KV缓存减半，性能反超！阿里FusedKV揭示K/V不对称共享新范式。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "KV缓存减半，性能反超！阿里FusedKV揭示K/V不对称共享新范式。大模型处理长文本的能力越来越强，但一个幽灵始终在数据中心徘徊——那就是庞大的键值缓存（Key-Value Cache, KV Cache）。"
 topics:
   - "基础模型"
 related_tutorials:

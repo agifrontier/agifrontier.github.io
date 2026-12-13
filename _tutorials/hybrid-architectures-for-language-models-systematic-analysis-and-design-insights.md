@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Hybrid Architectures for Language Models: Systematic Analysis and Design Insights"
-description: "本文系统性地分析和评估了语言模型的混合架构（层间与层内），发现层内混合策略在模型质量与计算效率之间取得了最佳的帕累托前沿 (Pareto-frontier)。"
+description: "本文系统性地分析和评估了语言模型的混合架构（层间与层内），发现层内混合策略在模型质量与计算效率之间取得了最佳的帕累托前沿 (Pareto-frontier)。本文的核心是围绕两种混合语言模型架构展开的，它们都是对现有基础模块（Transformer和Mamba）的组合：。"
 topics:
   - "基础模型"
 related_tutorials:

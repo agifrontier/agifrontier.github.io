@@ -10,6 +10,7 @@ related_tutorials:
   - "judging-llm-as-a-judge-with-mt-bench-and-chatbot-arena"
   - "direct-preference-optimization-your-language-model-is-secretly-a-reward-model"
   - "dual-weighted-reinforcement-learning-for-generative-preference-modeling"
+seo_title: "Chatbot Arena论文解读：众包盲测对战、统计评分与人类偏好排名"
 ---
 
 

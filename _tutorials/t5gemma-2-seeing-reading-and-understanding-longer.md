@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "T5Gemma 2: Seeing, Reading, and Understanding Longer"
-description: "Google DeepMind重磅发布T5Gemma 2：让Encoder-Decoder架构在长文本与多模态中强势回归。"
+description: "近日，DeepMind发布了T5Gemma 2，这是对其轻量级Encoder-Decoder模型家族的最新升级。它不仅继承了T5的衣钵，更融合了Gemma 3的强大基因，在多模态理解、长文本处理以及多语言能力上展现出了惊人的潜力。"
 topics:
   - "基础模型"
 related_tutorials:
@@ -9,6 +9,7 @@ related_tutorials:
   - "a-survey-of-weight-space-learning-understanding-representation-and-generation"
   - "the-two-stage-decision-sampling-hypothesis-understanding-the-emergence-of-self-r"
   - "understanding-robustness-of-model-editing-in-code-llms-an-empirical-study"
+seo_title: "T5Gemma 2论文解读：Encoder-Decoder架构在长文本与多模态理解的回归"
 ---
 
 ## Google DeepMind重磅发布T5Gemma 2：让Encoder-Decoder架构在长文本与多模态中强势回归

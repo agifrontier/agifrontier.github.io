@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SPECTRA：冲破2-bit悬崖，将KV Cache压缩推至12倍"
-description: "为此，来自诺基亚（Nokia）与莱斯大学（Rice University）的研究团队提出了名为 SPECTRA 的全新免微调、即插即用 KV Cache 编解码方案。"
+description: "在大模型迈入智能体（Agent）与长文本时代后，显卡显存的第一杀手不再是静态的模型权重，而是动态膨胀的键值缓存（KV Cache）。当上下文窗口拉长到数万甚至数十万 Token 时，自注意力机制在每一步生成中都需要完整遍历并加载全部历史键值对。"
 arxiv_id: "2608.07915"
 paper_published: "2026-08-08"
 published_at: "2026-10-05T13:15:07.965576+08:00"

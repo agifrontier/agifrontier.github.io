@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Scaling and context steer LLMs along the same computational path as the human brain"
-description: "LLM与人脑“神同步”：Meta AI证实模型越大，计算路径越像人。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "LLM与人脑“神同步”：Meta AI证实模型越大，计算路径越像人。来自Meta AI、PSL大学等机构的最新研究给出了一个惊人答案：不仅有，而且它们的计算路径还高度同步！这项研究发现，LLM处理信息的顺序与人脑惊人地相似。"
 topics:
   - "基础模型"
 related_tutorials:

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "ReX-MLE: The Autonomous Agent Benchmark for Medical Imaging Challenges"
-description: "GPT-5也排0%分位？ReX-MLE揭秘：顶尖AI智能体为何搞不定医学影像。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "GPT-5也排0%分位？ReX-MLE揭秘：顶尖AI智能体为何搞不定医学影像。哈佛医学院等机构的最新研究给 AI 泼了一盆冷水。他们推出了一个名为 ReX-MLE 的全新基准测试，专门评估 AI 智能体在医学影像挑战中的表现。"
 topics:
   - "AI Agent"
   - "AI评测"

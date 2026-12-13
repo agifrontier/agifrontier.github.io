@@ -9,6 +9,7 @@ related_tutorials:
   - "a-survey-of-weight-space-learning-understanding-representation-and-generation"
   - "mamba-linear-time-sequence-modeling-with-selective-state-spaces"
   - "ssl4rl-revisiting-self-supervised-learning-as-intrinsic-reward-for-visual-langua"
+seo_title: "Vision Mamba论文解读：双向状态空间模型替代自注意力的视觉骨干网络"
 ---
 
 

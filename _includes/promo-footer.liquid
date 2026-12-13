@@ -1,0 +1,28 @@
+{%- assign promo = site.promo -%}
+{%- if promo and promo.enabled -%}
+  {%- assign ft_raw = promo.footer_url | default: promo.sidebar_url | default: promo.nav_url | default: '/go/kb/' -%}
+  {%- capture ft_href %}{% include promo-url.liquid url=ft_raw slot="article_footer" %}{% endcapture -%}
+  {%- assign ft_href = ft_href | strip -%}
+  {%- assign is_external = false -%}
+  {%- if ft_href contains '://' -%}{%- assign is_external = true -%}{%- endif -%}
+  <section class="kb-promo-footer" aria-labelledby="kb-promo-footer-title">
+    <div class="kb-promo-footer__body">
+      <h2 id="kb-promo-footer-title" class="kb-promo-footer__title">{{ promo.footer_title | default: '延伸阅读与资料获取' | escape }}</h2>
+      <p class="kb-promo-footer__desc">{{ promo.footer_desc | default: promo.sidebar_desc | escape }}</p>
+      <a class="kb-promo-footer__cta" href="{{ ft_href | escape }}"{% if is_external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ promo.footer_cta | default: promo.sidebar_cta | default: '前往完整知识库' | escape }} &rarr;</a>
+    </div>
+    {%- if promo.qr_image and promo.qr_image != '' -%}
+      <figure class="kb-promo-footer__qr">
+        <img
+          src="{% if promo.qr_image contains '://' %}{{ promo.qr_image | escape }}{% else %}{{ promo.qr_image | relative_url | escape }}{% endif %}"
+          alt="{{ promo.qr_caption | default: promo.sidebar_title | escape }}"
+          loading="lazy"
+          decoding="async"
+        >
+        {%- if promo.qr_caption -%}
+          <figcaption>{{ promo.qr_caption | escape }}</figcaption>
+        {%- endif -%}
+      </figure>
+    {%- endif -%}
+  </section>
+{%- endif -%}

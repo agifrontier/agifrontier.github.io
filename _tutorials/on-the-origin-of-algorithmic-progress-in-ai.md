@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "On the Origin of Algorithmic Progress in AI"
-description: "AI效率万倍增长神话破灭？MIT研究：90%的功劳来自Transformer的规模效应。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "AI效率万倍增长神话破灭？MIT研究：90%的功劳来自Transformer的规模效应。来自MIT和Olin学院的一项最新研究，对这个“算法进步神话”提出了颠覆性的挑战。为了探究这22000倍效率增益的来源，研究者们首先采取了一种直接的方法：消融实验（ablation experiments）。"
 topics:
   - "基础模型"
 related_tutorials:

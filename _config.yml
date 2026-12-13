@@ -68,6 +68,32 @@ max_width: 700px
 # TODO: add layout settings (single page vs. multi-page)
 
 # -----------------------------------------------------------------------------
+# Hot-switchable Lead / Knowledge Base Promo Configuration
+# -----------------------------------------------------------------------------
+# Set enabled: true once the target Feishu public page / standalone domain and
+# optional QR image are ready. All 4 slots (top nav, post-TL;DR link, desktop
+# sticky sidebar, end-of-article block) plus /go/kb/ read from this single block.
+promo:
+  enabled: false
+  nav_enabled: true
+  nav_label: "完整知识库"
+  nav_url: "/go/kb/"
+  target_url: "/guides/" # Replace with Feishu public page or standalone KB URL when ready
+  tldr_text: "本文收录于《AI 大模型与论文知识库》，包含系统专题路线与中文对照资料"
+  tldr_cta: "查看完整知识库"
+  sidebar_title: "AI 大模型知识库"
+  sidebar_desc: "按大模型、Agent、RAG、多模态与具身智能持续整理的结构化资料与专题索引。"
+  sidebar_cta: "进入知识库"
+  sidebar_url: "/go/kb/"
+  footer_title: "延伸阅读与资料获取"
+  footer_desc: "如果你想按主题系统查阅相关论文解读、术语对照与专题阅读路线，可前往完整知识库目录。"
+  footer_cta: "前往完整知识库"
+  footer_url: "/go/kb/"
+  qr_image: "" # e.g. "/assets/img/kb-qr.png" (hidden automatically when blank)
+  qr_caption: "扫码获取完整版专题目录"
+  utm_source: "agifrontier_gh"
+
+# -----------------------------------------------------------------------------
 # Open Graph & Schema.org
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
@@ -242,75 +268,75 @@ tutorial_topics:
   - name: AI Agent
     slug: ai-agent
     seo_title: AI Agent论文解读：智能体架构、工具调用与评测
-    description: 聚合AI Agent论文解读，覆盖智能体架构、工具调用、规划记忆、多智能体协作、Agent Harness与基准评测等前沿研究。
+    description: 聚合AI Agent前沿论文深度解读，系统覆盖智能体架构、工具调用、长程规划与记忆、多智能体协作、Agent Harness及基准评测等核心研究与工程实践。
   - name: RAG
     slug: rag
     legacy_slug: rag-knowledge
     seo_title: RAG论文解读：检索增强生成、知识库与最新研究
-    description: 聚合RAG论文解读，覆盖检索增强生成、向量检索、知识库构建、长文本问答、GraphRAG及企业知识应用等研究进展。
+    description: 聚合RAG检索增强生成前沿论文解读，全面覆盖向量与混合检索、知识库构建、长文本问答、GraphRAG、重排优化及企业级知识检索应用进展。
   - name: 知识系统
     slug: knowledge-systems
     seo_title: 知识系统论文解读：知识图谱、记忆与信息检索
-    description: 聚合AI知识系统论文解读，覆盖知识图谱、长期记忆、信息检索、知识组织、知识更新与可信问答等核心方法。
+    description: 聚合AI知识系统前沿论文解读，深入探讨知识图谱构建、大模型长期记忆、语义信息检索、知识组织演化、持续更新与可信溯源问答等核心方法。
   - name: 推理
     slug: reasoning
     legacy_slug: reasoning-rl
     seo_title: 大模型推理论文解读：思维链、搜索与测试时计算
-    description: 聚合大模型推理论文解读，覆盖思维链、搜索规划、数学推理、测试时计算、过程监督与复杂问题求解等研究方向。
+    description: 聚合大模型推理方向前沿论文解读，系统梳理思维链、树搜索与规划、数学及代码推理、测试时计算扩展、过程奖励监督与复杂问题求解进展。
   - name: 强化学习
     slug: reinforcement-learning
     seo_title: 强化学习论文解读：RLHF、策略优化与智能体训练
-    description: 聚合强化学习论文解读，覆盖RLHF、策略优化、奖励建模、离线强化学习、智能体训练与大模型后训练等最新研究。
+    description: 聚合大模型强化学习论文解读，全面覆盖RLHF、DPO与GRPO策略优化、奖励建模、离线强化学习、多轮智能体训练及推理后训练核心技术。
   - name: 模型训练
     slug: model-training
     seo_title: 大模型训练论文解读：预训练、微调与数据配方
-    description: 聚合大模型训练论文解读，覆盖预训练、指令微调、数据配方、分布式训练、持续学习与高效训练系统等关键技术。
+    description: 聚合大模型训练技术论文解读，深入探讨大规模预训练、指令微调、数据配方与课程学习、分布式并行训练、持续学习及高效训练系统架构实践。
   - name: 模型优化
     slug: model-optimization
     seo_title: 模型优化论文解读：压缩、量化与推理加速
-    description: 聚合模型优化论文解读，覆盖模型压缩、量化、剪枝、蒸馏、稀疏化、推理加速、低成本部署与硬件协同优化等工程方法。
+    description: 聚合大模型优化与加速论文解读，系统涵盖模型压缩、低比特量化、结构化剪枝、知识蒸馏、稀疏注意力、KV缓存优化与硬件协同低成本部署方案。
   - name: "多模态&视觉"
     slug: multimodal
     legacy_slugs:
       - multimodal-vision
       - computer-vision
     seo_title: 多模态&视觉论文解读：视觉语言模型与生成技术
-    description: 聚合多模态与计算机视觉论文解读，覆盖视觉语言模型、图像理解、视频生成、视觉表征、跨模态对齐与统一建模。
+    description: 聚合多模态与计算机视觉前沿论文解读，覆盖视觉语言大模型、图像与文档理解、视频生成、视觉表征学习、跨模态对齐及原生多模态统一建模方法。
   - name: 具身智能
     slug: embodied-ai
     legacy_slug: embodied-robotics
     seo_title: 具身智能论文解读：机器人、VLA与世界模型
-    description: 聚合具身智能论文解读，覆盖机器人学习、视觉语言动作模型、世界模型、操作导航、仿真训练与真实环境部署。
+    description: 聚合具身智能与机器人学习前沿论文解读，系统梳理视觉语言动作模型（VLA）、物理世界模型、灵巧操作与导航、仿真数据生成及真机部署实践。
   - name: AI安全
     slug: ai-safety
     legacy_slug: ai-safety-evaluation
     seo_title: AI安全论文解读：对齐、可控性与风险治理
-    description: 聚合AI安全论文解读，覆盖模型对齐、越狱防御、可控生成、红队测试、隐私安全、风险识别、治理机制与可信部署实践。
+    description: 聚合AI安全与对齐前沿论文解读，深入探讨价值对齐、越狱与提示注入防御、可控安全生成、自动化红队测试、隐私保护及可信治理部署机制。
   - name: AI评测
     slug: ai-evaluation
     seo_title: AI评测论文解读：基准测试、LLM裁判与能力测量
-    description: 聚合AI评测论文解读，覆盖基准测试、LLM-as-a-Judge、能力测量、可靠性评估、Agent评测与数据污染检测。
+    description: 聚合AI评测与基准方法论论文解读，系统涵盖大模型综合基准测试、LLM-as-a-Judge自动评审、能力边界测量、智能体评测与防数据污染检测。
   - name: 数据工程
     slug: data-engineering
     legacy_slug: data-ai-engineering
     seo_title: AI数据工程论文解读：数据治理、合成与质量优化
-    description: 聚合AI数据工程论文解读，覆盖数据清洗、数据合成、质量评估、数据选择、数据治理、大模型数据流水线与生产实践。
+    description: 聚合AI数据工程前沿论文解读，全面覆盖预训练与后训练数据清洗、合成数据生成、样本质量评估与筛选、数据配比治理及大模型数据流水线实践。
   - name: AI工程
     slug: ai-engineering
     seo_title: AI工程论文解读：大模型系统、部署与基础设施
-    description: 聚合AI工程论文解读，覆盖大模型服务、推理系统、Agent基础设施、可观测性、成本优化与生产环境部署实践。
+    description: 聚合AI工程与系统架构论文解读，深入探讨大模型推理服务引擎、算子与显存调度、Agent运行时基础设施、系统可观测性及生产环境降本增效实践。
   - name: 行业应用
     slug: industry-applications
     seo_title: AI行业应用论文解读：医疗、金融、教育与科研
-    description: 聚合AI行业应用论文解读，覆盖医疗、金融、教育、科研、工业与软件工程等领域的模型方法、评测和落地经验。
+    description: 聚合AI行业应用前沿论文解读，系统梳理大模型与智能体在医疗健康、金融投研、教育辅导、AI for Science科研、工业制造及软件工程中的落地方法与评测。
   - name: 基础模型
     slug: foundation-models
     seo_title: 基础模型论文解读：LLM架构、能力与扩展规律
-    description: 聚合基础模型论文解读，覆盖大语言模型架构、扩展规律、涌现能力、预训练机制、模型分析与下一代基础模型。
+    description: 聚合基础模型前沿论文解读，深入解析大语言模型核心架构演进、MoE与线性注意力、Scaling Law扩展规律、涌现能力、预训练机制及代表性技术报告。
   - name: AI理论
     slug: ai-theory
     seo_title: AI理论论文解读：学习理论、机制分析与能力边界
-    description: 聚合AI理论论文解读，覆盖学习理论、泛化机制、表示能力、可解释性、复杂性分析、人工智能能力边界与前沿理论问题。
+    description: 聚合人工智能基础理论论文解读，系统探讨深度学习泛化机制、表征能力与可解释性、优化收敛动力学、计算复杂性分析及大模型能力边界前沿研究。
 
 tutorial_topic_per_page: 24
 

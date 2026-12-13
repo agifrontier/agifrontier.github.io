@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "An Information Theoretic Perspective on Agentic System Design"
-description: "斯坦福Agent新解：3B模型压缩上下文，99%性能仅需26%成本。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "斯坦福Agent新解：3B模型压缩上下文，99%性能仅需26%成本。在这些光鲜亮丽的系统背后，往往隐藏着一种通用的架构模式：多模型协作。但这里存在一个巨大的盲区：我们该如何科学地设计这种“压缩-预测”系统？"
 topics:
   - "AI Agent"
 related_tutorials:

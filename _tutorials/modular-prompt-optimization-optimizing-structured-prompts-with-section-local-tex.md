@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Modular Prompt Optimization: Optimizing Structured Prompts with Section-Local Textual Gradients"
-description: "像搭积木一样优化Prompt：CMU新作MPO，分块微调击败TextGrad。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "像搭积木一样优化Prompt：CMU新作MPO，分块微调击败TextGrad。现有的自动提示优化方法（如TextGrad）往往将Prompt视为一整块不可分割的文本进行“全局手术”。为什么小模型（如LLaMA-3 8B）在复杂任务上表现不稳定？"
 topics:
   - "模型训练"
   - "模型优化"

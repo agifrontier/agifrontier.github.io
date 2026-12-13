@@ -9,6 +9,7 @@ related_tutorials:
   - "llms-encode-how-difficult-problems-are"
   - "loong-synthesize-long-chain-of-thoughts-at-scale-through-verifiers"
   - "modeling-language-as-a-sequence-of-thoughts"
+seo_title: "Graph of Thoughts思维图论文解读：图结构聚合与变换突破链式推理局限"
 ---
 
 

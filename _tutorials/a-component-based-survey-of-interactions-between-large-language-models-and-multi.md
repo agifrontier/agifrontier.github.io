@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A Component-Based Survey of Interactions between Large Language Models and Multi-Armed Bandits"
-description: "LLM遇上多臂老虎机：首篇组件级综述揭秘“双向增强”决策智能。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "LLM遇上多臂老虎机：首篇组件级综述揭秘“双向增强”决策智能。中国农业大学等机构的研究团队近日发布了首篇系统性综述，从组件（Component-Based）的视角，深入剖析了LLM与MAB之间的“双向奔赴”。"
 topics:
   - "基础模型"
 related_tutorials:

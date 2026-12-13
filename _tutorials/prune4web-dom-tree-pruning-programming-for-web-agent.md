@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Prune4Web: DOM Tree Pruning Programming for Web Agent"
-description: "LLM不读万行代码：Prune4Web让网页元素定位精度飙升至88%！。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "LLM不读万行代码：Prune4Web让网页元素定位精度飙升至88%！当AI Agent试图帮我们在复杂的网页上预订机票或在线购物时，它们常常会“迷失”在由成千上万行代码组成的文档对象模型（DOM）中。"
 topics:
   - "AI Agent"
 related_tutorials:

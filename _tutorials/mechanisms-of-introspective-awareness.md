@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Mechanisms of Introspective Awareness"
-description: "AI也能“反思”了？Anthropic揭秘LLM内省电路，检测率飙升75%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "AI也能“反思”了？Anthropic揭秘LLM内省电路，检测率飙升75%。这听起来像是科幻电影的情节，但Anthropic的最新研究表明，大型语言模型（LLM）可能真的具备这种初步的“内省意识”。"
 topics:
   - "基础模型"
 related_tutorials:

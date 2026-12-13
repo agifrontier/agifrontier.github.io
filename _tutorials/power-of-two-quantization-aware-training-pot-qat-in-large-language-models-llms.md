@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Power-of-Two Quantization-Aware-Training (PoT-QAT) in Large Language Models (LLMs)"
-description: "移位代替乘法！LLM推理提速10倍、内存节省87.5%的PoT-QAT技术。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "移位代替乘法！LLM推理提速10倍、内存节省87.5%的PoT-QAT技术。随着GPT-4、Llama 3等模型的参数量从几十亿一路狂飙到万亿级别，将这些庞然大物部署在手机、IoT设备等边缘端（Edge Devices）似乎成了一个不可能完成的任务。"
 topics:
   - "模型训练"
   - "模型优化"

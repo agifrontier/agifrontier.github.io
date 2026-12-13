@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Evaluating Parameter Efficient Methods for RLVR"
-description: "LoRA并非最优解？DeepSeek-R1实测揭秘：DoRA在RLVR推理任务中全面反超。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "LoRA并非最优解？DeepSeek-R1实测揭秘：DoRA在RLVR推理任务中全面反超。在后DeepSeek-R1时代，大模型的“推理能力”成为了新的皇冠上的明珠。但在资源有限的现实面前，全参数微调（Full Fine-Tuning）往往显得过于奢侈。"
 topics:
   - "强化学习"
   - "推理"

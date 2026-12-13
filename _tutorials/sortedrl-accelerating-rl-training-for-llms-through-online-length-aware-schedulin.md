@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SortedRL: Accelerating RL Training for LLMs through Online Length-Aware Scheduling"
-description: "SortedRL：简单排个序，LLM强化学习训练吞吐量提升近40%，性能最高涨18%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "SortedRL：简单排个序，LLM强化学习训练吞吐量提升近40%，性能最高涨18%。当今的大模型（LLM）要变得更会推理，尤其是解决复杂的数学和逻辑问题时，强化学习（RL）已成为一把不可或缺的利器。"
 topics:
   - "模型训练"
 related_tutorials:

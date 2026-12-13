@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Seedance 1.5 pro: A Native Audio-Visual Joint Generation Foundation Model"
-description: "字节Seedance 1.5 pro发布：原生音视频联合生成，推理加速超10倍。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "字节Seedance 1.5 pro发布：原生音视频联合生成，推理加速超10倍。近日，字节跳动（火山引擎）发布的 Seedance 1.5 pro 正式向这一难题发起了挑战。更令人瞩目的是，通过极致的工程优化，其推理速度提升了超过10倍，让专业级的内容创作不再遥不可及。"
 topics:
   - "多模态&视觉"
 related_tutorials:

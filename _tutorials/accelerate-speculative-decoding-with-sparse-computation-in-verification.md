@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Accelerate Speculative Decoding with Sparse Computation in Verification"
-description: "打破投机采样瓶颈：美团提出“稀疏验证”框架，Attention与MoE全面瘦身。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "打破投机采样瓶颈：美团提出“稀疏验证”框架，Attention与MoE全面瘦身。在大模型推理加速的赛道上，投机采样（Speculative Decoding）无疑是近年来最耀眼的明星技术之一。这使得“验证”这一步反而成了拖累整体速度的罪魁祸首。"
 topics:
   - "模型优化"
 related_tutorials:

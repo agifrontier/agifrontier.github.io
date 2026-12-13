@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Large language models and the entropy of English"
-description: "挑战香农极限：LLM揭示10^4字符长程依赖与“涌现确定性”。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "挑战香农极限：LLM揭示10^4字符长程依赖与“涌现确定性”。来自普林斯顿大学物理系的研究团队利用现代 LLM 作为工具，重新审视了这个问题。他们的发现令人惊讶：在长达 10^4 个字符的尺度上，英语文本的熵仍在持续下降，丝毫没有“躺平”的迹象。"
 topics:
   - "基础模型"
 related_tutorials:

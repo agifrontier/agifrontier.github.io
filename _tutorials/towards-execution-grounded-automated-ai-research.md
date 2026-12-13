@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Towards Execution-Grounded Automated AI Research"
-description: "斯坦福自动化AI科研：10轮进化准确率飙升21%，RL反而“变笨”？。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "斯坦福自动化AI科研：10轮进化准确率飙升21%，RL反而“变笨”？这并不是科幻小说，而是斯坦福大学最新的一项研究成果。虽然我们已经见过像Sakana AI这样的“AI科学家”概念，但现有的LLM往往还是“纸上谈兵”——提出的Idea看起来头头是道，一跑代码全是Bug或者效果极差。"
 topics:
   - "基础模型"
 related_tutorials:

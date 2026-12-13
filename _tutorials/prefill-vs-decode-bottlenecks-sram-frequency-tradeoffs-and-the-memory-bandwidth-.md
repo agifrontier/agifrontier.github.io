@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Prefill vs. Decode Bottlenecks: SRAM-Frequency Tradeoffs and the Memory-Bandwidth Ceiling"
-description: "打破LLM能效瓶颈：32KB缓存+1.4GHz高频竟是最佳硬件甜点？。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "打破LLM能效瓶颈：32KB缓存+1.4GHz高频竟是最佳硬件甜点？据估计，2024年全球数据中心消耗了约415太瓦时（TWh）的电力，而随着大语言模型（LLM）的普及，这一数字预计到2030年将翻倍。"
 topics:
   - "知识系统"
 related_tutorials:

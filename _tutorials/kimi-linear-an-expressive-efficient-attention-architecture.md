@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Kimi Linear: An Expressive, Efficient Attention Architecture"
-description: "KimiLinear揭秘：首次全面超越全注意力，1M上下文解码提速6倍！。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "KimiLinear揭秘：首次全面超越全注意力，1M上下文解码提速6倍！传统的Transformer架构因其O(N^2)的注意力计算复杂度和线性增长的KV缓存，在处理超长序列时变得力不从心，效率和成本成为巨大瓶颈。"
 topics:
   - "模型优化"
 related_tutorials:
@@ -9,6 +9,7 @@ related_tutorials:
   - "spotlight-attention-towards-efficient-llm-generation-via-non-linear-hashing-base"
   - "trainable-log-linear-sparse-attention-for-efficient-diffusion-transformers"
   - "higher-order-linear-attention"
+seo_title: "Kimi Linear论文解读：高效线性注意力架构与百万上下文解码提速"
 ---
 
 ## KimiLinear揭秘：首次全面超越全注意力，1M上下文解码提速6倍！

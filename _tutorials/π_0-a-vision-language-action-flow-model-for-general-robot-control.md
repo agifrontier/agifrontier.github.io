@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "$π_0$: A Vision-Language-Action Flow Model for General Robot Control"
-description: "A Vision-Language-Action Flow Model for General Robot Control。"
+description: "本文提出了一个名为 π_0 的通用机器人控制模型，它通过将预训练的视觉语言模型（VLM）与一个新颖的、基于流匹配（Flow Matching）的“动作专家”（Action Expert）相结合，来生成高频、连续的机器人动作序列，从而在大量不同的机器人平台上实现了前所未有的灵巧操作能力。"
 topics:
   - "具身智能"
   - "多模态&视觉"
@@ -10,6 +10,7 @@ related_tutorials:
   - "instructblip-towards-general-purpose-vision-language-models-with-instruction-tun"
   - "bridgedata-v2-a-dataset-for-robot-learning-at-scale"
   - "octo-an-open-source-generalist-robot-policy"
+seo_title: "π0论文解读：Physical Intelligence流匹配视觉语言动作通用机器人控制"
 ---
 
 ## $π\_0$: A Vision-Language-Action Flow Model for General Robot Control

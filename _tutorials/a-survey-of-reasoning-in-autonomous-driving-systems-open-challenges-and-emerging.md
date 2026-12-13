@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A Survey of Reasoning in Autonomous Driving Systems: Open Challenges and Emerging Paradigms"
-description: "自动驾驶的“认知”革命：大模型如何攻克7大核心推理挑战？。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "自动驾驶的“认知”革命：大模型如何攻克7大核心推理挑战？最近，来自华东师范大学、香港大学和清华大学的学者联合发表了一篇综述，系统性地探讨了自动驾驶领域的这一核心难题。该研究旗帜鲜明地指出，我们不应再将推理视为一个独立的模块，而应将其提升为整个自动驾驶系统的认知核心。"
 topics:
   - "具身智能"
   - "推理"

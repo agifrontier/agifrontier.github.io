@@ -9,6 +9,7 @@ related_tutorials:
   - "artificial-hippocampus-networks-for-efficient-long-context-modeling"
   - "virtual-width-networks"
   - "who-said-neural-networks-arent-linear"
+seo_title: "KAN论文解读：Kolmogorov-Arnold网络原理、B样条与MLP对比"
 ---
 
 

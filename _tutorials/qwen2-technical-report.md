@@ -9,6 +9,7 @@ related_tutorials:
   - "deepseek-v3-technical-report"
   - "gpt-4-technical-report"
   - "hunyuanvideo-15-technical-report"
+seo_title: "Qwen2技术报告解读：0.5B至72B开源模型架构改进与多语言代码训练"
 ---
 
 

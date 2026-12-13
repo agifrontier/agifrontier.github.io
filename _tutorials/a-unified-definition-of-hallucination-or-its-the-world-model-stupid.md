@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A Unified Definition of Hallucination, Or: It's the World Model, Stupid"
-description: "幻觉研究迎来“大一统”：CMU等机构揭示本质，错在世界模型！。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "幻觉研究迎来“大一统”：CMU等机构揭示本质，错在世界模型！从早期的机器翻译到如今的智能体（Agent），“幻觉”这个幽灵始终盘旋在大模型头顶。尽管我们尝试了无数种方法——从RAG到RLHF——来消除它，但它依然存在。"
 topics:
   - "AI安全"
 related_tutorials:

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Learning from Synthetic Data: Limitations of ERM"
-description: "谷歌揭秘合成数据陷阱：ERM不再万能，新算法破解“模型崩溃”危机。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "谷歌揭秘合成数据陷阱：ERM不再万能，新算法破解“模型崩溃”危机。随着大语言模型（LLM）的爆发，互联网正在被AI生成的内容淹没。从在线评论到法庭文件，“自然”数据正在被那些看起来很像人写、实际上却是AI生成的“合成数据”所污染。"
 topics:
   - "数据工程"
 related_tutorials:

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Epistemological Fault Lines Between Human and Artificial Intelligence"
-description: "大模型只是“概率填空”：揭秘AI与人类认知的7道“认识论断层”。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "大模型只是“概率填空”：揭秘AI与人类认知的7道“认识论断层”。这篇来自多国联合研究团队的论文 Epistemological Fault Lines Between Human and Artificial Intelligence 给出了一个发人深省的答案。"
 topics:
   - "基础模型"
 related_tutorials:

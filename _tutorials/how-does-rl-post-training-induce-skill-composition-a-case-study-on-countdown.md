@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "How Does RL Post-training Induce Skill Composition? A Case Study on Countdown"
-description: "RL训练的秘密：LLM学会了举一反三，为何却被“先易后难”的结构卡住？。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "RL训练的秘密：LLM学会了举一反三，为何却被“先易后难”的结构卡住？我们都知道，强化学习（RL）是提升大模型推理能力的一剂“猛药”。但它究竟是如何起作用的？仅仅是让模型能处理更长、更复杂的任务序列吗？"
 topics:
   - "模型训练"
 related_tutorials:

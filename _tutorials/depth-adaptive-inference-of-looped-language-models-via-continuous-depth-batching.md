@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "CDB：给循环大模型装上“变速箱”，逼近99%理论加速极限"
-description: "来自帝国理工学院、慕尼黑工业大学和波茨坦大学等机构的研究团队，首次提出了全流程落地的 连续深度批处理（Continuous Depth Batching, CDB） 系统。"
+description: "大语言模型推理解码天然受制于显存带宽瓶颈。为了在单次前向传播中摊薄权重加载的开销，业内普遍采用批处理（Batching）策略。近两年来，学术界开始关注一种独特的架构分支：循环大模型（Looped Language Models，如 Ouro、Huginn）。"
 arxiv_id: "2608.09444"
 paper_published: "2026-08-10"
 published_at: "2026-10-04T13:15:08.348415+08:00"

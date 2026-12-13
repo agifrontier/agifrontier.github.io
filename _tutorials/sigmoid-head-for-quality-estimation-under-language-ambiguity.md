@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Sigmoid Head for Quality Estimation under Language Ambiguity"
-description: "告别Softmax“分票”困境：Sigmoid Head无需人工标注，精准量化大模型置信度。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "告别Softmax“分票”困境：Sigmoid Head无需人工标注，精准量化大模型置信度。大模型（LLM）经常会让我们面临一个棘手的悖论：有时候它一本正经地胡说八道（幻觉），有时候它明明说对了，给出的置信度（Probability）却很低。"
 topics:
   - "基础模型"
 related_tutorials:

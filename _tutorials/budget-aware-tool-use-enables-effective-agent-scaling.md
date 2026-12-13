@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Budget-Aware Tool-Use Enables Effective Agent Scaling"
-description: "AI Agent只会“挥霍”算力？谷歌BATS框架教它精打细算，成本性能双优化。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "AI Agent只会“挥霍”算力？谷歌BATS框架教它精打细算，成本性能双优化。谷歌的最新研究发现了一个反直觉的现象：简单地给Agent增加预算，其性能很快就会触及“天花板”，不再提升。原来，这些Agent缺少一种关键能力——预算意识（budget awareness）。"
 topics:
   - "AI Agent"
 related_tutorials:

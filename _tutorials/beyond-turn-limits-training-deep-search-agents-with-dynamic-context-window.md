@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Beyond Turn Limits: Training Deep Search Agents with Dynamic Context Window"
-description: "本文提出了DeepMiner框架，通过构造高难度训练任务和设计动态上下文窗口策略，显著提升了大型语言模型在多轮长程交互中作为深度搜索智能体的推理与执行能力。"
+description: "本文提出了DeepMiner框架，通过构造高难度训练任务和设计动态上下文窗口策略，显著提升了大型语言模型在多轮长程交互中作为深度搜索智能体的推理与执行能力。逆向构建方法 (Reverse Construction Method): 本文设计的一种用于生成复杂但可验证的问答（QA）对的方法。"
 topics:
   - "AI Agent"
   - "模型训练"

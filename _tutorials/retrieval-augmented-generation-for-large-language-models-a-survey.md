@@ -9,6 +9,7 @@ related_tutorials:
   - "mom-mixtures-of-scenario-aware-document-memories-for-retrieval-augmented-generat"
   - "rethinking-retrieval-augmented-generation-for-medicine-a-large-scale-systematic-"
   - "retrieval-augmented-generation-rag-for-fintech-agentic-design-and-evaluation"
+seo_title: "大模型RAG综述解读：从Naive、Advanced到Modular检索增强生成体系"
 ---
 
 

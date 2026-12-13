@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "VideoXAgent：告别离线预处理，纯在线长视频Agent将上下文降至15%"
-description: "针对这一两难困境，百度团队在一项最新研究中提出了名为 VideoXAgent 的纯在线长视频智能体框架（Purely Online Video Agent Harness）。"
+description: "理解一部长达数小时的视频，对多模态大模型而言往往是一场“大海捞针”式的考验。真正回答用户提问的关键证据，通常只极其稀疏地分布在几个特定时间片段中；而为了捕捉这些线索，业界的传统做法要么是用高采样率把数千帧画面直接塞进上下文窗口，要么是耗费高昂算力预先将全片切片、解析并建立层次化检索索引。"
 arxiv_id: "2609.12818"
 paper_published: "2026-09-11"
 published_at: "2026-09-15T13:15:08.126145+08:00"

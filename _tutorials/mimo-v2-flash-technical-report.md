@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "MiMo-V2-Flash Technical Report"
-description: "仅15B激活参数硬刚DeepSeek！MiMo-V2-Flash揭秘：混合注意力与多教师蒸馏的极致效率。"
+description: "这款由小米团队推出的新模型，虽然拥有309B的总参数量，但每次推理仅激活 15B参数。更令人惊讶的是，它在推理和智能体能力上竟能与DeepSeek-V3.2和Kimi-K2等顶级开源模型分庭抗礼，而参数量仅为它们的1/2甚至1/3。"
 topics:
   - "基础模型"
 related_tutorials:
@@ -9,6 +9,7 @@ related_tutorials:
   - "gpt-4-technical-report"
   - "hunyuanvideo-15-technical-report"
   - "kling-omni-technical-report"
+seo_title: "MiMo-V2-Flash技术报告解读：15B激活参数混合注意力与多教师蒸馏"
 ---
 
 ## 仅15B激活参数硬刚DeepSeek！MiMo-V2-Flash揭秘：混合注意力与多教师蒸馏的极致效率

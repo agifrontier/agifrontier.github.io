@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "DAComp: Benchmarking Data Agents across the Full Data Intelligence Lifecycle"
-description: "数据智能体“高考”来了！字节跳动DAComp揭示：顶级模型成功率不足20%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "数据智能体“高考”来了！字节跳动DAComp揭示：顶级模型成功率不足20%。最近，一份来自字节跳动、中国科学院等机构联合发布的“数据智能体高考卷”——DAComp，给所有顶尖大模型泼了一盆冷水。这究竟是一份怎样的“魔鬼考卷”？"
 topics:
   - "AI Agent"
   - "数据工程"

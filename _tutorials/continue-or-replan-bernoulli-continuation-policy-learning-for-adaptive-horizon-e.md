@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "BCP：冻结VLA实现自适应重规划，真机操作成功率从44%提升至84%"
-description: "针对这一根本性矛盾，来自微软亚洲研究院与北京大学的研究团队提出了一种名为 BCP（Bernoulli-Continuation Policy） 的轻量级即插即用框架。"
+description: "在具身智能与机器人操作领域，动作分块（Action Chunking）已成为视觉-语言-动作（Vision-Language-Action, VLA）模型的标准范式。从 ACT、\\pi_0 到各类前沿具身大模型，系统通常不再单步预测动作，而是一次性输出未来数十步的连续控制轨迹。"
 arxiv_id: "2608.03483"
 paper_published: "2026-08-04"
 published_at: "2026-09-15T13:15:08.126145+08:00"

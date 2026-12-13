@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "mHC: Manifold-Constrained Hyper-Connections"
-description: "DeepSeek魔改残差连接：mHC仅增6.7%开销，完美驯服大模型训练不稳定性。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "DeepSeek魔改残差连接：mHC仅增6.7%开销，完美驯服大模型训练不稳定性。在过去十年里，深度学习架构的每一次飞跃，几乎都离不开一个核心组件——残差连接（Residual Connection）。"
 topics:
   - "基础模型"
 related_tutorials:

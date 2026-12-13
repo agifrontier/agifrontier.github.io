@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "VAKRA：IBM开源8000+真实API基准，大模型多跳跨源推理准确率断崖下跌超50%"
-description: "为了彻底复原这种复杂性，VAKRA 基于 BIRD-SQL 衍生出的真实数据库生态，构建了覆盖金融、医疗、供应链等 62 个领域的 8000 余个可执行 API。"
+description: "在各类大模型榜单上，函数调用（Function Calling）与单步工具调用的准确率往往显得格外亮眼。动辄 90% 以上的准确率，很容易让人产生一种错觉：大语言模型（LLM）驱动的自主智能体（Agent）似乎已经完全具备了在复杂系统内部自由穿梭的能力。"
 arxiv_id: "2608.12282"
 paper_published: "2026-08-12"
 published_at: "2026-09-07T13:15:08.344824+08:00"

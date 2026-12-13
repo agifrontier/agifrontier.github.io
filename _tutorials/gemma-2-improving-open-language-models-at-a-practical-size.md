@@ -9,6 +9,7 @@ related_tutorials:
   - "improving-online-algorithms-via-ml-predictions"
   - "improving-recursive-transformers-with-mixture-of-loras"
   - "deepseek-v32-pushing-the-frontier-of-open-large-language-models"
+seo_title: "Gemma 2论文解读：局部全局交替注意力与知识蒸馏打造高效中小模型"
 ---
 
 

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "On the Fundamental Limits of LLMs at Scale"
-description: "LLM越大越强？谷歌DeepMind等雄文揭示其5大“理论天花板”。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "LLM越大越强？谷歌DeepMind等雄文揭示其5大“理论天花板”。从GPT-1的1.17亿参数到GPT-4的万亿级别，模型规模的指数级增长带来了惊人的能力涌现。我们似乎相信，只要数据够多、参数够大，一切问题都能被“暴力”解决。"
 topics:
   - "AI理论"
 related_tutorials:

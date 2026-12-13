@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "HaluMem: Evaluating Hallucinations in Memory Systems of Agents"
-description: "AI Agent记忆也“幻觉”？HaluMem：首个记忆系统“CT扫描”基准，精准定位错误根源。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "AI Agent记忆也“幻觉”？HaluMem：首个记忆系统“CT扫描”基准，精准定位错误根源。AI Agent要实现真正的长期交互和个性化，一个可靠的记忆系统是不可或缺的。然而，在记忆的存入、更新和提取过程中，AI常常会凭空捏造、记错、遗忘甚至自相矛盾。"
 topics:
   - "知识系统"
   - "AI Agent"

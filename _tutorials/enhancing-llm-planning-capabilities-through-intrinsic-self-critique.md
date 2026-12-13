@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Enhancing LLM Planning Capabilities through Intrinsic Self-Critique"
-description: "DeepMind力证LLM能自我纠错：无需外部验证，规划准确率飙升至89%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "DeepMind力证LLM能自我纠错：无需外部验证，规划准确率飙升至89%。长期以来，学术界对大语言模型（LLM）的规划能力一直存在争议。然而，Google DeepMind的一项最新研究打破了这一固有印象。"
 topics:
   - "推理"
 related_tutorials:

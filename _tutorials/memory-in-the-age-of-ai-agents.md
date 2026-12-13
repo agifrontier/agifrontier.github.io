@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Memory in the Age of AI Agents"
-description: "Agent记忆≠RAG！复旦/NUS重磅综述：3大维度全景拆解智能体“大脑”。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "Agent记忆≠RAG！复旦/NUS重磅综述：3大维度全景拆解智能体“大脑”。最近，由复旦大学、新加坡国立大学（NUS）等全球十余家顶尖机构联合发布了一篇重磅综述，试图终结这场混乱。在深入技术细节前，我们必须先通过“排雷”来定义概念。"
 topics:
   - "RAG"
   - "AI Agent"

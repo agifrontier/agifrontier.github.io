@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "EvoClaw: Evaluating AI Agents on Continuous Software Evolution"
-description: "AI Agent的“金鱼记忆”：EvoClaw揭示其长期编码性能从80%暴跌至38%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "AI Agent的“金鱼记忆”：EvoClaw揭示其长期编码性能从80%暴跌至38%。近来，从Devin到Claude，AI编程智能体（Agent）的能力似乎正在以惊人的速度进化，它们能独立完成复杂的编码任务，甚至解决GitHub上的真实问题。"
 topics:
   - "AI Agent"
 related_tutorials:

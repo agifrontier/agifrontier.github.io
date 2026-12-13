@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Step-GUI Technical Report"
-description: "成本暴降100倍！Step-GUI刷新SOTA，打造手机端最强“操作员”。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "成本暴降100倍！Step-GUI刷新SOTA，打造手机端最强“操作员”。多模态大模型（MLLM）虽然已经能“看懂”屏幕，但要让它们像人类一样流畅操作手机或电脑，依然面临巨大的鸿沟。核心痛点在于：高质量的GUI（图形用户界面）训练数据极其稀缺且昂贵，而传统的标注方法往往充满噪音。"
 topics:
   - "基础模型"
 related_tutorials:

@@ -10,6 +10,7 @@ related_tutorials:
   - "webweaver-structuring-web-scale-evidence-with-dynamic-outlines-for-open-ended-de"
   - "a-comprehensive-survey-on-world-models-for-embodied-ai"
   - "palm-e-an-embodied-multimodal-language-model"
+seo_title: "Voyager论文解读：基于LLM的Minecraft开放世界具身终身学习智能体"
 ---
 
 

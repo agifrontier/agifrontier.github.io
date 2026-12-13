@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SSO：无标注也能自我进化？行为级证据聚合逼平有监督优化"
-description: "这项最新工作直接击中了这一痛点，提出了首个无须真实标签的自我监督技能优化框架： SSO（Self-Supervised Skill Optimization） 。"
+description: "在赋予大模型（LLM）更强大的自主代理（Agent）能力时，工程界和学术界正逐渐形成一个共识：不需要每次都微调模型底座权重，通过维护一份可复用的“技能文档（Skill Document）”，就能为 Agent 注入清晰的操作规范、工具调用准则与容错逻辑。"
 arxiv_id: "2607.28777"
 paper_published: "2026-07-30"
 published_at: "2026-10-06T13:15:07.359290+08:00"

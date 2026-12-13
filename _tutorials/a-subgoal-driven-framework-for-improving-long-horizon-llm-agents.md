@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A Subgoal-driven Framework for Improving Long-Horizon LLM Agents"
-description: "成功率飙升6倍超GPT-4o！DeepMind发布MiRA，用“里程碑”根治AI智能体“迷路”顽疾。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "成功率飙升6倍超GPT-4o！DeepMind发布MiRA，用“里程碑”根治AI智能体“迷路”顽疾。来自Google DeepMind的最新研究给出了一个优雅而高效的答案：如果终点太远，那就为它设定清晰的“里程碑”！"
 topics:
   - "AI Agent"
 related_tutorials:

@@ -10,6 +10,7 @@ related_tutorials:
   - "causal-reasoning-favors-encoders-on-the-limits-of-decoder-only-models"
   - "cogflow-bridging-perception-and-reasoning-through-knowledge-internalization-for-"
   - "mathvista-evaluating-mathematical-reasoning-of-foundation-models-in-visual-conte"
+seo_title: "DeepSeekMath论文解读：GRPO强化学习算法与120B数学语料推理突破"
 ---
 
 

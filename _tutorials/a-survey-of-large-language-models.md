@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A Survey of Large Language Models"
-description: "A Survey of Large Language Models。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "让机器掌握类似人类的语言理解和沟通能力，一直是人工智能（AI）领域长久以来的研究挑战。语言建模 (Language modeling, LM) 是推动机器语言智能发展的主要方法之一。它旨在对词序列的生成概率进行建模，以预测未来（或缺失）的 token。"
 topics:
   - "基础模型"
 related_tutorials:
@@ -9,6 +9,7 @@ related_tutorials:
   - "a-survey-of-ai-scientists-surveying-the-automatic-scientists-and-research"
   - "a-survey-of-vibe-coding-with-large-language-models"
   - "a-survey-of-weight-space-learning-understanding-representation-and-generation"
+seo_title: "人大LLM经典综述解读：大语言模型预训练、对齐微调与涌现能力全景"
 ---
 
 

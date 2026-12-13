@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Cognitive Foundations for Reasoning and Their Manifestation in LLMs"
-description: "哈佛解剖LLM大脑：揭示其“浅层思维”缺陷，认知引导让性能飙升60%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "哈佛解剖LLM大脑：揭示其“浅层思维”缺陷，认知引导让性能飙升60%。大语言模型（LLM）时常展现出一种令人费解的“认知失调”：它们能解决极其复杂的问题，却在一些看似更简单的变体上栽跟头。这是否意味着，LLM的“推理”与人类真正的思考过程，有着本质的不同？"
 topics:
   - "推理"
 related_tutorials:

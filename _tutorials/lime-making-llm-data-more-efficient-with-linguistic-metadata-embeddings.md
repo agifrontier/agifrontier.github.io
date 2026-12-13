@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "LIME: Making LLM Data More Efficient with Linguistic Metadata Embeddings"
-description: "LIME：给LLM喂点“语法糖”，训练效率飙升56%，推理能力提升38%！。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "LIME：给LLM喂点“语法糖”，训练效率飙升56%，推理能力提升38%！大模型预训练越来越像一场“军备竞赛”，对高质量数据的渴求几乎永无止境。但一个残酷的现实是，我们正在逼近高质量人类语料的枯竭点。"
 topics:
   - "数据工程"
 related_tutorials:

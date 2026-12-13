@@ -9,6 +9,7 @@ related_tutorials:
   - "deepseek-v3-technical-report"
   - "gpt-4-technical-report"
   - "hunyuanvideo-15-technical-report"
+seo_title: "Qwen2.5-Math技术报告解读：贯穿预训练与后训练的数学推理自我改进"
 ---
 
 

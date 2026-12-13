@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "On GRPO Collapse in Search-R1: The Lazy Likelihood-Displacement Death Spiral"
-description: "破解AI智能体训练“死亡螺旋”：LLDS让Qwen2.5性能大涨37.8%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "破解AI智能体训练“死亡螺旋”：LLDS让Qwen2.5性能大涨37.8%。当AI智能体（Agent）学会使用搜索引擎等外部工具时，它们解决复杂问题的能力将发生质的飞跃。让大模型学会使用工具，强化学习（RL）是一条必经之路。"
 topics:
   - "强化学习"
   - "行业应用"

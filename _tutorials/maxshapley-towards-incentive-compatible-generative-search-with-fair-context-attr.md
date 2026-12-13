@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "MaxShapley: Towards Incentive-compatible Generative Search with Fair Context Attribution"
-description: "RAG归因成本直降8倍！CMU提出MaxShapley算法，让内容贡献清晰可量。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "RAG归因成本直降8倍！CMU提出MaxShapley算法，让内容贡献清晰可量。卡内基梅隆大学（CMU）与香港科技大学（HKUST）的研究者们给出了一个漂亮的答案：MaxShapley。这是一种全新的归因算法，它不仅在理论上做到了公平，更在实践中实现了惊人的效率。"
 topics:
   - "行业应用"
 related_tutorials:

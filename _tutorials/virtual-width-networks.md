@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Virtual Width Networks"
-description: "字节跳动VWN：不加算力“拓宽”Transformer，训练提速高达3倍！。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "字节跳动VWN：不加算力“拓宽”Transformer，训练提速高达3倍！想让大模型更强，最直接的方法就是“加宽”——增加其隐藏层维度。但这会导致计算成本呈二次方爆炸式增长，成为一个难以逾越的瓶颈。"
 topics:
   - "基础模型"
 related_tutorials:

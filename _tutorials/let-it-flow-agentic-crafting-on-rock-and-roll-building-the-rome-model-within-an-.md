@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Let It Flow: Agentic Crafting on Rock and Roll, Building the ROME Model within an Open Agentic Learning Ecosystem"
-description: "阿里开源ROME：SWE-bench胜率57%，揭秘打造顶尖Agent的“罗马”基建。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "阿里开源ROME：SWE-bench胜率57%，揭秘打造顶尖Agent的“罗马”基建。大模型的发展正在经历一场从“对话者”到“行动者”的深刻变革。过去，我们习惯于给模型一个Prompt，然后期待它吐出一个完美的答案。"
 topics:
   - "AI Agent"
 related_tutorials:

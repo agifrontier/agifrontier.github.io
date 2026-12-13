@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Improving Recursive Transformers with Mixture of LoRAs"
-description: "小模型逆袭：MoL让1.2亿参数ModernALBERT超越全参数基线。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "小模型逆袭：MoL让1.2亿参数ModernALBERT超越全参数基线。在追求大模型极致性能的今天，如何让小模型兼具“轻量级”与“高智商”一直是业界的痛点。递归Transformer（Recursive Transformer），以ALBERT为代表，其核心思想是“循环利用”权重。"
 topics:
   - "基础模型"
 related_tutorials:

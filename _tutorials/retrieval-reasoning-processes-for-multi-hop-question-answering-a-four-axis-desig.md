@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Retrieval--Reasoning Processes for Multi-hop Question Answering: A Four-Axis Design Framework and Empirical Trends"
-description: "RAG系统的“黑盒”困境：谷歌提出多跳QA的四轴设计框架。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "RAG系统的“黑盒”困境：谷歌提出多跳QA的四轴设计框架。最近，来自 Google Cloud 和 匹兹堡大学 的研究团队深入剖析了这一痛点。他们指出，现有的文献往往只关注架构创新，却忽略了执行过程（Execution Procedure）本身。"
 topics:
   - "RAG"
   - "推理"

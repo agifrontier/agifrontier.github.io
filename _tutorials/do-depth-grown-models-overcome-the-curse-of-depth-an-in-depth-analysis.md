@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Do Depth-Grown Models Overcome the Curse of Depth? An In-Depth Analysis"
-description: "告别“深度诅咒”：谷歌新方法LIDAS让LLM动态生长，训练提速29%！。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "告别“深度诅咒”：谷歌新方法LIDAS让LLM动态生长，训练提速29%！一个残酷的现实是，许多Transformer模型的深层网络贡献甚微，甚至有些“懒惰”，这种现象被称为深度诅咒（Curse of Depth）。"
 topics:
   - "基础模型"
 related_tutorials:

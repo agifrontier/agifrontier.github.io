@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "MeSH: Memory-as-State-Highways for Recursive Transformers"
-description: "本文为解决递归 Transformer 的性能瓶颈，提出了以下关键概念。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "本文提出了一种名为 MeSH (Memory-as-State-Highways) 的新架构，通过引入一个由动态路由器管理的外部存储缓冲区，解决了朴素递归 Transformer 中的计算瓶颈和信息过载问题，从而显著提升了模型的性能和参数效率。"
 topics:
   - "知识系统"
 related_tutorials:

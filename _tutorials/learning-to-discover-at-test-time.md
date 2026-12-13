@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Learning to Discover at Test Time"
-description: "TTT-Discover：开源模型+测试时训练，仅需数百美元刷新多领域SOTA。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "TTT-Discover：开源模型+测试时训练，仅需数百美元刷新多领域SOTA。当面对一个从未见过的科学难题时，人类专家通常不会只依赖“既有知识”去猜测答案，而是会通过不断的尝试、失败、总结经验，在解决问题的过程中“现场学习”。"
 topics:
   - "基础模型"
 related_tutorials:

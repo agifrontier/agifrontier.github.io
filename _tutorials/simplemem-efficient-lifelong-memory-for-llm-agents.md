@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SimpleMem: Efficient Lifelong Memory for LLM Agents"
-description: "SimpleMem：让Agent记忆成本暴降30倍！F1提升26.4%的“语义无损压缩”新架构。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "SimpleMem：让Agent记忆成本暴降30倍！F1提升26.4%的“语义无损压缩”新架构。如何在不丢失关键信息的前提下，让 Agent 拥有高效、廉价且精准的长期记忆？来自加州大学伯克利分校等机构的研究团队提出了一种全新的解决方案——SimpleMem。"
 topics:
   - "知识系统"
   - "AI Agent"

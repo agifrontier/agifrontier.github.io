@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Visual Language Hypothesis"
-description: "字节跳动硬核推导：视觉理解的本质是“纤维丛”？揭秘Expand-and-Snap背后的拓扑真相。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "字节跳动硬核推导：视觉理解的本质是“纤维丛”？揭秘Expand-and-Snap背后的拓扑真相。在大模型时代，我们习惯了通过堆砌算力和数据来换取智能的涌现。然而，一个根本性的问题始终悬而未决：仅仅通过重构像素或保持局部一致性，真的能让模型获得“语义理解”吗？"
 topics:
   - "多模态&视觉"
 related_tutorials:

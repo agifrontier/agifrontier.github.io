@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AlpacaFarm: A Simulation Framework for Methods that Learn from Human Feedback"
-description: "本文提出了AlpacaFarm，这是一个旨在使用大型语言模型（LLM）模拟人类反馈，从而以低成本、高效率地研究、开发和评估人类反馈学习方法的仿真框架。"
+description: "本文提出了AlpacaFarm，这是一个旨在使用大型语言模型（LLM）模拟人类反馈，从而以低成本、高效率地研究、开发和评估人类反馈学习方法的仿真框架。AlpacaFarm:一个为研究“从人类反馈中学习”的方法而设计的模拟框架（simulation framework）。"
 topics:
   - "基础模型"
 related_tutorials:

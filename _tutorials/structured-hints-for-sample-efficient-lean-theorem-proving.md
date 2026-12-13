@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Structured Hints for Sample-Efficient Lean Theorem Proving"
-description: "DeepSeek-Prover潜力释放：仅需简单“骨架”提示，性能飙升43%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "DeepSeek-Prover潜力释放：仅需简单“骨架”提示，性能飙升43%。在AI数学定理证明的赛道上，大家似乎陷入了一种“暴力美学”的军备竞赛：更强的强化学习（Reinforcement Learning, RL）、更庞大的搜索树、成千上万次的采样（k=1024 甚至更多）。"
 topics:
   - "AI理论"
 related_tutorials:

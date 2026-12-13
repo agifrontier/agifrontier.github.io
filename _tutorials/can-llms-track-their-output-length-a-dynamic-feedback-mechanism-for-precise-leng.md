@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Can LLMs Track Their Output Length? A Dynamic Feedback Mechanism for Precise Length Regulation"
-description: "LLM数不清字数？阿里新法让模型“边写边看”，训练效率升4倍。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "LLM数不清字数？阿里新法让模型“边写边看”，训练效率升4倍。尽管大语言模型（LLM）在指令遵循上已经登峰造极，但在“精准控制字数”这件小事上，它们却表现得像个刚学会写字的小学生。来自阿里巴巴、理想汽车和厦门大学的研究团队在最新论文中揭示了一个反直觉的真相：LLM根本不知道自己写了多长。"
 topics:
   - "基础模型"
 related_tutorials:

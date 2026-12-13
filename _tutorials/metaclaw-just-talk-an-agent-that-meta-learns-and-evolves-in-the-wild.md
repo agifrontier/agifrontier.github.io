@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "MetaClaw: Just Talk -- An Agent That Meta-Learns and Evolves in the Wild"
-description: "MetaClaw：AI Agent的在职进化论，准确率从21.4%飙升至40.6%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "MetaClaw：AI Agent的在职进化论，准确率从21.4%飙升至40.6%。来自卡内基梅隆大学、加州大学伯克利分校等顶尖机构的最新研究 MetaClaw，就将这个设想变为了现实。该研究提出了一个创新的持续元学习框架，让AI Agent能在真实使用场景中“边干边学”。"
 topics:
   - "AI Agent"
 related_tutorials:

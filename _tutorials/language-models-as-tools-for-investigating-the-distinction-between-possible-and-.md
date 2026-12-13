@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Language models as tools for investigating the distinction between possible and impossible natural languages"
-description: "斯坦福新观点：让AI挑战“不可能的语言”，4步揭秘人类认知偏好。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "斯坦福新观点：让AI挑战“不可能的语言”，4步揭秘人类认知偏好。本文将解读这篇极具启发性的立场论文，探讨如何通过让AI去学习“不可能的语言”，反向破解人类语言认知的底层密码。人类语言虽然千差万别，但似乎都遵循着某些潜规则。"
 topics:
   - "基础模型"
 related_tutorials:

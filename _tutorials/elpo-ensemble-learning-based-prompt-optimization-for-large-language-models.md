@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "ELPO: Ensemble Learning Based Prompt Optimization for Large Language Models"
-description: "告别玄学Prompt！字节跳动ELPO框架，F1分数最高提升7.6分。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "告别玄学Prompt！字节跳动ELPO框架，F1分数最高提升7.6分。与大语言模型（LLM）打交道时，我们总会遇到一个头疼的问题：模型表现对提示词（Prompt）极其敏感。换个同义词，调整下语序，结果可能天差地别。"
 topics:
   - "模型优化"
 related_tutorials:

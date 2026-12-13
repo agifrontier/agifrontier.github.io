@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Kimi K2.5: Visual Agentic Intelligence"
-description: "Kimi K2.5重磅开源：多模态联合增强，Agent推理提速4.5倍。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "Kimi K2.5重磅开源：多模态联合增强，Agent推理提速4.5倍。这不仅仅是一个简单的模型升级，而是一次向通用智能体（General Agentic Intelligence）迈进的重要探索。"
 topics:
   - "多模态&视觉"
   - "AI Agent"
@@ -10,6 +10,7 @@ related_tutorials:
   - "llm-in-sandbox-elicits-general-agentic-intelligence"
   - "a-survey-on-agentic-multimodal-large-language-models"
   - "dacomp-benchmarking-data-agents-across-the-full-data-intelligence-lifecycle"
+seo_title: "Kimi K2.5论文解读：原生多模态联合训练与视觉智能体并行推理加速"
 ---
 
 ## Kimi K2.5重磅开源：多模态联合增强，Agent推理提速4.5倍

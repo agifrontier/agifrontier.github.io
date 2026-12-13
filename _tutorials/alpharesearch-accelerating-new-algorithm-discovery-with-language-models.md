@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AlphaResearch: Accelerating New Algorithm Discovery with Language Models"
-description: "AI当上科学家：字节跳动AlphaResearch，8项难题2次击败人类专家。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "AI当上科学家：字节跳动AlphaResearch，8项难题2次击败人类专家。来自字节跳动、纽约大学等机构的最新研究 AlphaResearch，朝着这个终极问题迈出了关键一步。它构建了一个自主研究智能体（Agent），在与人类专家的8场算法发现竞赛中，取得了2场胜利！"
 topics:
   - "基础模型"
 related_tutorials:

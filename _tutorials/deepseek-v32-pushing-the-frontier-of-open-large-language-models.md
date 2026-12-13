@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models"
-description: "斩获IMO/IOI金牌！DeepSeek-V3.2发布，推理比肩Gemini 3.0 Pro。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "斩获IMO/IOI金牌！DeepSeek-V3.2发布，推理比肩Gemini 3.0 Pro。开源大模型的世界，刚刚迎来了一位重量级选手！就在人们感叹开源与闭源模型的差距似乎越拉越大时，深度求索（DeepSeek）发布了最新的 DeepSeek-V3.2 模型。"
 topics:
   - "基础模型"
 related_tutorials:
@@ -9,6 +9,7 @@ related_tutorials:
   - "mirothinker-pushing-the-performance-boundaries-of-open-source-research-agents-vi"
   - "deepseek-v2-a-strong-economical-and-efficient-mixture-of-experts-language-model"
   - "deepseek-v3-technical-report"
+seo_title: "DeepSeek-V3.2论文解读：稀疏注意力与开源大模型推理能力新进展"
 ---
 
 ## 斩获IMO/IOI金牌！DeepSeek-V3.2发布，推理比肩Gemini 3.0 Pro

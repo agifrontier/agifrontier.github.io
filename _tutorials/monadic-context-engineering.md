@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Monadic Context Engineering"
-description: "告别“面条代码”：普林斯顿用Monad重塑AI Agent架构，健壮性狂飙。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "告别“面条代码”：普林斯顿用Monad重塑AI Agent架构，健壮性狂飙。一旦某个 API 超时或者模型输出格式错误，整个系统可能就会陷入未知的瘫痪状态。我们是否在用错误的工具建造未来？这不仅是为了“代码整洁”，更是为了让智能体拥有数学级的健壮性。"
 topics:
   - "基础模型"
 related_tutorials:

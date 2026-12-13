@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Forgetful but Faithful: A Cognitive Memory Architecture and Benchmark for Privacy-Aware Generative Agents"
-description: "给 AI 装上“橡皮擦”：MaRS 架构如何用“遗忘”换取 0.911 的高分表现？。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "给 AI 装上“橡皮擦”：MaRS 架构如何用“遗忘”换取 0.911 的高分表现？在大模型（LLM）领域，“长文本”似乎成了唯一的军备竞赛方向。从 128k 到 100万甚至更多 Token 的上下文窗口，我们似乎默认了一个逻辑：AI 记得越多越好。"
 topics:
   - "知识系统"
   - "AI Agent"

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Stackelberg Learning from Human Feedback: Preference Optimization as a Sequential Game"
-description: "ETH新作SLHF：用“领导者-跟随者”博弈重塑对齐，推理性能零样本提升。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "ETH新作SLHF：用“领导者-跟随者”博弈重塑对齐，推理性能零样本提升。在大模型对齐（Alignment）的战场上，人类反馈强化学习（Reinforcement Learning from Human Feedback, RLHF）无疑是当前的霸主。"
 topics:
   - "推理"
   - "模型优化"

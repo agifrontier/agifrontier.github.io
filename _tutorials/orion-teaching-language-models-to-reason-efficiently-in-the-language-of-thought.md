@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "ORION: Teaching Language Models to Reason Efficiently in the Language of Thought"
-description: "大模型推理太“话痨”？ORION压缩16倍思考路径，成本直降9倍。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "大模型推理太“话痨”？ORION压缩16倍思考路径，成本直降9倍。最近，来自哈佛、MIT和Hippocratic AI的研究者们给出了一个全新的解决方案——ORION。自“思维链”（Chain-of-Thought, CoT）技术问世以来，让模型“想一步，说一步”已成为提升其推理能力的主流范式。"
 topics:
   - "基础模型"
 related_tutorials:

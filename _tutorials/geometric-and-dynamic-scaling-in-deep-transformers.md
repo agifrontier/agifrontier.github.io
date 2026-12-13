@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Geometric and Dynamic Scaling in Deep Transformers"
-description: "Transformer 越深越“傻”？几何视角揭秘百层大模型坍塌之谜。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "Transformer 越深越“傻”？几何视角揭秘百层大模型坍塌之谜。来自纽约大学和石溪大学的研究团队给出了一个颠覆性的视角：这不是优化问题，而是几何问题。传统的残差连接（Residual Connection）正在把你的模型推向“歧途”。"
 topics:
   - "基础模型"
 related_tutorials:

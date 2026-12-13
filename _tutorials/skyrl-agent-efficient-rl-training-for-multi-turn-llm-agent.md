@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SkyRL-Agent: Efficient RL Training for Multi-turn LLM Agent"
-description: "AI Agent训练成本减半！SkyRL-Agent框架揭秘1.55倍加速秘诀。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "AI Agent训练成本减半！SkyRL-Agent框架揭秘1.55倍加速秘诀。来自加州大学伯克利分校和Anyscale的研究者们给出了答案。他们推出了SkyRL-Agent，一个专为多轮、长周期的AI Agent打造的高效强化学习（RL）训练与评估框架。"
 topics:
   - "AI Agent"
   - "模型训练"

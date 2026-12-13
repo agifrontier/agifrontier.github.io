@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "End-to-End Test-Time Training for Long Context"
-description: "128k长文本推理提速2.7倍：TTT-E2E让模型学会“边读边学”。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "128k长文本推理提速2.7倍：TTT-E2E让模型学会“边读边学”。它不依赖复杂的架构创新，而是将长文本建模重新定义为一个“持续学习”问题。结果令人震惊：它在长文本上的表现与全注意力机制相当，但推理速度却像 RNN 一样快，在 128k 上下文长度下，速度提升了 2.7 倍。"
 topics:
   - "模型训练"
 related_tutorials:

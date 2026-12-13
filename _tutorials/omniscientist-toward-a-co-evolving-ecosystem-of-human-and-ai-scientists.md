@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "OmniScientist: Toward a Co-evolving Ecosystem of Human and AI Scientists"
-description: "OmniScientist：让AI科学家“组建团队”，成果超越NIPS最佳论文。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "OmniScientist：让AI科学家“组建团队”，成果超越NIPS最佳论文。当前的AI Agent能写代码、做分析，甚至开始涉足科学研究，人们称之为“AI科学家”。但它们更像是孤军奋战的天才，缺乏一个关键要素：科学研究本质上是社会性与协作性的活动。"
 topics:
   - "基础模型"
 related_tutorials:

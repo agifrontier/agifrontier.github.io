@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "FLEx: Language Modeling with Few-shot Language Explanations"
-description: "仅需4-11个纠错案例！FLEx：消除大模型83%顽固错误，无需参数微调。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "仅需4-11个纠错案例！FLEx：消除大模型83%顽固错误，无需参数微调。大模型（LLM）虽然在数学解题和开放问答上表现出色，但它们有一个令人头疼的毛病：死性不改。如果模型在一个特定的逻辑陷阱上跌倒，它往往会在类似的查询中反复跌倒。"
 topics:
   - "基础模型"
 related_tutorials:

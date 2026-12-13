@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Beyond Patch Aggregation: 3-Pass Pyramid Indexing for Vision-Enhanced Document Retrieval"
-description: "RAG新革命：VisionRAG告别OCR，每页17个向量实现SOTA文档检索。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "RAG新革命：VisionRAG告别OCR，每页17个向量实现SOTA文档检索。传统的光学字符识别（Optical Character Recognition, OCR）方法会把复杂的文档“拍平”成纯文本，丢失关键的视觉结构。"
 topics:
   - "多模态&视觉"
   - "RAG"

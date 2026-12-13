@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "The Evolution of Reranking Models in Information Retrieval: From Heuristic Methods to Large Language Models"
-description: "RAG效果提升神器：重排序模型从BERT到LLM的硬核进化史。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "RAG效果提升神器：重排序模型从BERT到LLM的硬核进化史。解决这个问题的关键技术，就是 重排序（Reranking）。它不仅梳理了从传统机器学习到深度学习，再到如今大模型时代的完整技术演进，还深入探讨了如何在RAG流水线中平衡“精度”与“速度”这对永恒的矛盾。"
 topics:
   - "RAG"
 related_tutorials:

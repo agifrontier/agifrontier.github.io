@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "PPTArena: A Benchmark for Agentic PowerPoint Editing"
-description: "PPT炼狱场来了！新Agent PPTPilot精准编辑，性能超越专有模型10%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "PPT炼狱场来了！新Agent PPTPilot精准编辑，性能超越专有模型10%。你可能试过让大模型生成几页内容，但如果想让它精准修改一份现有的、包含复杂图表和母版样式的几十页PPT，结果往往惨不忍睹。"
 topics:
   - "AI Agent"
   - "AI评测"

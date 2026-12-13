@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A Survey on Large Language Model (LLM) Security and Privacy: The Good, the Bad, and the Ugly"
-description: "大型语言模型（LLM）安全与隐私综述：善、恶与丑。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "大型语言模型（LLM）安全与隐私综述：善、恶与丑。大型语言模型 (Large Language Model, LLM) 是一种拥有海量参数的语言模型，通过预训练任务（如掩码语言建模和自回归预测）来理解和处理人类语言。"
 topics:
   - "AI安全"
 related_tutorials:

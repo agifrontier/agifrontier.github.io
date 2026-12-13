@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "LinMU: Multimodal Understanding Made Linear"
-description: "告别 ！LinMU让多模态大模型实现线性复杂度，推理提速9倍。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "告别 ！LinMU让多模态大模型实现线性复杂度，推理提速9倍。当前最先进的多模态大模型（VLMs）虽然在理解图像和视频方面表现惊人，但它们都有一个共同的“阿喀琉斯之踵”：基于Transformer的自注意力机制带来的二次方计算复杂度（O(N^2)）。"
 topics:
   - "多模态&视觉"
 related_tutorials:

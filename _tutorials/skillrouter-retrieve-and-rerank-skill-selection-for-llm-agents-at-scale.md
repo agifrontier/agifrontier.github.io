@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SkillRouter: Retrieve-and-Rerank Skill Selection for LLM Agents at Scale"
-description: "颠覆常识！阿里SkillRouter：Agent选对工具，代码比描述重要44%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "颠覆常识！阿里SkillRouter：Agent选对工具，代码比描述重要44%。当下的AI Agent正变得越来越“全能”，它们的背后是一个庞大且不断增长的技能（Skill）生态系统。从代码生成到API集成，成千上万的工具和插件让Agent的能力边界不断拓宽。"
 topics:
   - "RAG"
   - "AI Agent"

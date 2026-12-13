@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "GoAgent: Group-of-Agents Communication Topology Generation for LLM-based Multi-Agent Systems"
-description: "GoAgent：让AI Agent学会“抱团”，准确率93.8%，Token成本降低17%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "GoAgent：让AI Agent学会“抱团”，准确率93.8%，Token成本降低17%。于是，多智能体系统（Multi-Agent Systems, MAS）应运而生，通过让多个Agent协作来解决问题。"
 topics:
   - "AI Agent"
 related_tutorials:

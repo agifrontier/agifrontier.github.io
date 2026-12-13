@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Reasoning over mathematical objects: on-policy reward modeling and test time aggregation"
-description: "AI数学推理不再“偏科”：Principia让大模型精通复杂公式，性能提升18%！。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "AI数学推理不再“偏科”：Principia让大模型精通复杂公式，性能提升18%！当面对真正需要推导矩阵、方程组或分段函数等复杂“数学对象”的科学问题时，即便是最前沿的模型也常常束手无策。这正是当前大模型数学推理能力的一大短板。"
 topics:
   - "推理"
 related_tutorials:

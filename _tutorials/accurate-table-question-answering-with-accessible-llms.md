@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Accurate Table Question Answering with Accessible LLMs"
-description: "Qwen-14B逼近GPT-4！Orchestra多智能体架构让开源模型制霸表格问答。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "Qwen-14B逼近GPT-4！Orchestra多智能体架构让开源模型制霸表格问答。虽然GPT-4等闭源巨型模型在这一领域表现出色，但昂贵的API成本和数据隐私隐患让许多中小企业望而却步。难道低成本和高性能真的不可兼得吗？"
 topics:
   - "基础模型"
 related_tutorials:

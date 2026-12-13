@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Physics of Language Models: Part 4.1, Architecture Design and the Magic of Canon Layers"
-description: "Meta新作Canon Layers：仅增0.5%参数，推理深度暴涨4倍的“魔法”。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "Meta新作Canon Layers：仅增0.5%参数，推理深度暴涨4倍的“魔法”。为了打破这种“盲人摸象”的困局，Meta 的研究团队在“语言模型物理学（Physics of Language Models）”系列的最新篇章中，提出了一个颠覆性的概念——Canon Layers（卡农层）。"
 topics:
   - "基础模型"
 related_tutorials:

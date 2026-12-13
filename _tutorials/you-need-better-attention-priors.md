@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "You Need Better Attention Priors"
-description: "斯坦福GOAT：重构注意力底层数学，显存降36%，长文本性能全面超越RoPE。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "斯坦福GOAT：重构注意力底层数学，显存降36%，长文本性能全面超越RoPE。该研究通过熵最优传输（Entropic Optimal Transport, EOT）的视角重新审视注意力机制，揭示了一个惊人的事实：标准的注意力机制其实隐含了一个“均匀分布先验”。"
 topics:
   - "模型优化"
 related_tutorials:

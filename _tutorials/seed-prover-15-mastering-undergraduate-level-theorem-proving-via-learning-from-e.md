@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Seed-Prover 1.5: Mastering Undergraduate-Level Theorem Proving via Learning from Experience"
-description: "9小时攻克11道Putnam难题！Seed-Prover 1.5重塑AI形式化证明。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "9小时攻克11道Putnam难题！Seed-Prover 1.5重塑AI形式化证明。这就引出了一个灵魂拷问：如果大模型已经能用自然语言给出高准确率的答案，我们还有必要死磕昂贵的形式化证明吗？答案是肯定的，因为只有形式化环境（如Lean）才能提供100%可信的验证，彻底消除“幻觉”。"
 topics:
   - "AI理论"
 related_tutorials:

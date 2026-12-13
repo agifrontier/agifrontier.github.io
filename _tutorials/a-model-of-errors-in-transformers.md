@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A model of errors in transformers"
-description: "DeepMind重磅：仅需2个参数，精准预测LLM错误率！物理学“有效场论”立大功。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "DeepMind重磅：仅需2个参数，精准预测LLM错误率！物理学“有效场论”立大功。这项研究借鉴了物理学中有效场论（Effective Field Theory）的视角，发现尽管 LLM 拥有数千亿个参数，但决定其在长任务中错误率的，竟然只有两个有效参数。"
 topics:
   - "基础模型"
 related_tutorials:

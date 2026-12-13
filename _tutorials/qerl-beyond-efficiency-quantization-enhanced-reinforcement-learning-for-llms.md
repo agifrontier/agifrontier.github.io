@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "QeRL: Beyond Efficiency -- Quantization-enhanced Reinforcement Learning for LLMs"
-description: "本文提出了QeRL，一个量化增强的强化学习框架，它通过利用量化噪声来提升策略探索，在显著加速大模型强化学习（RL）训练、降低显存占用的同时，实现了超越16位基线方法的性能。"
+description: "本文提出了QeRL，一个量化增强的强化学习框架，它通过利用量化噪声来提升策略探索，在显著加速大模型强化学习（RL）训练、降低显存占用的同时，实现了超越16位基线方法的性能。AQN (Adaptive Quantization Noise)：自适应量化噪声。"
 topics:
   - "强化学习"
   - "模型训练"

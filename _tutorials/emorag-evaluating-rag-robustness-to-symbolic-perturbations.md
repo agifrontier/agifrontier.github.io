@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "EmoRAG: Evaluating RAG Robustness to Symbolic Perturbations"
-description: "EmoRAG：一个表情符号，如何100%“污染”RAG，让大模型更易“中招”？。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "EmoRAG：一个表情符号，如何100%“污染”RAG，让大模型更易“中招”？检索增强生成（Retrieval-Augmented Generation, RAG）技术，通过外挂知识库，极大地提升了大型语言模型（LLM）的准确性和时效性，被誉为解决模型“幻觉”的利器。"
 topics:
   - "RAG"
 related_tutorials:

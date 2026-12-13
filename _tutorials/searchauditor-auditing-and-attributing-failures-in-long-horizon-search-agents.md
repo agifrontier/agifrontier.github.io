@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SearchAuditor：近八成搜索失败不是没搜到！审计修复助准确率达45%"
-description: "在大模型迈向“深度研究”（DeepResearch）与复杂自主搜索的浪潮中，长程搜索智能体（Long-HorizonSearchAgent）成了前沿应用的核心。"
+description: "在大模型迈向“深度研究”（Deep Research）与复杂自主搜索的浪潮中，长程搜索智能体（Long-Horizon Search Agent）成了前沿应用的核心。然而，这种长程交互极其脆弱。为什么诊断搜索智能体的失败如此困难？"
 arxiv_id: "2608.05212"
 published_at: "2026-09-04T13:15:08.122237+08:00"
 topics:

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SciToolAgent-Evo：让大模型自主“进货”新工具，科学问答准确率提升超12点"
-description: "为了攻破这一开放世界瓶颈，最新研究提出了 SciToolAgent-Evo 。这是一个具备本体感知（Ontology-Aware）与自演化能力的科学工具获取智能体框架。"
+description: "在科学研究场景中，大语言模型（LLM）早已不再只是陪聊助手，而是演化为统筹复杂科研计算的中枢 Agent。从分子性质预测、晶体结构筛选到基因序列分析，Agent 需要规划并调用各式各样的专业计算工具与 API。"
 arxiv_id: "2607.28692"
 paper_published: "2026-07-30"
 published_at: "2026-09-16T13:15:08.728194+08:00"

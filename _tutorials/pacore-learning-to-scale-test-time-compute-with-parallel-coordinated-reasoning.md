@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "PaCoRe: Learning to Scale Test-Time Compute with Parallel Coordinated Reasoning"
-description: "8B模型超越GPT-5！PaCoRe：解锁200万Token推理算力的新范式。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "8B模型超越GPT-5！PaCoRe：解锁200万Token推理算力的新范式。当前的大语言模型（LLM）存在一个显著的短板：推理能力被死死地限制在了上下文窗口（Context Window）里。一旦思维链（Chain-of-Thought）的长度填满了窗口，推理就必须停止。"
 topics:
   - "推理"
 related_tutorials:

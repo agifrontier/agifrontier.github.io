@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Broken Words, Broken Performance: Effect of Tokenization on Performance of LLMs"
-description: "单词破碎，性能崩塌？揭秘Tokenization如何悄悄“降智”大模型。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "单词破碎，性能崩塌？揭秘Tokenization如何悄悄“降智”大模型。在训练大语言模型（LLM）的万里长征中，第一步往往最容易被忽视，却可能埋下致命的隐患。或者只是把输入文本中的某个词换了个同义词，模型的智商瞬间就“上线”了？"
 topics:
   - "基础模型"
 related_tutorials:

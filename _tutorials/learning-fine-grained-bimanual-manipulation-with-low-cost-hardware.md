@@ -9,6 +9,7 @@ related_tutorials:
   - "attention-illuminates-llm-reasoning-the-preplan-and-anchor-rhythm-enables-fine-g"
   - "factscore-fine-grained-atomic-evaluation-of-factual-precision-in-long-form-text-"
   - "repurposing-synthetic-data-for-fine-grained-search-agent-supervision"
+seo_title: "ALOHA与ACT论文解读：低成本双臂机器人遥操作与动作分块模仿学习"
 ---
 
 
@@ -94,13 +95,13 @@ related_tutorials:
 *表I: 4个任务上的成功率(%)对比。ACT在所有任务和数据类型上均大幅超越之前的方法。*
 
 
-| 任务 (真实世界) | Tip Over | Open Lid | — | Total |
-| :--- | :---: | :---: | :---: | :---: |
-| **BeT** | 12 | 0 | — | **0** |
-| **ACT (本文)** | 100 | 84 | — | **84** |
-| **任务 (真实世界)** | Lift | Grasp | Insert | Total |
-| **BeT** | 0 | 0 | 0 | **0** |
-| **ACT (本文)** | 96 | 92 | 20 | **20** |
+| 任务 (真实世界) | Tip Over | Open Lid | — | — | Total |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **BeT** | 12 | 0 | — | — | **0** |
+| **ACT (本文)** | 100 | 84 | — | — | **84** |
+| **任务 (真实世界)** | Lift | Grasp | Insert | — | Total |
+| **BeT** | 0 | 0 | 0 | — | **0** |
+| **ACT (本文)** | 96 | 92 | 20 | — | **20** |
 | **任务 (真实世界)** | Grasp | Cut | Handover | Hang | Total |
 | **BeT** | 24 | 0 | 0 | 0 | **0** |
 | **ACT (本文)** | 96 | 72 | 100 | 64 | **64** |

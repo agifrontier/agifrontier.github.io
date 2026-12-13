@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "How and Why LLMs Generalize: A Fine-Grained Analysis of LLM Reasoning from Cognitive Behaviors to Low-Level Patterns"
-description: "SFT正在“毁掉”泛化能力？5大原子技能揭示RL为何是推理的未来。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "SFT正在“毁掉”泛化能力？5大原子技能揭示RL为何是推理的未来。但今天，来自加州理工、伯克利等顶尖机构的研究团队，通过一项精细的“解剖手术”，将大模型的推理能力拆解为 5 个原子技能，终于揭开了 SFT 与 RL 在泛化能力上天壤之别的真相。"
 topics:
   - "推理"
 related_tutorials:

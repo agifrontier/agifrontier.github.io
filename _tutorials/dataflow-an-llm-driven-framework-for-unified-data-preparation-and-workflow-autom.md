@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "DataFlow: An LLM-Driven Framework for Unified Data Preparation and Workflow Automation in the Era of Data-Centric AI"
-description: "1万条顶100万条！北大DataFlow：像写PyTorch一样搞定大模型数据。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "1万条顶100万条！北大DataFlow：像写PyTorch一样搞定大模型数据。在大模型（LLM）开发的狂热浪潮中，我们往往沉迷于模型架构的微调或参数规模的扩展，却忽略了一个残酷的现实：数据工程依然处于“手工作坊”时代。"
 topics:
   - "数据工程"
 related_tutorials:

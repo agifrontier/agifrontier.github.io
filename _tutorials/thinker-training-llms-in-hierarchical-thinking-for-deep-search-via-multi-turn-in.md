@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Thinker: Training LLMs in Hierarchical Thinking for Deep Search via Multi-Turn Interaction"
-description: "只需数百样本，性能反超SOTA！蚂蚁Thinker教LLM如何“分层思考”。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "只需数百样本，性能反超SOTA！蚂蚁Thinker教LLM如何“分层思考”。大模型在应对复杂问题时，常常像一个知识渊博但思维混乱的学生。它们在需要深度搜索和多步推理的任务面前，要么逻辑跳跃，要么效率低下，甚至自信地“一本正经胡说八道”。"
 topics:
   - "模型训练"
   - "行业应用"

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Sampling and Loss Weights in Multi-Domain Training"
-description: "Sampling and Loss Weights in Multi-Domain Training。"
+description: "本文提出，在多领域训练中，应将传统的单域权重分解为两个互补的角色：用于提升泛化能力的损失权重 (loss weights)和用于降低梯度方差、加速优化的采样权重 (sampling weights)，并为它们分别设计了估计算法。"
 topics:
   - "模型训练"
 related_tutorials:

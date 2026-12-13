@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "LLM-in-Sandbox Elicits General Agentic Intelligence"
-description: "给大模型配台“电脑”：通用智能涌现，长文本Token消耗暴降8倍。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "给大模型配台“电脑”：通用智能涌现，长文本Token消耗暴降8倍。如果说大模型（LLM）是拥有超级大脑的智者，那么现在的 Agent 框架往往像是给这位智者配备了特定的“拐杖”——专门的计算器、专门的搜索工具。"
 topics:
   - "AI Agent"
 related_tutorials:

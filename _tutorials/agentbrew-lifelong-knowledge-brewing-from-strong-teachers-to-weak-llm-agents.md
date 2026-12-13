@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AgentBrew：不改权重打破能力鸿沟，强教师闭环酿造弱Agent专属记忆"
-description: "来自香港大学（The University of Hong Kong）的研究团队提出了名为 AgentBrew 的知识酿造框架，尝试从根本上重塑强教师与弱学生之间的经验传递逻辑。"
+description: "在实际业务场景中部署大语言模型智能体（LLM Agent）时，工程师往往面临极其苛刻的现实约束：受限于推理成本、吞吐量和隐私合规，终端往往只能运行参数量较小的轻量级模型，或是无法微调参数的闭源 API；模型权重在部署后必须保持冻结，无法频繁通过反向传播进行参数更新。"
 arxiv_id: "2607.16851"
 paper_published: "2026-07-18"
 published_at: "2026-09-23T13:15:08.398930+08:00"

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Search over Self-Edit Strategies for LLM Adaptation"
-description: "CMU新作：让AI自主设计“自我修正”策略，带存档机制逼近人类专家水平。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "CMU新作：让AI自主设计“自我修正”策略，带存档机制逼近人类专家水平。在通往通用人工智能（AGI）的道路上，开放式搜索（Open-Ended Search）一直被视为一种极具潜力的范式：让AI系统通过不断生成、评估和改进解决方案，实现自主进化。"
 topics:
   - "行业应用"
 related_tutorials:

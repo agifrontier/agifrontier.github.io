@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "What Affects the Effective Depth of Large Language Models?"
-description: "MIT新发现：大模型半数层在“划水”，R1推理变强竟不靠深度？。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "MIT新发现：大模型半数层在“划水”，R1推理变强竟不靠深度？在大模型（LLM）的Scaling Law竞赛中，我们似乎达成了一个共识：模型越深，能力越强。为了追求更高的智能，模型层数从几十层堆叠到上百层。"
 topics:
   - "基础模型"
 related_tutorials:

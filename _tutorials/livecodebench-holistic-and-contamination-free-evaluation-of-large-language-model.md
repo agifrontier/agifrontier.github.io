@@ -9,6 +9,7 @@ related_tutorials:
   - "creativityprism-a-holistic-benchmark-for-large-language-model-creativity"
   - "citation-grounded-code-comprehension-preventing-llm-hallucination-through-hybrid"
   - "a-survey-on-evaluation-of-large-language-models"
+seo_title: "LiveCodeBench论文解读：无数据污染的代码生成、自修复与执行评测基准"
 ---
 
 
@@ -73,11 +74,9 @@ LiveCodeBench 的设计和构建基于四大原则，旨在创建一个更可靠
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | LCB (截至5月底) | 511 | 182 | 206 | 123 | 17.0 |
 | LCB (截至9月底) | 349 | 125 | 136 | 88 | 18.0 |
-| --- |
 | AtCoder | 267 | 99 | 91 | 77 | 15.6 |
 | LeetCode | 235 | 79 | 113 | 43 | 19.0 |
 | CodeForces | 9 | 4 | 2 | 3 | 11.1 |
-| --- |
 | LCB-Easy | 182 | 182 | 0 | 0 | 16.1 |
 | LCB-Medium | 206 | 0 | 206 | 0 | 17.4 |
 | LCB-Hard | 123 | 0 | 0 | 123 | 18.0 |

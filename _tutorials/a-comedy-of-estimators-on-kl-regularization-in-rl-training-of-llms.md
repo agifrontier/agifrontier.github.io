@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A Comedy of Estimators: On KL Regularization in RL Training of LLMs"
-description: "RL微调避坑指南：揭秘KL正则化的“梯度陷阱”与性能真相。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "RL微调避坑指南：揭秘KL正则化的“梯度陷阱”与性能真相。随着 DeepSeek-R1 等模型的爆火，强化学习（Reinforcement Learning, RL）在提升大模型推理能力方面的潜力再次成为焦点。"
 topics:
   - "模型训练"
 related_tutorials:

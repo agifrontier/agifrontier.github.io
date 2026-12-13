@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Causal Reasoning Favors Encoders: On The Limits of Decoder-Only Models"
-description: "BERT“逆袭”GPT？微软新论文揭示Decoder-only在因果推理中的致命短板。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "BERT“逆袭”GPT？微软新论文揭示Decoder-only在因果推理中的致命短板。在如今的大模型时代，“Decoder-only is all you need”似乎已成为某种不成文的铁律。从GPT系列到Llama，再到Qwen，生成式架构统治了几乎所有榜单。"
 topics:
   - "推理"
 related_tutorials:

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "KernelArc：不是单Agent死磕，而是共享记忆协同！登顶B200算子榜"
-description: "为了打破这种“单兵死磕”的局部最优困境，来自 IMEC 与 AILabs 的研究团队提出了名为 KernelArc 的多 Agent GPU 内核协同优化架构。"
+description: "在现代 GPU 架构上榨干硬件算力的门槛正变得空前苛刻。寄存器压力、数据排布、多级内存搬运、Warp 特化以及启动开销之间环环相扣，稍有不慎就会导致流水线停滞。面对这道难题，近年来利用大语言模型（LLM）构建自动化内核研发循环（Auto-research）逐渐成为前沿方向。"
 arxiv_id: "2608.17071"
 paper_published: "2026-08-17"
 published_at: "2026-09-07T13:15:08.344824+08:00"

@@ -9,6 +9,7 @@ related_tutorials:
   - "creativityprism-a-holistic-benchmark-for-large-language-model-creativity"
   - "gui-360-a-comprehensive-dataset-and-benchmark-for-computer-using-agents"
   - "pptarena-a-benchmark-for-agentic-powerpoint-editing"
+seo_title: "GPQA论文解读：防检索研究生级理化生难题基准与前沿模型评测"
 ---
 
 
@@ -103,9 +104,8 @@ related_tutorials:
 本文在多个LLM上进行了测试，包括闭卷（无网络访问）和开卷（有网络访问）两种设置。
 
 
-| 评估方法与模型 | 扩展集 | 主集 | 钻石集 |
+| 评估方法与模型 | 扩展集 (%) | 主集 (%) | 钻石集 (%) |
 | --- | --- | --- | --- |
-| | \multicolumn{3}{c|}{各子集正确率 (%)} |
 | Few-Shot CoT GPT-4 | 38.7 | 39.7 | 38.8 |
 | GPT-4 (带搜索) | 39.4 | 41.0 | 38.8 |
 | **人类专家验证者** | **65.4** | **72.5*** | **81.2*** |

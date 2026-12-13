@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Mendel Gödel Machine：用比较进化自我重构，智能体准确率达93.3%"
-description: "针对这一瓶颈，来自慕尼黑大学（LMU Munich）、慕尼黑机器学习中心（MCML）与电子科技大学的研究团队提出了 Mendel Gödel Machine（MGM） 。"
+description: "让大语言模型（LLM）驱动的软件工程智能体通过递归修改自身源码实现“自我进化”，是近年来 AI 研究中最具野心的方向之一。这种机制就如同让程序员只看一个偶发 Bug 的报错日志去重构整套软件架构，极易把偶发的环境干扰误当成系统缺陷，或者为了迎合单个用例而引入灾难性的过拟合。"
 arxiv_id: "2608.07645"
 paper_published: "2026-08-07"
 published_at: "2026-09-15T13:15:08.126145+08:00"

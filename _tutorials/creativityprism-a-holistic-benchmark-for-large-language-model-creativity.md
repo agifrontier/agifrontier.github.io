@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "CreativityPrism: A Holistic Benchmark for Large Language Model Creativity"
-description: "本文提出了一个名为 的整体性评估框架，通过跨越三个领域（发散性思维、创意写作、逻辑推理）的九个任务和二十个指标，从质量、新颖性和多样性三个维度系统地评估大型语言模型的创造力。"
+description: "本文提出了一个名为 的整体性评估框架，通过跨越三个领域（发散性思维、创意写作、逻辑推理）的九个任务和二十个指标，从质量、新颖性和多样性三个维度系统地评估大型语言模型的创造力。本文的核心是围绕其提出的 框架展开的，其中对创造力的分解是理解本文的关键。"
 topics:
   - "AI评测"
 related_tutorials:

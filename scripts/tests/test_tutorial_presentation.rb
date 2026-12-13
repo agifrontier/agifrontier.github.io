@@ -117,4 +117,21 @@ class TutorialPresentationTest < Minitest::Test
     assert_equal '1600', images[0]['width']
     assert_equal '', images[1]['data-zoomable']
   end
+
+  def test_promo_tldr_inserts_after_tldr_paragraph_and_falls_back_idempotently
+    renderer = Object.new.extend(Jekyll::TutorialPresentationFilter)
+    promo = '<p class="kb-promo-tldr"><a href="/go/kb/">查看完整知识库</a></p>'
+
+    with_tldr = '<h1>标题</h1><div class="paper-information"></div><h2>TL;DR</h2><p>核心结论。</p><h2>方法</h2>'
+    res1 = renderer.with_promo_tldr(with_tldr, promo)
+    frag1 = Nokogiri::HTML::DocumentFragment.parse(res1)
+    assert_equal %w[h1 div h2 p p h2], frag1.children.select(&:element?).map(&:name)
+    assert_equal 1, Nokogiri::HTML::DocumentFragment.parse(renderer.with_promo_tldr(res1, promo)).css('.kb-promo-tldr').length
+
+    without_tldr = '<h1>标题</h1><div class="paper-information"></div><p>正文导语。</p>'
+    res2 = renderer.with_promo_tldr(without_tldr, promo)
+    frag2 = Nokogiri::HTML::DocumentFragment.parse(res2)
+    assert_equal %w[h1 div p p], frag2.children.select(&:element?).map(&:name)
+    assert_equal 'kb-promo-tldr', frag2.children.select(&:element?)[2]['class']
+  end
 end

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Digital Twin AI: Opportunities and Challenges from Large Language Models to World Models"
-description: "数字孪生迎“智变”：大模型与世界模型驱动的4阶段进化全景。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "数字孪生迎“智变”：大模型与世界模型驱动的4阶段进化全景。从最初仅仅作为物理系统的“被动镜像”，到如今能够实时预测、甚至自主决策的“智能体”，数字孪生技术正在经历一场前所未有的蜕变。它不仅梳理了数字孪生的前世今生，更提出了一个极具洞察力的四阶段进化框架，为我们揭示了AI如何重塑物理世界的数字化未来。"
 topics:
   - "基础模型"
 related_tutorials:

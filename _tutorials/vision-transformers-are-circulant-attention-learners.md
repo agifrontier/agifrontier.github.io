@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Vision Transformers are Circulant Attention Learners"
-description: "ViT暗藏“循环”玄机？清华新作：用FFT将注意力复杂度降至。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "ViT暗藏“循环”玄机？清华新作：用FFT将注意力复杂度降至。这意味着，随着图像分辨率的提升，计算量呈爆炸式增长，这成为了ViT在高分辨率任务（如分割、检测）中落地的最大拦路虎。虽然这些方法降低了计算量，但也牺牲了ViT最引以为傲的“全局视野”。"
 topics:
   - "多模态&视觉"
   - "模型优化"

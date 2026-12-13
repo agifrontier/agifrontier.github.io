@@ -9,6 +9,7 @@ related_tutorials:
   - "beft-bias-efficient-fine-tuning-of-language-models"
   - "compress-to-impress-efficient-llm-adaptation-using-a-single-gradient-step-on-100"
   - "deepseek-v2-a-strong-economical-and-efficient-mixture-of-experts-language-model"
+seo_title: "QLoRA论文解读：4-bit量化、NF4与分页优化器实现单卡微调65B模型"
 ---
 
 
@@ -82,8 +83,8 @@ $${% endraw %}
 *   **性能匹配**: 实验结果一致表明，4-bit QLoRA（使用NF4数据类型）在多个学术基准（GLUE, Super-NaturalInstructions, MMLU）上，能够完全匹配16-bit全量微调和16-bit LoRA微调的性能。无论是在RoBERTa、T5等中小型模型还是在7B到65B的LLaMA系列大模型上，这一结论都成立。
 
 
-| 数据集 | GLUE (Acc.) | Super-NaturalInstructions (RougeL) |
-| --- | --- | --- |
+| 数据集 | GLUE (Acc.) | Super-NaturalInstructions (RougeL) | | | | |
+| --- | --- | --- | --- | --- | --- | --- |
 | **模型** | **RoBERTa-large** | **T5-80M** | **T5-250M** | **T5-780M** | **T5-3B** | **T5-11B** |
 | BF16 (全量微调) | 88.6 | 40.1 | 42.1 | 48.0 | 54.3 | 62.0 |
 | LoRA BF16 | 88.8 | 40.5 | 42.6 | 47.1 | 55.4 | 60.7 |

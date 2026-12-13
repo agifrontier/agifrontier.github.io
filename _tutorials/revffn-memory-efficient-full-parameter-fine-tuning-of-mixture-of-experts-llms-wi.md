@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "RevFFN: Memory-Efficient Full-Parameter Fine-Tuning of Mixture-of-Experts LLMs with Reversible Blocks"
-description: "单卡全量微调MoE大模型？RevFFN让显存占用减半，性能超越LoRA。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "单卡全量微调MoE大模型？RevFFN让显存占用减半，性能超越LoRA。在当今的大模型（LLM）时代，全量微调（Full Fine-Tuning） 依然是让模型适应下游任务的“黄金标准”。相比于只更新少量参数的 LoRA 等方法，全量微调往往能带来更强悍的性能表现。"
 topics:
   - "知识系统"
 related_tutorials:

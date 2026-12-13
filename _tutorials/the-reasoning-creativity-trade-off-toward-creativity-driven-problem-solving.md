@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "The Reasoning-Creativity Trade-off: Toward Creativity-Driven Problem Solving"
-description: "剑桥重磅：直击LLM“创造力坍缩”，DCR框架如何打破推理单一化僵局？。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "剑桥重磅：直击LLM“创造力坍缩”，DCR框架如何打破推理单一化僵局？在追求大语言模型（LLM）推理能力的过程中，整个社区似乎陷入了一个怪圈：为了提升准确率，我们不断强化模型生成“高分”答案的能力，结果却导致模型变得越来越“无聊”。"
 topics:
   - "推理"
 related_tutorials:

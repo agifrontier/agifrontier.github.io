@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "MCP vs RAG vs NLWeb vs HTML: A Comparison of the Effectiveness and Efficiency of Different Agent Interfaces to the Web (Technical Report)"
-description: "AI Agent上网指南：RAG效率飙升5倍，成本锐减80%，完胜HTML。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "AI Agent上网指南：RAG效率飙升5倍，成本锐减80%，完胜HTML。最近，德国曼海姆大学的一项研究给出了答案。他们发现，Agent与网络交互的方式，对其性能有着决定性的影响。选择正确的“上网姿势”，可以让Agent的效率飙升5倍，成本锐减80%！"
 topics:
   - "RAG"
   - "AI Agent"

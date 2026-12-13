@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SkillReason：让Agent内化隐式推理，小模型检索能力跨级反超8B"
-description: "针对这一问题，该研究提出了包含 61,228 个技能的新基准 SkillReason-Bench ，并设计了名为 SkillReason 的双阶段推理增强框架。"
+description: "大模型智能体（LLM Agent）正在从单纯的“提示词工程”走向模块化的外部能力复用。在诸如 Claude Code 或 OpenClaw 等前沿智能体框架中，核心解法是将特定任务的指令、执行逻辑与外部资源打包成可复用的技能（Skill）。"
 arxiv_id: "2608.08640"
 paper_published: "2026-08-09"
 published_at: "2026-09-25T13:15:08.328161+08:00"

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "MobileWAM：前瞻思维链解锁移动操作，推理加速最高达8.7倍"
-description: "为此，清华大学智能产业研究院（AIR）、上海交通大学、香港科技大学等多家机构联合提出了 MobileWAM ，首次将视频生成世界动作模型系统性适配到全身移动操作中。"
+description: "在机器人具身智能领域，基于视频生成大模型的“世界动作模型”（World Action Models, WAMs）正逐渐成为一股主流范式。然而，一旦把固定底座的机械臂挪到可移动的底盘上，现有的具身模型便频现破绽。"
 arxiv_id: "2608.04657"
 paper_published: "2026-08-05"
 published_at: "2026-09-09T13:15:08.606362+08:00"

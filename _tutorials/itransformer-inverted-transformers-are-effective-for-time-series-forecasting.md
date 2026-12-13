@@ -9,6 +9,7 @@ related_tutorials:
   - "a-survey-of-reasoning-and-agentic-systems-in-time-series-with-large-language-mod"
   - "what-affects-the-effective-depth-of-large-language-models"
   - "a-model-of-errors-in-transformers"
+seo_title: "iTransformer论文解读：倒置注意力维度如何破解多变量时间序列预测"
 ---
 
 
@@ -83,7 +84,7 @@ iTransformer在多个真实世界数据集上的实验表现优异，验证了�
 *   **SOTA结果**：在ECL、ETT、Traffic、PEMS等7个基准数据集上，iTransformer全面超越了包括PatchTST、DLinear在内的10个先进基线模型，取得了当前最佳（SOTA）性能，尤其在高维数据集上优势明显。
 
 
-| 模型 | iTransformer (Ours) | | RLinear (2023) | | PatchTST (2023) | | TimesNet (2023) | | DLinear (2023) |
+| 模型 | iTransformer (Ours) | | RLinear (2023) | | PatchTST (2023) | | TimesNet (2023) | | DLinear (2023) | |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **指标** | **MSE** | **MAE** | MSE | MAE | MSE | MAE | MSE | MAE | MSE | MAE |
 | ECL | **0.178** | **0.270** | 0.219 | 0.298 | 0.205 | 0.290 | 0.192 | 0.295 | 0.212 | 0.300 |

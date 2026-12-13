@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "HiFi-RAG: Hierarchical Content Filtering and Two-Pass Generation for Open-Domain RAG"
-description: "NeurIPS 2025冠军：Google HiFi-RAG如何用分层过滤让RAG性能暴涨19%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "NeurIPS 2025冠军：Google HiFi-RAG如何用分层过滤让RAG性能暴涨19%。如何在海量的互联网信息中精准提取出那“万分之一”的有效上下文？Google团队在NeurIPS 2025的MMU-RAGent竞赛中给出了他们的答案。"
 topics:
   - "RAG"
 related_tutorials:

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "What Makes Low-Bit Quantization-Aware Training Work for Reasoning LLMs? A Systematic Study"
-description: "推理模型“瘦身”奇迹：2-bit量化下数学能力暴涨44%的技术解密。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "推理模型“瘦身”奇迹：2-bit量化下数学能力暴涨44%的技术解密。随着 DeepSeek-R1、OpenAI o1 等具备强大推理能力的模型相继问世，我们在惊叹于其解决复杂数学和代码问题能力的同时，也不得不面对一个尴尬的现实：推理模型太慢、太贵了。"
 topics:
   - "推理"
   - "模型训练"

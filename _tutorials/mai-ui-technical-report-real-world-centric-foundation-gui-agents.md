@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "MAI-UI Technical Report: Real-World Centric Foundation GUI Agents"
-description: "超越Gemini！阿里MAI-UI发布：全尺寸GUI Agent与端云协同新范式。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "超越Gemini！阿里MAI-UI发布：全尺寸GUI Agent与端云协同新范式。这不仅仅是一个模型，而是一整套“全尺寸”的GUI Agent家族，参数量跨越了从端侧极致轻量化的 2B 到云端巨无霸 235B。"
 topics:
   - "AI Agent"
 related_tutorials:

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "ELLA: Efficient Lifelong Learning for Adapters in Large Language Models"
-description: "内存仅需1/35！亚马逊ELLA：无需回放的大模型终身学习新SOTA。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "内存仅需1/35！亚马逊ELLA：无需回放的大模型终身学习新SOTA。大模型（LLM）虽然在预训练中展现了惊人的能力，但它们往往像是一个“记性不好”的学生：一旦开始学习新任务，就会迅速遗忘之前学过的知识。"
 topics:
   - "基础模型"
 related_tutorials:

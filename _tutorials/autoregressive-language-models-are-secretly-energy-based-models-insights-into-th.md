@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Autoregressive Language Models are Secretly Energy-Based Models: Insights into the Lookahead Capabilities of Next-Token Prediction"
-description: "DeepMind重磅：自回归模型竟是EBM？揭秘Next-Token预测的“全局规划”能力。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "DeepMind重磅：自回归模型竟是EBM？揭秘Next-Token预测的“全局规划”能力。毕竟，自回归模型（ARMs）看起来非常短视——它们只盯着下一个词。Google DeepMind 的最新研究打破了这一固有认知。"
 topics:
   - "基础模型"
 related_tutorials:

@@ -10,6 +10,7 @@ related_tutorials:
   - "simpo-simple-preference-optimization-with-a-reference-free-reward"
   - "stackelberg-learning-from-human-feedback-preference-optimization-as-a-sequential"
   - "gdpo-group-reward-decoupled-normalization-policy-optimization-for-multi-reward-r"
+seo_title: "DPO论文解读：直接偏好优化如何省去奖励模型与RLHF复杂训练"
 ---
 
 

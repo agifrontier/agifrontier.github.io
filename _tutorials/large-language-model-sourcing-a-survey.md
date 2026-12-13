@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Large Language Model Sourcing: A Survey"
-description: "大语言模型溯源：一篇综述。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "ChatGPT的发布标志着大语言模型（Large language models, LLMs）发展的一个分水岭，推动了自然语言处理进入一个变革性的新时代。诸如DeepSeek、Qwen、GPT-4、Claude、LLaMA3和Gemini等模型是这一爆炸性增长的例证。"
 topics:
   - "基础模型"
 related_tutorials:
@@ -80,39 +80,35 @@ LLMs在快速发展的同时也面临一系列亟待解决的关键挑战。
 对于给定的输出 $y$，在输入 $x$、外部数据 $E$、训练集 $T$ 和候选模型族 $M$（参数为 $\theta$）的条件下，令 $\mathcal{S}(g,M,\cdot)$ 为溯源函数。后验溯源在没有预先嵌入标记的情况下操作，通过对输出后验分布 $P(y\mid\cdot)$ 的敏感性分析来量化来源。归因源于最大化生成似然或计算基于梯度的影响：
 
 
-| | | |
-| :--- | :---: | ---: |
-| | $$ \mathcal{S}^{\mathrm{post}}(y,M,\cdot)=\underset{\text{source}}{\operatorname{argmax}}\,\frac{\partial P(y\mid M_{i}(x,E\mid T,\theta))}{\partial{\text{source}}}, $$ | |
+{% raw %}$$
+\mathcal{S}^{\mathrm{post}}(y,M,\cdot)=\underset{\text{source}}{\operatorname{argmax}}\,\frac{\partial P(y\mid M_{i}(x,E\mid T,\theta))}{\partial{\text{source}}},
+$${% endraw %}
 
-其中 $$source$$ 可以是模型实例 $M\_{i}$、结构组件参数 $\theta\_{0}\subset\theta$、训练数据子集 $T\_{0}\subset T$ 或外部输入 $E\_{0}\subset E$。
+其中 $source$ 可以是模型实例 $M\_{i}$、结构组件参数 $\theta\_{0}\subset\theta$、训练数据子集 $T\_{0}\subset T$ 或外部输入 $E\_{0}\subset E$。
 
 **模型溯源 (Model Sourcing)** 旨在识别最有可能生成特定输出的模型实例。形式化定义为：
 
-
-| | | | |
-| :--- | :---: | :---: | :---: |
-| | $$ \mathcal{S}^{\mathrm{post}}_{M}(y,M,\emptyset)=\underset{i}{\operatorname{argmax}}\;P(y\mid M_{i}(x,E\mid T,\theta)), $$ | | |
+{% raw %}$$
+\mathcal{S}^{\mathrm{post}}_{M}(y,M,\emptyset)=\underset{i}{\operatorname{argmax}}\;P(y\mid M_{i}(x,E\mid T,\theta)),
+$${% endraw %}
 
 **模型结构溯源 (Model Structure Sourcing)** 通过分析输出后验分布对特定架构组件的梯度敏感性来量化其贡献。形式化表示为：
 
-
-| | | | |
-| :--- | :---: | :---: | :---: |
-| | $$ \mathcal{S}^{\mathrm{post}}_{S}(y,M_{s},\emptyset)=\underset{\theta_{0}\in\theta}{\operatorname{argmax}}\;\frac{\partial P(y\mid M(x,E\mid T,\theta))}{\partial\theta_{0}}, $$ | | |
+{% raw %}$$
+\mathcal{S}^{\mathrm{post}}_{S}(y,M_{s},\emptyset)=\underset{\theta_{0}\in\theta}{\operatorname{argmax}}\;\frac{\partial P(y\mid M(x,E\mid T,\theta))}{\partial\theta_{0}},
+$${% endraw %}
 
 **训练数据溯源 (Training Data Sourcing)** 通过计算后验概率相对于训练数据分区的梯度来度量单个训练样本对模型输出的因果影响。定义为：
 
-
-| | | | |
-| :--- | :---: | :---: | :---: |
-| | $$ \mathcal{S}^{\mathrm{post}}_{T}(y,M,D)=\underset{T_{0}\in T}{\operatorname{argmax}}\;\frac{\partial P(y\mid M(x,E\mid T,\theta))}{\partial T_{0}}, $$ | | |
+{% raw %}$$
+\mathcal{S}^{\mathrm{post}}_{T}(y,M,D)=\underset{T_{0}\in T}{\operatorname{argmax}}\;\frac{\partial P(y\mid M(x,E\mid T,\theta))}{\partial T_{0}},
+$${% endraw %}
 
 **外部数据溯源 (External Data Sourcing)** 通过分析后验输出分布对外部数据变化的敏感性来评估上下文或辅助输入的影响。形式上：
 
-
-| | | | |
-| :--- | :---: | :---: | :---: |
-| | $$ \mathcal{S}^{\mathrm{post}}_{E}(y,M,C)=\underset{E_{0}\in E}{\operatorname{argmax}}\;\frac{\partial P(y\mid M(x,E\mid T,\theta))}{\partial E_{0}}, $$ | | |
+{% raw %}$$
+\mathcal{S}^{\mathrm{post}}_{E}(y,M,C)=\underset{E_{0}\in E}{\operatorname{argmax}}\;\frac{\partial P(y\mid M(x,E\mid T,\theta))}{\partial E_{0}},
+$${% endraw %}
 
 #### 先验溯源的统一-定义
 
@@ -120,59 +116,52 @@ LLMs在快速发展的同时也面临一系列亟待解决的关键挑战。
 
 第一步是将标记添加到来源，并应用贝叶斯规则将 $P(y\mid\cdot)$ 重写为 $P(\cdot\mid y)$：
 
+{% raw %}$$
+\begin{split}\mathcal{S}^{\mathrm{prior}}(y,M,\cdot)&=\underset{\text{source}}{\operatorname{argmax}}\,P\!\left(y\,\middle|\,M_{i}(x,E\mid T,\theta)+\text{source}^{\prime}\right)\\ &=\underset{\text{source}}{\operatorname{argmax}}\,P\!\left(M_{i}(x,E\mid T,\theta)+\text{source}^{\prime}\,\middle|\,y\right),\\ \end{split}
+$${% endraw %}
 
-| | | | |
-| :--- | :---: | :---: | :---: |
-| | $$ \begin{split}\mathcal{S}^{\mathrm{prior}}(y,M,\cdot)&=\underset{\text{source}}{\operatorname{argmax}}\,P\!\left(y\,\middle|\,M_{i}(x,E\mid T,\theta)+\text{source}^{\prime}\right)\\ &=\underset{\text{source}}{\operatorname{argmax}}\,P\!\left(M_{i}(x,E\mid T,\theta)+\text{source}^{\prime}\,\middle|\,y\right),\\ \end{split} $$ | | |
+其中 $source'$ 表示嵌入到候选来源中的标记所产生的额外效应。假设主要模型组件和标记组件在给定 $y$ 的条件下是独立的，联合概率可以分解为：
 
-其中 $$source'$$ 表示嵌入到候选来源中的标记所产生的额外效应。假设主要模型组件和标记组件在给定 $y$ 的条件下是独立的，联合概率可以分解为：
-
-
-| | | | |
-| :--- | :---: | :---: | :---: |
-| | $$ \begin{split}\mathcal{S}^{\mathrm{prior}}(y,M,\cdot)=\underset{\text{source}}{\operatorname{argmax}}\,P(M_{i}(x,E\mid T,\theta)\mid y)\cdot\\ P(\text{source}^{\prime}\mid y).\end{split} $$ | | |
+{% raw %}$$
+\begin{split}\mathcal{S}^{\mathrm{prior}}(y,M,\cdot)=\underset{\text{source}}{\operatorname{argmax}}\,P(M_{i}(x,E\mid T,\theta)\mid y)\cdot\\ P(\text{source}^{\prime}\mid y).\end{split}
+$${% endraw %}
 
 由于 $P(M\_{i}(x,E\mid T,\theta)\mid y)$ 在不同候选来源之间近似不变，可以视为常数。因此，决策简化为比较标记的后验概率：
 
-
-| | | | |
-| :--- | :---: | :---: | :---: |
-| | $$ \mathcal{S}^{\mathrm{prior}}(y,M,\cdot)=\underset{\text{source}}{\operatorname{argmax}}\,P(\text{source}^{\prime}\mid y). $$ | | |
+{% raw %}$$
+\mathcal{S}^{\mathrm{prior}}(y,M,\cdot)=\underset{\text{source}}{\operatorname{argmax}}\,P(\text{source}^{\prime}\mid y).
+$${% endraw %}
 
 这个过程识别出其嵌入标记在生成输出中检测到的后验概率最高的候选来源。
 
 **模型溯源 (Model Sourcing)** 通过利用预嵌入的先验信息来识别最可能的模型实例，这依赖于对嵌入标记的明确检测：
 
-
-| | | | |
-| :--- | :---: | :---: | :---: |
-| | $$ \begin{split}\mathcal{S}_{M}^{\text{prior}}(y,M,\emptyset)&=\underset{i}{\operatorname{argmax}}\,P\!\left(y\,\middle|\,M_{i}(x,E\mid T,\theta)+M_{i}^{\prime}\right)\\ &=\underset{i}{\operatorname{argmax}}\;P(M^{\prime}_{i}\mid y),\end{split} $$ | | |
+{% raw %}$$
+\begin{split}\mathcal{S}_{M}^{\text{prior}}(y,M,\emptyset)&=\underset{i}{\operatorname{argmax}}\,P\!\left(y\,\middle|\,M_{i}(x,E\mid T,\theta)+M_{i}^{\prime}\right)\\ &=\underset{i}{\operatorname{argmax}}\;P(M^{\prime}_{i}\mid y),\end{split}
+$${% endraw %}
 
 其中 $M^{\prime}\_{i}$ 是模型 $M\_{i}$ 的嵌入标记。
 
 **模型结构溯源 (Model structure sourcing)** 通过将特定的架构组件与嵌入的结构标记联系起来量化其贡献：
 
-
-| | | | |
-| :--- | :---: | :---: | :---: |
-| | $$ \begin{split}\mathcal{S}_{S}^{\text{prior}}(y,M_{s},\emptyset)&=\underset{\theta_{0}\in\theta}{\operatorname{argmax}}\,P\!\left(y\,\middle|\,M_{i}(x,E\mid T,\theta)+\theta_{0}^{\prime}\right)\\ &=\underset{\theta_{0}\in\theta}{\operatorname{argmax}}\;P(\theta_{0}^{\prime}\mid y),\end{split} $$ | | |
+{% raw %}$$
+\begin{split}\mathcal{S}_{S}^{\text{prior}}(y,M_{s},\emptyset)&=\underset{\theta_{0}\in\theta}{\operatorname{argmax}}\,P\!\left(y\,\middle|\,M_{i}(x,E\mid T,\theta)+\theta_{0}^{\prime}\right)\\ &=\underset{\theta_{0}\in\theta}{\operatorname{argmax}}\;P(\theta_{0}^{\prime}\mid y),\end{split}
+$${% endraw %}
 
 其中 $\theta\_{0}^{\prime}$ 是与参数 $\theta\_{0}$ 关联的嵌入标记。
 
 **训练数据溯源 (Training data sourcing)** 通过将输出 $y$ 与嵌入的标记关联起来，追溯其到特定训练样本的因果来源：
 
-
-| | | | |
-| :--- | :---: | :---: | :---: |
-| | $$ \begin{split}\mathcal{S}_{T}^{\text{prior}}(y,M,D)&=\underset{T_{0}\in T}{\operatorname{argmax}}\,P\!\left(y\,\middle|\,M_{i}(x,E\mid T,\theta)+T_{0}^{\prime}\right)\\ &=\underset{T_{0}\in T}{\operatorname{argmax}}\;P(T_{0}^{\prime}\mid y),\end{split} $$ | | |
+{% raw %}$$
+\begin{split}\mathcal{S}_{T}^{\text{prior}}(y,M,D)&=\underset{T_{0}\in T}{\operatorname{argmax}}\,P\!\left(y\,\middle|\,M_{i}(x,E\mid T,\theta)+T_{0}^{\prime}\right)\\ &=\underset{T_{0}\in T}{\operatorname{argmax}}\;P(T_{0}^{\prime}\mid y),\end{split}
+$${% endraw %}
 
 其中 $T\_{0}^{\prime}$ 是训练子集 $T\_{0}$ 的嵌入标记。
 
 **外部数据溯源 (External Data Sourcing)** 通过分析与预嵌入标记 $E^{\prime}\_{0}$ 的关联来评估上下文或辅助输入的影响：
 
-
-| | | | |
-| :--- | :---: | :---: | :---: |
-| | $$ \begin{split}\mathcal{S}_{E}^{\text{prior}}(y,M,C)&=\underset{E_{0}\in E}{\operatorname{argmax}}\,P\!\left(y\,\middle|\,M_{i}(x,E\mid T,\theta)+E_{0}^{\prime}\right)\\ &=\underset{E_{0}\in E}{\operatorname{argmax}}\;P(E_{0}^{\prime}\mid y),\end{split} $$ | | |
+{% raw %}$$
+\begin{split}\mathcal{S}_{E}^{\text{prior}}(y,M,C)&=\underset{E_{0}\in E}{\operatorname{argmax}}\,P\!\left(y\,\middle|\,M_{i}(x,E\mid T,\theta)+E_{0}^{\prime}\right)\\ &=\underset{E_{0}\in E}{\operatorname{argmax}}\;P(E_{0}^{\prime}\mid y),\end{split}
+$${% endraw %}
 
 其中 $E\_{0}^{\prime}$ 是特定外部输入 $E\_{0}$ 的标记。

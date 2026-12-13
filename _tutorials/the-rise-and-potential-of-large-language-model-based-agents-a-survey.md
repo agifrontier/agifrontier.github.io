@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "The Rise and Potential of Large Language Model Based Agents: A Survey"
-description: "The Rise and Potential of Large Language Model Based Agents: A Survey。"
+description: "最后，详细阐述智能体的关键特性，并论证为何大语言模型 (Large Language Models, LLMs) 适合作为AI智能体大脑的核心。“智能体 (Agent)”的概念源于哲学，其核心思想可追溯至亚里士多德和休谟等思想家。"
 topics:
   - "AI Agent"
 related_tutorials:
@@ -9,6 +9,7 @@ related_tutorials:
   - "a-survey-on-large-language-model-based-autonomous-agents"
   - "empowering-real-world-a-survey-on-the-technology-practice-and-evaluation-of-llm-"
   - "from-static-templates-to-dynamic-runtime-graphs-a-survey-of-workflow-optimizatio"
+seo_title: "复旦LLM Agent经典综述解读：大模型智能体大脑、感知与行动架构全景"
 ---
 
 

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Read As Human: Compressing Context via Parallelizable Close Reading and Skimming"
-description: "像人一样“精读+略读”：RAM长文本压缩框架实现12倍加速。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "像人一样“精读+略读”：RAM长文本压缩框架实现12倍加速。无论是RAG（检索增强生成）还是长上下文窗口模型，它们往往需要处理海量的冗余信息，这不仅导致了巨大的计算开销，还会因为“迷失在中间”效应而降低回答准确率。"
 topics:
   - "基础模型"
 related_tutorials:

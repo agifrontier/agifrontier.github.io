@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A Multi-Agent Framework for Stateful Inference-Time Search"
-description: "本文提出了一个无需训练的有状态多智能体进化搜索框架，通过结合持久化推理时状态、对抗性变异和进化式搜索，提升单元测试中边缘案例的生成能力和代码覆盖率。"
+description: "本文提出了一个无需训练的有状态多智能体进化搜索框架，它通过结合持久化推理时状态、对抗性变异和进化式搜索，显著提升了单元测试中边缘案例 (edge cases) 的生成能力和代码覆盖率。多智能体框架 (Multi-Agent Framework): 将复杂的任务分解给一组专门的智能体协同完成。"
 topics:
   - "AI Agent"
   - "模型训练"

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Youtu-LLM: Unlocking the Native Agentic Potential for Lightweight Large Language Models"
-description: "腾讯Youtu-LLM重磅发布：1.96B小模型解锁原生Agent能力，128k长文本与11T数据揭秘。"
+description: "在当今的大模型竞赛中，人们往往默认“智能涌现”是千亿参数巨型模型的专利。对于运行在端侧的小于20亿参数（sub-2B）的模型，业界的普遍做法是“蒸馏”——让小模型模仿大模型的输出。但这种方法往往只学到了皮毛，却难以获得真正的推理和规划能力。"
 topics:
   - "AI Agent"
 related_tutorials:

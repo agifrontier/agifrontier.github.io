@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "A Survey on Agentic Multimodal Large Language Models"
-description: "关于Agentic多模态大语言模型的综述。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "关于Agentic多模态大语言模型的综述。本文是对Agentic多模态大语言模型（Agentic Multimodal Large Language Models, Agentic MLLMs）领域的综合性回顾。"
 topics:
   - "多模态&视觉"
   - "AI Agent"

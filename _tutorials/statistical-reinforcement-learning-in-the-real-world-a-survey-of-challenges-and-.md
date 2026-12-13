@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Statistical Reinforcement Learning in the Real World: A Survey of Challenges and Future Directions"
-description: "RL不该只会打游戏：哈佛联合帝国理工发布“现实世界落地”三步走指南。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "RL不该只会打游戏：哈佛联合帝国理工发布“现实世界落地”三步走指南。哈佛大学、帝国理工学院等顶尖机构的研究团队联合发布了一篇重磅综述，直击这一痛点。他们指出，现实世界缺乏完美的模拟器，且环境时刻在变，这导致了RL落地的巨大鸿沟。"
 topics:
   - "强化学习"
 related_tutorials:

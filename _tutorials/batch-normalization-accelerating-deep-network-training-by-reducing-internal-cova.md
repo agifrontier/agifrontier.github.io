@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift"
-description: "批量归一化（Batch Normalization）：深度学习的“稳定器”与“加速器”。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "批量归一化（Batch Normalization）：深度学习的“稳定器”与“加速器”。在深度神经网络的训练过程中，研究者和工程师们面临着一个棘手而普遍的难题：训练过程极其缓慢且不稳定。模型需要精细的参数初始化、小心翼翼设置的低学习率，并且对某些类型的激活函数（如 Sigmoid）非常不友好。"
 topics:
   - "模型训练"
 related_tutorials:

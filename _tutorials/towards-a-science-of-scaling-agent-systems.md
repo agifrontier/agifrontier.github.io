@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Towards a Science of Scaling Agent Systems"
-description: "AI Agent协作双刃剑：性能提升81%，错误放大17倍！DeepMind发布首个量化法则。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "AI Agent协作双刃剑：性能提升81%，错误放大17倍！DeepMind发布首个量化法则。许多人相信，通过“群聊”式的多Agent协作，就能解决更复杂的问题。来自Google DeepMind、谷歌研究院和MIT的最新研究，为这个火热的领域浇上了一盆“科学”的冷水。"
 topics:
   - "AI Agent"
 related_tutorials:

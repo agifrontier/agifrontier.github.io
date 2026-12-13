@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Meets Brain: Memory Systems from Cognitive Neuroscience to Autonomous Agents"
-description: "AI记忆系统的“脑科学”革命：复旦哈工大万字综述，揭秘智能体进化的核心。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "AI记忆系统的“脑科学”革命：复旦哈工大万字综述，揭秘智能体进化的核心。大语言模型（LLMs）虽然在推理能力上突飞猛进，但它们本质上有着一种致命的缺陷：原生无状态（Natively Stateless）。"
 topics:
   - "知识系统"
   - "AI Agent"

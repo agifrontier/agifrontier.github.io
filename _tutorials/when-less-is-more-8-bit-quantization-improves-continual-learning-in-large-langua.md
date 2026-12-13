@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "When Less is More: 8-bit Quantization Improves Continual Learning in Large Language Models"
-description: "少即是多？8-bit量化竟让大模型持续学习能力暴涨15%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "少即是多？8-bit量化竟让大模型持续学习能力暴涨15%。在人工智能领域，我们通常认为“精度即正义”：模型参数的精度越高（如FP16），性能就越好；而量化（Quantization）通常被视为一种为了节省计算资源而不得不做出的妥协，往往伴随着性能的损失。"
 topics:
   - "模型优化"
 related_tutorials:

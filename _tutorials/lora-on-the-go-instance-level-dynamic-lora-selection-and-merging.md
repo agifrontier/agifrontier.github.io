@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "LoRA on the Go: Instance-level Dynamic LoRA Selection and Merging"
-description: "即插即用LoRA！LoGo实现零成本动态适配，推理性能最高提升3.6%。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "即插即用LoRA！LoGo实现零成本动态适配，推理性能最高提升3.6%。每个人都在训练自己专属的LoRA模型，从代码助手到小说家，LoRA模型库正以前所未有的速度扩张。是为每个任务手动加载，还是提前训练一个复杂的路由模型？"
 topics:
   - "模型训练"
 related_tutorials:

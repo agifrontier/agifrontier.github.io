@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Sentence-Anchored Gist Compression for Long-Context LLMs"
-description: "LLM长文本“瘦身”8倍：新方法让模型按“句”读取，性能几乎无损。本文系统梳理其研究背景、核心方法、关键实验结果、现有局限以及后续工程实践启示。"
+description: "LLM长文本“瘦身”8倍：新方法让模型按“句”读取，性能几乎无损。当Kimi、GPT-4等模型的上下文窗口卷向数百万Token时，一个现实问题摆在了所有AI从业者面前：巨大的计算和内存开销。有没有办法在不牺牲太多性能的前提下，为LLM的上下文处理过程“瘦身”呢？"
 topics:
   - "基础模型"
 related_tutorials:

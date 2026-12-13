@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "LivePlan：解耦“裁决”与“建议”，仅增0.08美元将Agent解题率提升15.2%"
-description: "由 IBM 与伊利诺伊大学厄巴纳-香槟分校（UIUC）联合团队提出的 LivePlan 框架，换了一种更务实的解题思路： 将运行时的“漂移裁决”与“纠偏建议”彻底解耦 。"
+description: "在真实的软件工程场景中，让大语言模型（LLM）去修复大型开源项目的 GitHub Issue 是一项典型的长程任务（Long-horizon Task）。一个有效的补丁往往需要跨越多个文件、涉及定位、复现、修改与验证等多轮复杂动作。"
 arxiv_id: "2608.06701"
 paper_published: "2026-08-07"
 published_at: "2026-09-06T13:15:07.886648+08:00"
