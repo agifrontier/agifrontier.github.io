@@ -71,10 +71,10 @@ seo_title: "From Storage to Experience: A Survey on the Evolution of LLM Agent M
 
 第一阶段是**存储**（**Storage**）。
 这是记忆机制的起点，核心目标是解决有限上下文窗口与无限交互历史之间的矛盾。
-在此阶段，记忆致力于尽可能忠实地保存历史交互轨迹 $\tau_i$。
+在此阶段，记忆致力于尽可能忠实地保存历史交互轨迹 $$\tau_i$$。
 为了突破线性存储的容量限制与向量检索的模糊性，结构化存储应运而生。
 例如，采用关系型数据库的表格形式，或者将交互历史建模为实体与关系的拓扑网络。
-在这个阶段，大模型依据当前观察 $o_t$，从记忆库 $\mathcal{M}$ 中提取特定的上下文 $m_t$。
+在这个阶段，大模型依据当前观察 $$o_t$$，从记忆库 $$\mathcal{M}$$ 中提取特定的上下文 $$m_t$$。
 
 第二阶段是**反思**（**Reflection**）。
 单纯的存储无法保证记忆的质量，原始轨迹中不可避免地掺杂了幻觉、逻辑错误和无效尝试。
@@ -82,7 +82,7 @@ seo_title: "From Storage to Experience: A Survey on the Evolution of LLM Agent M
 此时，记忆从被动的记录器转变为主动的批评者。
 系统利用各种反馈信号，对过去的轨迹进行纠错与去噪。
 为了突破单一模型的认知瓶颈，前沿研究还引入了协同反思机制。
-通过构建异构智能体社会，利用角色分工与共识来提炼出更高质量的记忆单元 $m^\prime_i$。
+通过构建异构智能体社会，利用角色分工与共识来提炼出更高质量的记忆单元 $$m^\prime_i$$。
 
 第三阶段是**经验**（**Experience**）。
 这是当前记忆机制演进的最前沿。
@@ -109,11 +109,11 @@ seo_title: "From Storage to Experience: A Survey on the Evolution of LLM Agent M
 <img src="/images/2605.06716v1/x3.jpg" alt="Cross-trajectory abstraction" style="width:90%; max-width:700px; margin:auto; display:block;">
 
 我们可以通过数学形式直观地看出反思与经验的架构差异。
-在反思阶段，系统通过函数 $\mathcal{F}_{ref}(\tau_i \mid \phi)$ 生成提炼后的单元 $m^\prime_i$ 并重新注入。
+在反思阶段，系统通过函数 $$\mathcal{F}_{ref}(\tau_i \mid \phi)$$ 生成提炼后的单元 $$m^\prime_i$$ 并重新注入。
 这仅仅是局部轨迹的自我完善。
-而在经验阶段，系统针对一批相似轨迹 $\mathcal{T}_{batch}$ 进行处理。
-通过经验函数提取出一个独立的规则集：$\mathcal{K} = \mathcal{F}_{exp}(\mathcal{T}_{batch})$。
-这个规则集 $\mathcal{K}$ 的体积远远小于原始轨迹的总和。
+而在经验阶段，系统针对一批相似轨迹 $$\mathcal{T}_{batch}$$ 进行处理。
+通过经验函数提取出一个独立的规则集：$$\mathcal{K} = \mathcal{F}_{exp}(\mathcal{T}_{batch})$$。
+这个规则集 $$\mathcal{K}$$ 的体积远远小于原始轨迹的总和。
 它作为一种策略先验，能够脱离原有的特定动作序列，在更高抽象维度上指导未知任务。
 
 ### 局限性与未来工程启示

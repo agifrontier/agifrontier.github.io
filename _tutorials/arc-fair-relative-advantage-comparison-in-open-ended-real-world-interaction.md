@@ -34,15 +34,15 @@ seo_title: "Ant International提出ARC：解耦交互策略，让开放式Agent�
 
 来自 Ant International（蚂蚁国际）的研究团队在最新论文中指出了这一被长期忽视的痛点：传统组内强化学习（Group-based RL）默认在同一个输入下采样的多个 Rollout 是**局部可比**的，减去组内均值得到的相对优势主要反映解题质量的高低。但在真实人机交互中，当一个组内的各个 Rollout 分别采纳了“直接回答”、“追问澄清”或“过程汇报”等完全不同的交互策略时，奖励模型（Reward Model）对交互风格、输出长度的固有偏好就会发生介入。这种风格层面的系统性偏差会直接污染组内优势估计，导致算法优化偏向奖励模型主观喜好的交互形式，而非当前上下文真正适宜的交互行为。
 
-作者将这一现象形式化为**奖励公平性问题（Reward Fairness Problem）**，并提出了系统性的解决方案 **ARC（Advantage Regularization via Conditioning）**。搭配全新设计的流式交互架构 **INTER3** 以及 86K 级别的策略标注数据集 **INTER3-86K**，该研究在强化学习层面实现了策略解耦的公平比较，显著提升了 Agent 在 $\tau$-bench 与 $\tau^2$-bench 上的工具调用能力，同时将首字延迟（TTFT）从 4.91 秒大幅降至 1.27 秒。
+作者将这一现象形式化为**奖励公平性问题（Reward Fairness Problem）**，并提出了系统性的解决方案 **ARC（Advantage Regularization via Conditioning）**。搭配全新设计的流式交互架构 **INTER3** 以及 86K 级别的策略标注数据集 **INTER3-86K**，该研究在强化学习层面实现了策略解耦的公平比较，显著提升了 Agent 在 $$\tau$$-bench 与 $$\tau^2$$-bench 上的工具调用能力，同时将首字延迟（TTFT）从 4.91 秒大幅降至 1.27 秒。
 
 <img src="/images/2608.13622v1/v6.webp" alt="ARC 框架总览" style="width:min(1000px, calc(100vw - 2rem)); max-width:none; height:auto; margin:1.5rem auto; position:relative; left:50%; transform:translateX(-50%); display:block;">
 
 ### 组内比较为何在开放交互中失效？
 
-在标准 GRPO（Group Relative Policy Optimization）等方法中，模型针对同一个 Prompt $x$ 采样 $N$ 个输出 $\{y_1, \ldots, y_N\}$，计算其奖励 $r_i$ 并通过中心化处理得到相对优势 $\hat{A}_i = r_i - \bar{r}$。这一机制在数学可验证任务（如代码执行或数学证明）中运转良好，因为最终答案的对错具有极强的确定性。
+在标准 GRPO（Group Relative Policy Optimization）等方法中，模型针对同一个 Prompt $$x$$ 采样 $$N$$ 个输出 $$\{y_1, \ldots, y_N\}$$，计算其奖励 $$r_i$$ 并通过中心化处理得到相对优势 $$\hat{A}_i = r_i - \bar{r}$$。这一机制在数学可验证任务（如代码执行或数学证明）中运转良好，因为最终答案的对错具有极强的确定性。
 
-然而，一旦进入真实交互，奖励模型往往充斥着暴露偏差、长度偏差与风格偏好。本文给出了严格的定义：如果对于相同完成质量但策略不同的两个响应 $y_i, y_j$，奖励模型给出的分值差异大于某个正数 $\delta$，则该奖励模型是不公平的（$\delta$-Reward Unfair）。
+然而，一旦进入真实交互，奖励模型往往充斥着暴露偏差、长度偏差与风格偏好。本文给出了严格的定义：如果对于相同完成质量但策略不同的两个响应 $$y_i, y_j$$，奖励模型给出的分值差异大于某个正数 $$\delta$$，则该奖励模型是不公平的（$$\delta$$-Reward Unfair）。
 
 在数学分析上，作者对中心化优势估计器的方差进行了分解。在标准组采样下，优势估计器的方差包含两部分：
 
@@ -53,13 +53,13 @@ seo_title: "Ant International提出ARC：解耦交互策略，让开放式Agent�
 
 
 
-其中 $\sigma^2_{\text{intra}}$ 代表同种策略内部的质量噪声，而 $\sigma^2_{\text{inter}}$ 则是由于跨策略偏见带来的策略间方差（Inter-strategy variance）。这一项的存在意味着：**无论在组内如何加大采样数量 $N$，策略间的系统性偏差都无法被消除**。策略的多样性与奖励模型的偏好紧紧纠缠在一起，直接导致策略更新方向被带偏。
+其中 $$\sigma^2_{\text{intra} }$$ 代表同种策略内部的质量噪声，而 $$\sigma^2_{\text{inter} }$$ 则是由于跨策略偏见带来的策略间方差（Inter-strategy variance）。这一项的存在意味着：**无论在组内如何加大采样数量 $$N$$，策略间的系统性偏差都无法被消除**。策略的多样性与奖励模型的偏好紧紧纠缠在一起，直接导致策略更新方向被带偏。
 
 ### ARC 的破局点：基于策略条件化的组内方差消除
 
 ARC 的核心机制极为精炼：**在训练阶段引入策略指令（Strategy Instruction），使每个组内的采样只在同一策略族内展开**。
 
-具体而言，对于每个训练样本，ARC 从预设的交互策略分类中为其附加上一个合理的策略指令 $s^*$，构建出条件化 Prompt $p^*$。随后，策略网络在相同的策略约束下采样 $M$ 个 Rollout。此时，所有候选响应均属于同一策略空间，中心化优势计算便退化为纯粹的策略内部质量对比：
+具体而言，对于每个训练样本，ARC 从预设的交互策略分类中为其附加上一个合理的策略指令 $$s^*$$，构建出条件化 Prompt $$p^*$$。随后，策略网络在相同的策略约束下采样 $$M$$ 个 Rollout。此时，所有候选响应均属于同一策略空间，中心化优势计算便退化为纯粹的策略内部质量对比：
 
 
 
@@ -68,7 +68,7 @@ ARC 的核心机制极为精炼：**在训练阶段引入策略指令（Strategy
 
 
 
-通过强行约束比较基准，$\sigma^2_{\text{inter}}$ 从方差分解中被彻底消除。不仅如此，理论推导表明，ARC 达成相同梯度估计精度 $\varepsilon$ 所需的采样量也从 $O\left(\frac{(\sigma^2_{\text{intra}} + \sigma^2_{\text{inter}})\log(1/\delta)}{\varepsilon^2}\right)$ 缩减为 $O\left(\frac{\sigma^2_{\text{intra}}\log(1/\delta)}{\varepsilon^2}\right)$，大幅减轻了强化学习优化过程中的采样负担。
+通过强行约束比较基准，$$\sigma^2_{\text{inter} }$$ 从方差分解中被彻底消除。不仅如此，理论推导表明，ARC 达成相同梯度估计精度 $$\varepsilon$$ 所需的采样量也从 $$O\left(\frac{(\sigma^2_{\text{intra} } + \sigma^2_{\text{inter} })\log(1/\delta)}{\varepsilon^2}\right)$$ 缩减为 $$O\left(\frac{\sigma^2_{\text{intra} }\log(1/\delta)}{\varepsilon^2}\right)$$，大幅减轻了强化学习优化过程中的采样负担。
 
 尤为重要的是，训练时注入的策略指令只是一根“辅助比较支架”。**在推理部署阶段，策略指令会被完全移除**，模型依靠在公平比较下学到的稳健表征，自主判断在当前上下文中应当采取何种策略。
 
@@ -109,11 +109,11 @@ ARC 的核心机制极为精炼：**在训练阶段引入策略指令（Strategy
 
 从训练动态（Training Dynamics）的奖励曲线可以看出，标准 GRPO 在训练中程出现明显的性能衰退，尤其在工具调用（Tool-call）与最终回答（Answer）的奖励维度上掉头向下。这是典型的“策略利用奖励模型 Bias 走捷径”的劣化现象。相反，ARC 依托策略内比较，切断了模型通过投机取巧切换低质高分风格的可能，训练曲线全程保持平稳上扬，表现出极强的优化稳健性。
 
-在下游评测中，针对智能体复杂环境交互的代表性基准 $\tau$-bench 与 $\tau^2$-bench，ARC 展现出远超传统基线的鲁棒性：
+在下游评测中，针对智能体复杂环境交互的代表性基准 $$\tau$$-bench 与 $$\tau^2$$-bench，ARC 展现出远超传统基线的鲁棒性：
 
 1. **小模型通用性**：在 Qwen3-4B 上的消融实验显示，ARC 较 4B no-think 基线在 5 项工具使用任务上的综合均值提升了约 53%，证明其优势来源于强化学习比较信号的净化，而非单纯依靠大模型参数红利。
 
-2. **策略缩放效应（Scalability）**：当训练集从单一策略逐步扩充至包含四大策略族的完整 INTER3 策略套件时，模型跨基准综合均分提升了 36.1%，其中在 $\tau$-bench 和 $\tau^2$-bench 上的性能增幅分别高达 99% 和 71%。
+2. **策略缩放效应（Scalability）**：当训练集从单一策略逐步扩充至包含四大策略族的完整 INTER3 策略套件时，模型跨基准综合均分提升了 36.1%，其中在 $$\tau$$-bench 和 $$\tau^2$$-bench 上的性能增幅分别高达 99% 和 71%。
 
 <img src="/images/2608.13622v1/dropout_ablation_allv3.webp" alt="策略渐进移除的消融分析" style="width:min(1000px, calc(100vw - 2rem)); max-width:none; height:auto; margin:1.5rem auto; position:relative; left:50%; transform:translateX(-50%); display:block;">
 

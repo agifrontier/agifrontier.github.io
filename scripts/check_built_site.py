@@ -16,6 +16,27 @@ from urllib.parse import unquote, urljoin, urlparse
 SITE_ORIGIN = "https://agifrontier.github.io"
 USER_PREFIXES = ("tutorials/", "page/", "topics/", "guides/", "blog/")
 SKIP_TEXT_TAGS = {"pre", "code", "script", "style"}
+MATH_BLOCK_TAGS = {"p", "li", "td", "th", "h1", "h2", "h3", "h4", "h5", "h6", "dt", "dd", "figcaption"}
+MATH_INLINE_FORMAT_TAGS = {"em", "strong", "del", "i", "b"}
+NESTED_BLOCK_BOUNDARY_TAGS = {"ul", "ol", "p", "div", "table", "blockquote", "pre", "h1", "h2", "h3", "h4", "h5", "h6"}
+TRIPLE_DOLLAR_ARTIFACT_RE = re.compile(r"\\\(\$|(?<!\\)\$\\\)|\\\)\$")
+RENDERED_MATH_RE = re.compile(r"\\\(\$.*?\\\)\$|\\\(.*?\\\)|\\\[.*?\\\]", re.S)
+INLINE_DOLLAR_PAIR_RE = re.compile(r"\$([^$\n\u4e00-\u9fff]+?)\$")
+ENGLISH_PRICE_PAIR_RE = re.compile(
+    r"^\d[\d.,]*\s+(?:to|and|or|per|for|from|at|in|of|million|billion|thousand|USD|dollars?)\b",
+    re.I,
+)
+CURRENCY_UNIT_PATTERNS = (
+    re.compile(r"(?<=[\s（(，,、])m\$(?=[\s）)，,。；;：:！？!?]|$)"),
+    re.compile(r"\$/(?:[A-Za-z0-9\u4e00-\u9fff]+)"),
+    re.compile(r"\(\$\)"),
+    re.compile(r"\$\d+(?:,\d{3})+(?:\.\d+)?"),
+    re.compile(
+        r"\$\d+(?:\.\d+)?\s*(?:[KMBTkmbt](?![A-Za-z])|/(?:h|hr|hour|M|1M|token|tok|mo|month|yr|year|GPU|call|query|task|req|run)\b|美元|美金|元|万|亿|USD|billion|million|thousand)",
+        re.I,
+    ),
+    re.compile(r"\$\d+(?:\.\d+)?(?=(?:[\s,.;:!?，。；：！？、）\)\]]|$|至|到|和))"),
+)
 VOID_TAGS = {
     "area",
     "base",
@@ -68,6 +89,7 @@ class PageParser(HTMLParser):
         self.pagination_relations: list[tuple[str, str]] = []
         self.table_parts: list[list[str]] = []
         self.table_header_flags: list[bool] = []
+        self.math_blocks: list[tuple[str, list[tuple[str, str]]]] = []
         self._current_h1: list[str] | None = None
         self._current_heading: list[str] | None = None
         self._current_pre: list[str] | None = None
@@ -75,12 +97,21 @@ class PageParser(HTMLParser):
         self._current_table: list[str] | None = None
         self._current_table_has_header = False
         self._in_topic_article = False
+        self._math_block_stack: list[tuple[str, list[tuple[str, str]]]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         tag = tag.lower()
         attributes = {name.lower(): value or "" for name, value in attrs}
         if tag not in VOID_TAGS:
             self.stack.append(tag)
+        if tag in MATH_BLOCK_TAGS and not any(t in SKIP_TEXT_TAGS for t in self.stack[:-1]):
+            self._math_block_stack.append((tag, []))
+        elif (
+            tag in MATH_INLINE_FORMAT_TAGS
+            and self._math_block_stack
+            and not any(t in SKIP_TEXT_TAGS for t in self.stack)
+        ):
+            self._math_block_stack[-1][1].append(("open_fmt", tag))
         if tag == "table":
             self._current_table = []
             self._current_table_has_header = False
@@ -156,6 +187,14 @@ class PageParser(HTMLParser):
             self.table_header_flags.append(self._current_table_has_header)
             self._current_table = None
             self._current_table_has_header = False
+        if (
+            tag in MATH_INLINE_FORMAT_TAGS
+            and self._math_block_stack
+            and not any(t in SKIP_TEXT_TAGS for t in self.stack)
+        ):
+            self._math_block_stack[-1][1].append(("close_fmt", tag))
+        elif tag in MATH_BLOCK_TAGS and self._math_block_stack and self._math_block_stack[-1][0] == tag:
+            self.math_blocks.append(self._math_block_stack.pop())
         for index in range(len(self.stack) - 1, -1, -1):
             if self.stack[index] == tag:
                 del self.stack[index:]
@@ -176,10 +215,85 @@ class PageParser(HTMLParser):
             self._current_table.append(data)
         if not any(tag in SKIP_TEXT_TAGS for tag in self.stack):
             self.visible_parts.append(data)
+            if self._math_block_stack:
+                self._math_block_stack[-1][1].append(("text", data))
 
 
 def clean_text(parts: list[str]) -> str:
     return re.sub(r"\s+", " ", "".join(parts)).strip()
+
+
+def strip_valid_local_math_and_currency(text: str) -> str:
+    """Remove rendered MathJax spans, valid local inline $...$ pairs, and currency amounts."""
+    cleaned = RENDERED_MATH_RE.sub(" ", text)
+    cleaned = cleaned.replace(r"\$", "CUR")
+
+    def _replace_inline_pair(match: re.Match[str]) -> str:
+        inner = match.group(1)
+        if not inner.strip():
+            return match.group(0)
+        if "\\" not in inner and ENGLISH_PRICE_PAIR_RE.match(inner):
+            return match.group(0)
+        return "MATH"
+
+    cleaned = INLINE_DOLLAR_PAIR_RE.sub(_replace_inline_pair, cleaned)
+    for pattern in CURRENCY_UNIT_PATTERNS:
+        cleaned = pattern.sub("CUR", cleaned)
+    return cleaned
+
+
+def inline_math_issues_in_block(tag: str, events: list[tuple[str, str]]) -> list[str]:
+    """Detect inline $...$ math broken by Kramdown emphasis/strong tags or unbalanced bare $."""
+    raw_joined = "".join(val for kind, val in events if kind == "text")
+    if "$" not in raw_joined:
+        return []
+
+    issues: list[str] = []
+    preview = re.sub(r"\s+", " ", raw_joined).strip()[:140]
+    in_math = False
+    fmt_depth = 0
+    fmt_tag: str | None = None
+    fmt_text_parts: list[str] = []
+
+    for kind, val in events:
+        if kind == "open_fmt":
+            if fmt_depth == 0:
+                fmt_tag = val
+                fmt_text_parts = []
+            fmt_depth += 1
+        elif kind == "close_fmt":
+            if fmt_depth > 0:
+                fmt_depth -= 1
+                if fmt_depth == 0 and fmt_tag is not None:
+                    inner = "".join(fmt_text_parts)
+                    if TRIPLE_DOLLAR_ARTIFACT_RE.search(inner):
+                        issues.append(f"triple-dollar math artifact inside <{fmt_tag}>: {preview}")
+                    odd_inside = strip_valid_local_math_and_currency(inner).count("$") % 2 == 1
+                    if in_math:
+                        issues.append(
+                            f"inline math broken by <{fmt_tag}> inside <{tag}>: {preview}"
+                        )
+                        if odd_inside:
+                            in_math = not in_math
+                    elif odd_inside:
+                        issues.append(
+                            f"inline math delimiter crosses <{fmt_tag}> inside <{tag}>: {preview}"
+                        )
+                        in_math = not in_math
+                    fmt_tag = None
+                    fmt_text_parts = []
+        elif kind == "text":
+            if fmt_depth > 0:
+                fmt_text_parts.append(val)
+            else:
+                if TRIPLE_DOLLAR_ARTIFACT_RE.search(val):
+                    issues.append(f"triple-dollar math artifact inside <{tag}>: {preview}")
+                if strip_valid_local_math_and_currency(val).count("$") % 2 == 1:
+                    in_math = not in_math
+
+    if in_math and not issues:
+        issues.append(f"unbalanced bare $ inline math delimiter inside <{tag}>: {preview}")
+    return issues
 
 
 def likely_kramdown_math_table(parts: list[str], has_header: bool) -> bool:
@@ -280,6 +394,10 @@ def main() -> int:
                     f"{relative_path}: headerless table contains math delimiters; "
                     f"likely Kramdown pipe misparse: {preview}"
                 )
+
+        for block_tag, block_events in page.math_blocks:
+            for math_issue in inline_math_issues_in_block(block_tag, block_events):
+                issues.append(f"{relative_path}: {math_issue}")
 
         visible_text = "\n".join(page.visible_parts)
         if re.search(r"(?m)^[ \t]*\|?[ \t]*:?-{3,}:?[ \t]*\|", visible_text):

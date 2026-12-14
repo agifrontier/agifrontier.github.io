@@ -59,7 +59,7 @@ seo_title: "MemVLN：用金字塔情景与程序记忆，让连续视觉语言�
 
 <img src="/images/2607.23504v1/method_cropped.webp" alt="MemVLN 整体系统架构与双记忆机制流程" style="width:min(1000px, calc(100vw - 2rem)); max-width:none; height:auto; margin:1.5rem auto; position:relative; left:50%; transform:translateX(-50%); display:block;">
 
-MemVLN 将这一认知机制抽象为**金字塔分辨率的情景记忆管理模块**。模型在每个时间步 $t$ 接收当前帧 $v_{t-1}$ 与历史帧序列 $\mathcal{H}_{t-1} = \{v_0, \dots, v_{t-2}\}$。金字塔机制并没有粗暴删除远期帧，也没有打碎 Token 的空间排布，而是根据时序距离将历史划分为不同时间区间，赋予差异化的输入分辨率：
+MemVLN 将这一认知机制抽象为**金字塔分辨率的情景记忆管理模块**。模型在每个时间步 $$t$$ 接收当前帧 $$v_{t-1}$$ 与历史帧序列 $$\mathcal{H}_{t-1} = \{v_0, \dots, v_{t-2}\}$$。金字塔机制并没有粗暴删除远期帧，也没有打碎 Token 的空间排布，而是根据时序距离将历史划分为不同时间区间，赋予差异化的输入分辨率：
 
 
 
@@ -68,7 +68,7 @@ MemVLN 将这一认知机制抽象为**金字塔分辨率的情景记忆管理�
 
 
 
-其中 $r_{imm} > r_{short} > r_{long}$。对于紧邻当前决策的即时感知（Immediate Percepts），系统分配最高分辨率 $r_{imm}$，确保视觉编码器 $\mathcal{E}_{vis}$ 能提取精准的局部空间结构；对于中期历史则下采样至 $r_{short}$；而对于远期深层记忆，则缩放到极低分辨率 $r_{long}$。
+其中 $$r_{imm} > r_{short} > r_{long}$$。对于紧邻当前决策的即时感知（Immediate Percepts），系统分配最高分辨率 $$r_{imm}$$，确保视觉编码器 $$\mathcal{E}_{vis}$$ 能提取精准的局部空间结构；对于中期历史则下采样至 $$r_{short}$$；而对于远期深层记忆，则缩放到极低分辨率 $$r_{long}$$。
 
 <img src="/images/2607.23504v1/pyramidalvstome.webp" alt="金字塔分辨率策略与传统 Token 压缩（ToMe）的对比机制" style="width:min(1000px, calc(100vw - 2rem)); max-width:none; height:auto; margin:1.5rem auto; position:relative; left:50%; transform:translateX(-50%); display:block;">
 
@@ -90,7 +90,7 @@ MemVLN 将这一认知机制抽象为**金字塔分辨率的情景记忆管理�
 
 MemVLN 据此设计了面向控制的**快速动作机制（Fast Action）**。研究团队没有采用多步自回归生成方案，而是重新定义了动作解码流程：
 
-1. **构建紧凑的增强动作词表 $\mathcal{A}_{aug}$**：将底层控制指令映射为离散且高信息密度的原子中层动作原语，或者短时域内的动作基元序列。
+1. **构建紧凑的增强动作词表 $$\mathcal{A}_{aug}$$**：将底层控制指令映射为离散且高信息密度的原子中层动作原语，或者短时域内的动作基元序列。
 
 2. **复用词表单 Token 投影**：从原预训练大模型的词表空间中直接复用一组单 Token 来代表这些增强动作，使得策略网络仅需一次前向传播（Single forward pass），就能在这一紧凑输出空间中完成单步分类预测。
 
@@ -98,7 +98,7 @@ MemVLN 据此设计了面向控制的**快速动作机制（Fast Action）**。�
 
 ### 统一端到端训练与多源轨迹扩增
 
-在训练阶段，MemVLN 采用标准的多模态监督微调（SFT）机制，将金字塔视觉特征序列 $\mathbf{F}_t$ 与文本导航指令 $\mathcal{I}$ 进行跨模态融合，直接对真实的动作目标 $a_t^* \in \mathcal{A}_{aug}$ 计算交叉熵损失：
+在训练阶段，MemVLN 采用标准的多模态监督微调（SFT）机制，将金字塔视觉特征序列 $$\mathbf{F}_t$$ 与文本导航指令 $$\mathcal{I}$$ 进行跨模态融合，直接对真实的动作目标 $$a_t^* \in \mathcal{A}_{aug}$$ 计算交叉熵损失：
 
 
 

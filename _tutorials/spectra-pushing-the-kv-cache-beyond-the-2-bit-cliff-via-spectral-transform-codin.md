@@ -56,7 +56,7 @@ seo_title: "SPECTRA: Pushing the KV Cache Beyond the 2-Bit Cliff via Spectral Tr
 
 <img src="/images/2608.07915v1/fig_OB3_gweighted.webp" alt="观察3：基于激活加权构建变换与基于纯权重的对比" style="width:min(1000px, calc(100vw - 2rem)); max-width:none; height:auto; margin:1.5rem auto; position:relative; left:50%; transform:translateX(-50%); display:block;">
 
-不仅如此，研究还揭示了决定通道重要性的本源究竟来自哪里。许多传统模型压缩方法习惯仅从权重矩阵 $\mathbf{W}_K$ 本身做奇异值分解（SVD），但实验证明，通道究竟重不重要，并不取决于投影权重的大小，而取决于输入激活值 $\mathbf{h}$ 如何驱动它。如图 3 所示，相比于纯权重分解，引入未中心化二阶矩 $\mathbf{G} = \mathbb{E}[\mathbf{h}^\top \mathbf{h}]$ 进行激活加权后再做分解，在保留一半秩时的重构误差直降 13 倍，在同等平均比特预算下的注意力误差降低约 1.9 倍。
+不仅如此，研究还揭示了决定通道重要性的本源究竟来自哪里。许多传统模型压缩方法习惯仅从权重矩阵 $$\mathbf{W}_K$$ 本身做奇异值分解（SVD），但实验证明，通道究竟重不重要，并不取决于投影权重的大小，而取决于输入激活值 $$\mathbf{h}$$ 如何驱动它。如图 3 所示，相比于纯权重分解，引入未中心化二阶矩 $$\mathbf{G} = \mathbb{E}[\mathbf{h}^\top \mathbf{h}]$$ 进行激活加权后再做分解，在保留一半秩时的重构误差直降 13 倍，在同等平均比特预算下的注意力误差降低约 1.9 倍。
 
 ### SPECTRA 的核心机理：从谱变换到反向注水
 
@@ -64,9 +64,9 @@ seo_title: "SPECTRA: Pushing the KV Cache Beyond the 2-Bit Cliff via Spectral Tr
 
 <img src="/images/2608.07915v1/fig_method_drawio.webp" alt="SPECTRA 方法总览" style="width:min(1000px, calc(100vw - 2rem)); max-width:none; height:auto; margin:1.5rem auto; position:relative; left:50%; transform:translateX(-50%); display:block;">
 
-#### 1. 激活加权谱分解（$\mathbf{G}$-weighted Transform）
+#### 1. 激活加权谱分解（$$\mathbf{G}$$-weighted Transform）
 
-在常规投影中，我们希望将维度为 $d_{kv}$ 的键向量通过降维矩阵 $\mathbf{W}_{\text{down}} \in \mathbb{R}^{d \times r}$ 与升维矩阵 $\mathbf{W}_{\text{up}} \in \mathbb{R}^{r \times d_{kv}}$ 近似表示。但普通的 Frobenius 范数最小化将所有方向视作等同，而 SPECTRA 的优化目标是最小化在真实激活分布下的实际键向量误差：
+在常规投影中，我们希望将维度为 $$d_{kv}$$ 的键向量通过降维矩阵 $$\mathbf{W}_{\text{down} } \in \mathbb{R}^{d \times r}$$ 与升维矩阵 $$\mathbf{W}_{\text{up} } \in \mathbb{R}^{r \times d_{kv} }$$ 近似表示。但普通的 Frobenius 范数最小化将所有方向视作等同，而 SPECTRA 的优化目标是最小化在真实激活分布下的实际键向量误差：
 
 
 
@@ -75,7 +75,7 @@ seo_title: "SPECTRA: Pushing the KV Cache Beyond the 2-Bit Cliff via Spectral Tr
 
 
 
-通过计算白化权重矩阵 $\mathbf{M} = \mathbf{G}^{1/2}\mathbf{W}_K$ 并对其进行截断 SVD 分解（$\mathbf{M} \approx \mathbf{U}_r \mathbf{\Sigma}_r \mathbf{V}_r^\top$），可以得到闭式解析解：
+通过计算白化权重矩阵 $$\mathbf{M} = \mathbf{G}^{1/2}\mathbf{W}_K$$ 并对其进行截断 SVD 分解（$$\mathbf{M} \approx \mathbf{U}_r \mathbf{\Sigma}_r \mathbf{V}_r^\top$$），可以得到闭式解析解：
 
 
 
@@ -84,11 +84,11 @@ seo_title: "SPECTRA: Pushing the KV Cache Beyond the 2-Bit Cliff via Spectral Tr
 
 
 
-这一变换不仅直接丢弃了能量排名在 $r$ 之后的超低方差方向，而且投影得到的潜变量 $\mathbf{c} = \mathbf{h}\mathbf{W}_{\text{down}}$ 具有极佳的数学性质：其二阶矩矩阵 $\mathbb{E}[\mathbf{c}^\top\mathbf{c}] = \mathbf{\Sigma}_r$ 为严格降序排列的对角矩阵。所有特征完全解耦，且方差严格单调递减。
+这一变换不仅直接丢弃了能量排名在 $$r$$ 之后的超低方差方向，而且投影得到的潜变量 $$\mathbf{c} = \mathbf{h}\mathbf{W}_{\text{down} }$$ 具有极佳的数学性质：其二阶矩矩阵 $$\mathbb{E}[\mathbf{c}^\top\mathbf{c}] = \mathbf{\Sigma}_r$$ 为严格降序排列的对角矩阵。所有特征完全解耦，且方差严格单调递减。
 
 #### 2. 率失真理论指导下的反向注水比特分配
 
-在将特征解耦并排序后，SPECTRA 将潜坐标建模为独立的标量高斯源，其方差为 $v_j$。在经典信息论中，给定高斯变量在量化位宽为 $b_j$ 时的失真正比于 $v_j 2^{-2b_j}$。要在平均位宽 $\bar{b}$ 的硬约束下最小化总失真，其理论最优解正是反向注水算法：
+在将特征解耦并排序后，SPECTRA 将潜坐标建模为独立的标量高斯源，其方差为 $$v_j$$。在经典信息论中，给定高斯变量在量化位宽为 $$b_j$$ 时的失真正比于 $$v_j 2^{-2b_j}$$。要在平均位宽 $$\bar{b}$$ 的硬约束下最小化总失真，其理论最优解正是反向注水算法：
 
 
 
@@ -97,11 +97,11 @@ seo_title: "SPECTRA: Pushing the KV Cache Beyond the 2-Bit Cliff via Spectral Tr
 
 
 
-其中 $\mathrm{GM}(v)$ 为所有保留坐标方差的几何平均值。当算法运算至尾部弱方差通道时，计算出的 $b_j$ 会自然降为负数或零，这些通道被直接置为 0-bit 丢弃。低秩截断由此以极其优雅的方式退变为量化位宽自然衰减的结果。
+其中 $$\mathrm{GM}(v)$$ 为所有保留坐标方差的几何平均值。当算法运算至尾部弱方差通道时，计算出的 $$b_j$$ 会自然降为负数或零，这些通道被直接置为 0-bit 丢弃。低秩截断由此以极其优雅的方式退变为量化位宽自然衰减的结果。
 
 为了适应长序列流式推理的高效存储，SPECTRA 没有为每个坐标单独记录位宽，而是将排序后的相邻坐标划分为固定大小的组（Group），组内共享同一量化位宽，并采用针对每个 Token 的动态最大/最小标度进行极低开销的非对称量化。
 
-在解码阶段，SPECTRA 支持两种模式：一种是在线恢复模式（Mode A），对新生成的 Token 进行下投影和分组量化后存入缓存，在自注意力计算前动态重构回全尺寸 $\mathbf{K}, \mathbf{V}$，这种方式与旋转位置编码（RoPE）完全精确对齐且无需修改注意力算子；另一种则是直接在潜空间内进行注意力运算的紧凑模式（Mode B），未来有极大的定制算子加速潜力。
+在解码阶段，SPECTRA 支持两种模式：一种是在线恢复模式（Mode A），对新生成的 Token 进行下投影和分组量化后存入缓存，在自注意力计算前动态重构回全尺寸 $$\mathbf{K}, \mathbf{V}$$，这种方式与旋转位置编码（RoPE）完全精确对齐且无需修改注意力算子；另一种则是直接在潜空间内进行注意力运算的紧凑模式（Mode B），未来有极大的定制算子加速潜力。
 
 ### 实验评测：碾压 2-bit 悬崖的实际表现
 

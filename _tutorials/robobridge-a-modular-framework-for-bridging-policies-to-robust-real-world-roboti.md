@@ -20,7 +20,7 @@ seo_title: "RoboBRIDGE: A Modular Framework for Bridging Policies to Robust Real
 
 <p class="paper-original-title" lang="en">RoboBRIDGE: A Modular Framework for Bridging Policies to Robust Real-World Robotic Agents</p>
 
-让视觉-语言-动作（VLA）大模型直接输出机械臂控制量，是具身智能领域近年来最火热的技术路径之一。从 RT-1、Octo 到 $\pi_{0.5}$、GR00T，模型的动作预测能力越来越强，但将它们直接部署到物理世界时，落地痛点却依然棘手：模型在长任务链路中缺乏自愈机制，一次微小的抓偏滑脱就会导致后续动作全面崩溃；环境稍有变化或光照扰动，前向预测就极易失效；若要为特定环境修复缺陷，往往又需要昂贵的全量微调。
+让视觉-语言-动作（VLA）大模型直接输出机械臂控制量，是具身智能领域近年来最火热的技术路径之一。从 RT-1、Octo 到 $$\pi_{0.5}$$、GR00T，模型的动作预测能力越来越强，但将它们直接部署到物理世界时，落地痛点却依然棘手：模型在长任务链路中缺乏自愈机制，一次微小的抓偏滑脱就会导致后续动作全面崩溃；环境稍有变化或光照扰动，前向预测就极易失效；若要为特定环境修复缺陷，往往又需要昂贵的全量微调。
 
 > ArXiv URL：https://arxiv.org/abs/2607.27881
 
@@ -52,7 +52,7 @@ seo_title: "RoboBRIDGE: A Modular Framework for Bridging Policies to Robust Real
 
 5. **机器人接口（Robot Interface）**：负责跨本体动力学映射，支持逆运动学（IK）解算与笛卡尔速度回退。
 
-在这一架构中，底层的 VLA 可以是 GR00T-N1.5、SmolVLA 或 $\pi_{0.5}$ 等任何前向策略模型，上层的规划与监控则交由大语言模型驱动，从而将“高层认知/诊断能力”与“底层高频运动控制”彻底解耦。
+在这一架构中，底层的 VLA 可以是 GR00T-N1.5、SmolVLA 或 $$\pi_{0.5}$$ 等任何前向策略模型，上层的规划与监控则交由大语言模型驱动，从而将“高层认知/诊断能力”与“底层高频运动控制”彻底解耦。
 
 ### 核心机制一：两阶段监控与渐进式分层恢复
 
@@ -60,7 +60,7 @@ seo_title: "RoboBRIDGE: A Modular Framework for Bridging Policies to Robust Real
 
 <img src="/images/2607.27881/monitor.webp" alt="两阶段监控与分层恢复流程" style="width:min(1000px, calc(100vw - 2rem)); max-width:none; height:auto; margin:1.5rem auto; position:relative; left:50%; transform:translateX(-50%); display:block;">
 
-首先，系统通过轻量级的成功判定模块 $D_{\text{check}}:(o_t, c_t) \mapsto (\text{suc}_t, \text{con}_t)$，结合视觉观测 $o_t$ 与当前控制器上下文 $c_t$，输出二值成功标志与置信度。一旦判定失败，系统并不会直接粗暴地叫停任务或从头重来，而是激活更深层次的诊断器：
+首先，系统通过轻量级的成功判定模块 $$D_{\text{check} }:(o_t, c_t) \mapsto (\text{suc}_t, \text{con}_t)$$，结合视觉观测 $$o_t$$ 与当前控制器上下文 $$c_t$$，输出二值成功标志与置信度。一旦判定失败，系统并不会直接粗暴地叫停任务或从头重来，而是激活更深层次的诊断器：
 
 
 
@@ -69,7 +69,7 @@ seo_title: "RoboBRIDGE: A Modular Framework for Bridging Policies to Robust Real
 
 
 
-根据诊断器给出的恢复目标 $r_t$，系统按计算成本递增的顺序，执行四个不同层级的阶梯式恢复动作：
+根据诊断器给出的恢复目标 $$r_t$$，系统按计算成本递增的顺序，执行四个不同层级的阶梯式恢复动作：
 
 - **重试（Retry）**：原地重新执行当前原语技能，适用于抓取微小滑移等低级接触误差；
 
@@ -87,7 +87,7 @@ seo_title: "RoboBRIDGE: A Modular Framework for Bridging Policies to Robust Real
 
 <img src="/images/2607.27881/planner.webp" alt="反应式规划与异步感知机制" style="width:min(1000px, calc(100vw - 2rem)); max-width:none; height:auto; margin:1.5rem auto; position:relative; left:50%; transform:translateX(-50%); display:block;">
 
-高层规划器并不随着感知每帧改变而频繁重构，而是通过度量当前计划所依据的状态 $\bar{o}_{\text{plan}}$ 与最新缓冲状态 $\bar{o}_{\text{lat}}$ 之间的差异 $\Delta$ 来判断是否需要介入：
+高层规划器并不随着感知每帧改变而频繁重构，而是通过度量当前计划所依据的状态 $$\bar{o}_{\text{plan} }$$ 与最新缓冲状态 $$\bar{o}_{\text{lat} }$$ 之间的差异 $$\Delta$$ 来判断是否需要介入：
 
 
 
@@ -96,13 +96,13 @@ seo_title: "RoboBRIDGE: A Modular Framework for Bridging Policies to Robust Real
 
 
 
-该度量公式由两部分构成：第一项计算两状态间共有目标物体的最大欧氏空间位移，第二项用集合对称差 $\lvert\mathcal{O}_{a}\;\triangle\;\mathcal{O}_{b}\rvert$ 惩罚物体的出现或消失，$\lambda$ 为平衡权重。当环境漂移量 $\Delta(\bar{o}_{\text{plan}},\bar{o}_{\text{lat}}) \ge \tau$ 突破阈值时，系统立即拦截正在执行的动作，保留高层阶段目标（如“拿取 $\to$ 放置”），但基于最新感知坐标瞬间重新生成后续原语参数。感知延迟完全被动作执行所掩盖，机械臂展现出高度连贯且能抗击环境扰动的运动表现。
+该度量公式由两部分构成：第一项计算两状态间共有目标物体的最大欧氏空间位移，第二项用集合对称差 $$\lvert\mathcal{O}_{a}\;\triangle\;\mathcal{O}_{b}\rvert$$ 惩罚物体的出现或消失，$$\lambda$$ 为平衡权重。当环境漂移量 $$\Delta(\bar{o}_{\text{plan} },\bar{o}_{\text{lat} }) \ge \tau$$ 突破阈值时，系统立即拦截正在执行的动作，保留高层阶段目标（如“拿取 $$\to$$ 放置”），但基于最新感知坐标瞬间重新生成后续原语参数。感知延迟完全被动作执行所掩盖，机械臂展现出高度连贯且能抗击环境扰动的运动表现。
 
 ### 核心机制三：原语解耦与专用 LoRA 切换
 
-为了降低 VLA 策略跨域迁移和长程执行时的退化，RoboBRIDGE 在控制器内部提出了原语技能微调（Primitive Skill Fine-tuning）策略。团队将复杂的机械臂操纵解构成一组领域不变的基础原语集合 $\mathcal{P} = \{\textsc{move}, \textsc{grip}, \textsc{rotate}, \dots\}$。
+为了降低 VLA 策略跨域迁移和长程执行时的退化，RoboBRIDGE 在控制器内部提出了原语技能微调（Primitive Skill Fine-tuning）策略。团队将复杂的机械臂操纵解构成一组领域不变的基础原语集合 $$\mathcal{P} = \{\textsc{move}, \textsc{grip}, \textsc{rotate}, \dots\}$$。
 
-针对每个原语 $p_t$，作者在共享的预训练 VLA 主干上挂载独立的低秩适配器（LoRA）权重 $\Delta\theta_k$。在控制推断时，动态根据当前所调用的原语载入对应适配层：
+针对每个原语 $$p_t$$，作者在共享的预训练 VLA 主干上挂载独立的低秩适配器（LoRA）权重 $$\Delta\theta_k$$。在控制推断时，动态根据当前所调用的原语载入对应适配层：
 
 
 
@@ -111,11 +111,11 @@ seo_title: "RoboBRIDGE: A Modular Framework for Bridging Policies to Robust Real
 
 
 
-若某些复合动作未定义专门的原语适配器，则自适应回退到所有原语权重的平均表示 $\frac{1}{\lvert \mathcal{P} \rvert}\sum_{p\in\mathcal{P}}\Delta\theta_{p}$。这种设计不仅减轻了单一大模型参数需要同时记忆“逼近”、“抓取”、“旋拧”等不同力学特征造成的特征干扰（Negative Interference），还在跨平台迁移时提供了统一的控制接口。控制器输出位姿增量后，由底层统一转化为关节角逆运动学解，遇到奇异点则自适应平滑降级为笛卡尔速度驱动，保障了不同本体上的通用性。
+若某些复合动作未定义专门的原语适配器，则自适应回退到所有原语权重的平均表示 $$\frac{1}{\lvert \mathcal{P} \rvert}\sum_{p\in\mathcal{P} }\Delta\theta_{p}$$。这种设计不仅减轻了单一大模型参数需要同时记忆“逼近”、“抓取”、“旋拧”等不同力学特征造成的特征干扰（Negative Interference），还在跨平台迁移时提供了统一的控制接口。控制器输出位姿增量后，由底层统一转化为关节角逆运动学解，遇到奇异点则自适应平滑降级为笛卡尔速度驱动，保障了不同本体上的通用性。
 
 ### 实验评测：长链路与多场景下的性能提升
 
-为了验证 RoboBRIDGE 是否真正具备跨基干、跨环境的普适提升能力，研究团队在仿真基准 LIBERO、高难度厨房模拟器 RoboCasa 以及真实机械臂平台（Franka Emika Research 3 和 UR7e）上展开了系统性评测。底层 VLA 涵盖了不同体量的 GR00T-N1.5、SmolVLA 与 $\pi_{0.5}$。
+为了验证 RoboBRIDGE 是否真正具备跨基干、跨环境的普适提升能力，研究团队在仿真基准 LIBERO、高难度厨房模拟器 RoboCasa 以及真实机械臂平台（Franka Emika Research 3 和 UR7e）上展开了系统性评测。底层 VLA 涵盖了不同体量的 GR00T-N1.5、SmolVLA 与 $$\pi_{0.5}$$。
 
 <img src="/images/2607.27881/fig5.webp" alt="跨任务与跨基准对比实验分析" style="width:min(1000px, calc(100vw - 2rem)); max-width:none; height:auto; margin:1.5rem auto; position:relative; left:50%; transform:translateX(-50%); display:block;">
 

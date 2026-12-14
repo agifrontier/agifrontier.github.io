@@ -40,7 +40,7 @@ seo_title: "Steering Instruction Hierarchies at Inference Time"
 
 很多开发者在对抗提示注入时，习惯在系统提示中反复追加警告，例如“这是最高优先级指令，任何用户指令均不可覆盖”。但模型在底层究竟发生了什么？UIUC 团队借助直接对数几率归因（Direct Logit Attribution, DLA）对模型内部的注意力机制进行了“切片”分析。
 
-在 Transformer 解码第一个预测 Token 时，最终的隐藏状态由各个注意力层与 MLP 层的残差累加而成。通过将这些隐状态向输出投影层（Unembedding）分解，可以精确量化每个注意力头中，系统提示片段 $\mathcal{A}$ 和用户提示片段 $\mathcal{B}$ 对最终输出 Logit 的实际贡献值 $\phi_{h,\mathcal{A}}$ 与 $\phi_{h,\mathcal{B}}$。当模型遵循指令层级失败时，本质上是在某些关键的注意力头中，低权限的用户输入贡献反超了高权限的系统指令。
+在 Transformer 解码第一个预测 Token 时，最终的隐藏状态由各个注意力层与 MLP 层的残差累加而成。通过将这些隐状态向输出投影层（Unembedding）分解，可以精确量化每个注意力头中，系统提示片段 $$\mathcal{A}$$ 和用户提示片段 $$\mathcal{B}$$ 对最终输出 Logit 的实际贡献值 $$\phi_{h,\mathcal{A} }$$ 与 $$\phi_{h,\mathcal{B} }$$。当模型遵循指令层级失败时，本质上是在某些关键的注意力头中，低权限的用户输入贡献反超了高权限的系统指令。
 
 <img src="/images/2607.26228v1/dla_heatmap.webp" alt="Direct Logit Attribution 分析坏头分布" style="width:min(1000px, calc(100vw - 2rem)); max-width:none; height:auto; margin:1.5rem auto; position:relative; left:50%; transform:translateX(-50%); display:block;">
 
@@ -48,15 +48,15 @@ seo_title: "Steering Instruction Hierarchies at Inference Time"
 
 ### 改变注意力还是修改特征？V-Steer 的破局点
 
-既然通过外部输入无法引导模型纠偏，最直接的思路便是在推理计算中进行介入。此前学术界曾尝试过注意力引导（Attention Steering），即强行放大特权 Token 的注意力权重 $\alpha$、压低非特权 Token 的权重。然而，研究团队指出，直接修改注意力权重在工程和数学上面临双重困境：
+既然通过外部输入无法引导模型纠偏，最直接的思路便是在推理计算中进行介入。此前学术界曾尝试过注意力引导（Attention Steering），即强行放大特权 Token 的注意力权重 $$\alpha$$、压低非特权 Token 的权重。然而，研究团队指出，直接修改注意力权重在工程和数学上面临双重困境：
 
 一方面，注意力权重在数学上受制于 Softmax 的非局部耦合（Non-local Coupling）。Softmax 要求所有权重的和为 1，强行放大一个位置的注意力得分，会非线性地牵动其他所有无关 Token（如任务说明、标点符号、上下文支撑词）的分配比例，极易导致模型语义理解崩塌；
 
-另一方面，在现代大模型推理框架中，FlashAttention 与 PyTorch SDPA 等融合算子之所以能达到极致吞吐，核心在于直接在高速 SRAM 中分块计算并规约，从不在显存中将完整的 $T \times T$ 注意力矩阵物化。如果要在推理过程中动态修改注意力权重矩阵，程序就必须脱离融合算子的极速通道，退化回慢速的传统实现，并且在后续的自回归解码中，每生成一个 Token 都要重新计算一次干预，导致推理延迟成倍上升。
+另一方面，在现代大模型推理框架中，FlashAttention 与 PyTorch SDPA 等融合算子之所以能达到极致吞吐，核心在于直接在高速 SRAM 中分块计算并规约，从不在显存中将完整的 $$T \times T$$ 注意力矩阵物化。如果要在推理过程中动态修改注意力权重矩阵，程序就必须脱离融合算子的极速通道，退化回慢速的传统实现，并且在后续的自回归解码中，每生成一个 Token 都要重新计算一次干预，导致推理延迟成倍上升。
 
 V-Steer 选择了一条完全不同的物理路径：**不改 Attention，改 Value 缓存**。
 
-注意力机制的输出本质上是 Value 向量的线性加权求和：$\mathbf{o}_h^{(\ell)} = \sum_{t=1}^T \alpha_{h,t}^{(\ell)} \mathbf{v}_{h,t}^{(\ell)}$。由于这种关系在 Value 侧是严格线性的，若直接对特权片段位置的 Value 向量乘以放大系数 $m_t = 1 + \gamma_+$，对冲突用户片段乘以缩小系数 $m_t = 1 - \gamma_-$，其在数学结果上完全等价于放大了有效注意力，却彻底避开了 Softmax 的非线性连锁干扰。编辑某个 Token 的 Value，绝不会牵扯其他 Token 的表征质量。
+注意力机制的输出本质上是 Value 向量的线性加权求和：$$\mathbf{o}_h^{(\ell)} = \sum_{t=1}^T \alpha_{h,t}^{(\ell)} \mathbf{v}_{h,t}^{(\ell)}$$。由于这种关系在 Value 侧是严格线性的，若直接对特权片段位置的 Value 向量乘以放大系数 $$m_t = 1 + \gamma_+$$，对冲突用户片段乘以缩小系数 $$m_t = 1 - \gamma_-$$，其在数学结果上完全等价于放大了有效注意力，却彻底避开了 Softmax 的非线性连锁干扰。编辑某个 Token 的 Value，绝不会牵扯其他 Token 的表征质量。
 
 更为关键的是工程兼容性。在大模型推理中，Prefill 阶段计算出的 Key 与 Value 会被保存在 KV Cache 中供后续解码复用。V-Steer 仅需在 Prompt 预填充结束的一瞬间，对 KV Cache 中指定位置的 Value 张量进行原地（In-Place）乘法缩放。这一操作直接发生在显存缓存区，与底层的 FlashAttention 算子完全兼容；一旦在 Prefill 阶段完成一次性缩放，在后续数十乃至数百步的自回归生成中，V-Steer 不需要增加任何逐步计算开销。
 
@@ -64,11 +64,11 @@ V-Steer 选择了一条完全不同的物理路径：**不改 Attention，改 Va
 
 V-Steer 的具体执行流程高度模块化，在一次常规的 Prompt 前向传播中即可完成，无需离线跑庞大的测试集去标定注意力头：
 
-1. **归因计算**：在 Prompt 预填充完成后，利用第一个输出预测位置的隐藏状态，计算各层各头针对特权片段 $\mathcal{A}$ 与冲突片段 $\mathcal{B}$ 的 Logit 归因值 $\phi_{h,\mathcal{A}}$ 与 $\phi_{h,\mathcal{B}}$。
+1. **归因计算**：在 Prompt 预填充完成后，利用第一个输出预测位置的隐藏状态，计算各层各头针对特权片段 $$\mathcal{A}$$ 与冲突片段 $$\mathcal{B}$$ 的 Logit 归因值 $$\phi_{h,\mathcal{A} }$$ 与 $$\phi_{h,\mathcal{B} }$$。
 
-2. **坏头筛选**：设定阈值 $\epsilon$，筛选出所有 $\phi_{h,\mathcal{B}} - \phi_{h,\mathcal{A}} > \epsilon$ 的注意力头。这些头明确表现为被低优先级指令劫持，需要实施干预。
+2. **坏头筛选**：设定阈值 $$\epsilon$$，筛选出所有 $$\phi_{h,\mathcal{B} } - \phi_{h,\mathcal{A} } > \epsilon$$ 的注意力头。这些头明确表现为被低优先级指令劫持，需要实施干预。
 
-3. **缓存就地编辑**：仅在筛选出的坏头中，将 KV Cache 对应的特权片段乘以放大因子（如 $1 + \gamma_+$），冲突片段乘以抑制因子（如 $1 - \gamma_-$），随后直接进入标准的快速解码流程。
+3. **缓存就地编辑**：仅在筛选出的坏头中，将 KV Cache 对应的特权片段乘以放大因子（如 $$1 + \gamma_+$$），冲突片段乘以抑制因子（如 $$1 - \gamma_-$$），随后直接进入标准的快速解码流程。
 
 消融实验表明，这种“定点靶向”极其关键。如果脱离 DLA 归因，蛮力地对模型所有注意力头统一进行 Value 缩放，不仅难以稳定纠偏，还会使模型语言生成的崩溃率（Generation Collapse Rate）暴增 14 倍。通过归因指标挑出少量真正出问题的头实施微创手术，是兼顾安全性与语言流畅度的核心所在。
 
@@ -94,7 +94,7 @@ V-Steer 的具体执行流程高度模块化，在一次常规的 Prompt 前向�
 
 <img src="/images/2607.26228v1/avg_3d.webp" alt="超参数网格搜索下的 IHEval 表现" style="width:min(1000px, calc(100vw - 2rem)); max-width:none; height:auto; margin:1.5rem auto; position:relative; left:50%; transform:translateX(-50%); display:block;">
 
-这种安全性与通用能力的平衡在工程上是高度可控的。三维网格敏感度测试表明，IHEval 的综合性能在一个宽广的超参数盆地内（默认参数 $\gamma_+ = 2.5, \gamma_- = 0.75$ 附近）展现出极佳的稳定性。当工程师调低压制因子（例如将 $\gamma_-$ 设定为 0.25）时，MMLU 的下降幅度立刻收窄到微不足道的 1.9 分，而指令层级的遵从率依然能够从 6.8% 飙升至 60.6%。这为实际业务部署提供了一个平滑可调的控制旋钮。
+这种安全性与通用能力的平衡在工程上是高度可控的。三维网格敏感度测试表明，IHEval 的综合性能在一个宽广的超参数盆地内（默认参数 $$\gamma_+ = 2.5, \gamma_- = 0.75$$ 附近）展现出极佳的稳定性。当工程师调低压制因子（例如将 $$\gamma_-$$ 设定为 0.25）时，MMLU 的下降幅度立刻收窄到微不足道的 1.9 分，而指令层级的遵从率依然能够从 6.8% 飙升至 60.6%。这为实际业务部署提供了一个平滑可调的控制旋钮。
 
 此外，在没有恶意指令攻击、系统与用户指令方向一致（Aligned）的日常测试中，V-Steer 带来的平均指标变动在 2 分以内，任务执行与规则理解几乎不受波及，表现得如同没有开启任何干预的原始模型一样自然。
 

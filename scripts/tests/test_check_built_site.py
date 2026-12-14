@@ -2,7 +2,13 @@ from __future__ import annotations
 
 import unittest
 
-from scripts.check_built_site import PageParser, is_user_page, likely_kramdown_math_table, topic_sitemap_issues
+from scripts.check_built_site import (
+    PageParser,
+    inline_math_issues_in_block,
+    is_user_page,
+    likely_kramdown_math_table,
+    topic_sitemap_issues,
+)
 
 
 class CheckBuiltSiteTest(unittest.TestCase):
@@ -47,6 +53,41 @@ class CheckBuiltSiteTest(unittest.TestCase):
         )
 
         self.assertFalse(likely_kramdown_math_table(parts, has_header))
+
+    def _math_issues(self, html: str) -> list[str]:
+        page = PageParser()
+        page.feed(html)
+        found: list[str] = []
+        for tag, events in page.math_blocks:
+            found.extend(inline_math_issues_in_block(tag, events))
+        return found
+
+    def test_detects_inline_math_broken_by_em_tag(self) -> None:
+        issues = self._math_issues(
+            r"<p>三维位置 $\mathbf{p}<em>{\mathrm{L}}, \mathbf{p}</em>{\mathrm{R}} \in \mathbb{R}^3$。</p>"
+        )
+        self.assertTrue(any("inline math broken by <em>" in item for item in issues))
+
+    def test_detects_inline_math_crossing_strong_tag(self) -> None:
+        issues = self._math_issues(
+            r"<p><em>*闭环调整损失 $\mathcal{L}_c$**：输出动作 $a_{t+1}^</em>$。</p>"
+        )
+        self.assertTrue(any("crosses <em>" in item for item in issues))
+
+    def test_detects_triple_dollar_and_unbalanced_bare_dollar(self) -> None:
+        triple = self._math_issues(r"<p>使用 \($\gamma\)$ 调节权重。</p>")
+        self.assertTrue(any("triple-dollar" in item for item in triple))
+
+        unbalanced = self._math_issues(r"<table><tbody><tr><td>E5 mistral-7b$</td></tr></tbody></table>")
+        self.assertTrue(any("unbalanced bare $" in item for item in unbalanced))
+
+    def test_accepts_valid_kramdown_mathjax_and_currency_and_code(self) -> None:
+        clean_html = (
+            r"<p>三维位置 \(\mathbf{p}_{\mathrm{L}}, \mathbf{p}_{\mathrm{R}} \in \mathbb{R}^3\)、"
+            r"成本 $5.576M（假设 $2/h，单任务成本 $0.026 至 $2.75，共省 <strong>$34,900</strong>，预算 m$）。"
+            r"命令 <code>echo $HOME &amp;&amp; $USER</code>。</p>"
+        )
+        self.assertEqual([], self._math_issues(clean_html))
 
 
 if __name__ == "__main__":

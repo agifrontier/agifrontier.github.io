@@ -37,9 +37,9 @@ seo_title: "Adaptation of Generalist Robot Policies with Minimal Data"
 
 ### 核心矛盾：大模型有通识，但缺少“临门一脚”的闭环精度
 
-当前以 $\pi_{0.5}$、Octo 为代表的预训练 VLA 模型，通过海量多模态数据与多样化操作数据预训练，已经掌握了丰富的世界通识、语言理解能力以及泛化的视觉表征。然而，当把它们放到全新的物理场景中执行长程复杂任务时，这些泛化先验并不能直接转化为可靠的控制精度。
+当前以 $$\pi_{0.5}$$、Octo 为代表的预训练 VLA 模型，通过海量多模态数据与多样化操作数据预训练，已经掌握了丰富的世界通识、语言理解能力以及泛化的视觉表征。然而，当把它们放到全新的物理场景中执行长程复杂任务时，这些泛化先验并不能直接转化为可靠的控制精度。
 
-面对新任务，零样本部署往往完全脱靶；而如果仅依靠极少量示范（例如 $K=1$）进行行为克隆（Behavior Cloning, BC），策略通常只能“照猫画虎”。如下图所示，在 RoboCasa 环境的“双摩卡壶放上灶台”任务中，仅靠 1 次示范微调出的策略，在宏观层面上完全理解任务意图——机械臂能够准确走向目标物体、完成对位，但在真实环境的位姿扰动下，却会在抓取第二个壶把手时屡屡落空。
+面对新任务，零样本部署往往完全脱靶；而如果仅依靠极少量示范（例如 $$K=1$$）进行行为克隆（Behavior Cloning, BC），策略通常只能“照猫画虎”。如下图所示，在 RoboCasa 环境的“双摩卡壶放上灶台”任务中，仅靠 1 次示范微调出的策略，在宏观层面上完全理解任务意图——机械臂能够准确走向目标物体、完成对位，但在真实环境的位姿扰动下，却会在抓取第二个壶把手时屡屡落空。
 
 <img src="/images/2608.11363v1/both_mokapots_filmstrip.webp" alt="单次示范微调的局限性" style="width:min(1000px, calc(100vw - 2rem)); max-width:none; height:auto; margin:1.5rem auto; position:relative; left:50%; transform:translateX(-50%); display:block;">
 
@@ -47,15 +47,15 @@ seo_title: "Adaptation of Generalist Robot Policies with Minimal Data"
 
 ### MiDAS 的两阶段配方：基座锚定与在线残差修正
 
-为了在极度缺乏示范（$K=1$）且面临稀疏奖励的极端工况下稳定学习，CMU 团队放弃了直接端到端更新庞大 VLA 的常规思路，而是将自适应过程解耦为两个阶段：
+为了在极度缺乏示范（$$K=1$$）且面临稀疏奖励的极端工况下稳定学习，CMU 团队放弃了直接端到端更新庞大 VLA 的常规思路，而是将自适应过程解耦为两个阶段：
 
 1. **第一阶段：轻量 LoRA 行为克隆锚定任务（Stage I: Anchor）**
 
-   利用这 1 次或极少数示范数据，通过 LoRA 对预训练 VLA 策略 $\pi_{\mathrm{base}}$ 进行参数高效微调，得到粗糙但具备任务指向性的基座策略 $\pi_{\mathrm{base}}^K$。这一步的唯一目的不是追求完美成功率，而是确保机器人在后续探索中有概率触碰到奖励信号，避免完全盲盒探索。
+   利用这 1 次或极少数示范数据，通过 LoRA 对预训练 VLA 策略 $$\pi_{\mathrm{base} }$$ 进行参数高效微调，得到粗糙但具备任务指向性的基座策略 $$\pi_{\mathrm{base} }^K$$。这一步的唯一目的不是追求完美成功率，而是确保机器人在后续探索中有概率触碰到奖励信号，避免完全盲盒探索。
 
 2. **第二阶段：冻结基座，在线强化学习训练残差策略（Stage II: Residual RL）**
 
-   在进入环境交互后，直接对大模型进行高频在线强化学习更新会导致灾难性遗忘与严重的显存瓶颈。MiDAS 彻底冻结 $\pi_{\mathrm{base}}^K$ 的 VLM 主干和流匹配头，在其输出之上外挂一个轻量级的残差动作网络：
+   在进入环境交互后，直接对大模型进行高频在线强化学习更新会导致灾难性遗忘与严重的显存瓶颈。MiDAS 彻底冻结 $$\pi_{\mathrm{base} }^K$$ 的 VLM 主干和流匹配头，在其输出之上外挂一个轻量级的残差动作网络：
 
    
 
@@ -68,11 +68,11 @@ seo_title: "Adaptation of Generalist Robot Policies with Minimal Data"
 
 在 Stage II 中，如果直接运行传统的在线强化学习，由于策略初期收集的绝大多数轨迹都是失败样本，Critic 极易崩溃。MiDAS 引入了三项关键技术抉择以稳定学习过程：
 
-- **离线预热（Offline Warmup）**：在机器人正式自主交互前，利用预热损失 $\mathcal{L}_{\mathrm{warm}}(\theta)$ 引导残差 Actor 初始化在恒等映射附近，即 $\tanh(\mu_{\theta}(\mathbf{s},\mathbf{a}^{\mathrm{base}})) \approx \mathbf{a}^{\mathrm{base}}$，防止未训练的残差网络破坏第一阶段好不容易建立的粗糙行为先验。
+- **离线预热（Offline Warmup）**：在机器人正式自主交互前，利用预热损失 $$\mathcal{L}_{\mathrm{warm} }(\theta)$$ 引导残差 Actor 初始化在恒等映射附近，即 $$\tanh(\mu_{\theta}(\mathbf{s},\mathbf{a}^{\mathrm{base} })) \approx \mathbf{a}^{\mathrm{base} }$$，防止未训练的残差网络破坏第一阶段好不容易建立的粗糙行为先验。
 
 - **样本均衡回放（Success-Balancing Replay）**：在稀疏奖励下，将成功轨迹以更高比例抽样送入批评网络训练批次，确保 Critic 能在海量失败中敏锐捕获成功的价值梯度。
 
-- **基于策略无关 RL 的残差引导更新（PA-RL Updates）**：利用学到的动作价值函数 $Q_\psi(\mathbf{s}, \mathbf{a})$ 对动作实施一阶梯度上升：
+- **基于策略无关 RL 的残差引导更新（PA-RL Updates）**：利用学到的动作价值函数 $$Q_\psi(\mathbf{s}, \mathbf{a})$$ 对动作实施一阶梯度上升：
 
   
 

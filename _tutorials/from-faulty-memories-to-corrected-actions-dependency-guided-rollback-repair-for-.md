@@ -56,9 +56,9 @@ related_tutorials:
 
 #### 1. 构建类型化记忆-行动异构图
 
-在智能体运行期间，底层系统会记录下完整的细粒度数据流，并据此构建一个异构有向图 $\mathcal{G}=(\mathcal{V},\mathcal{E})$。节点集合 $\mathcal{V}$ 严格划分为三类：用户输入 $\mathcal{V}_{\mathcal{U}}$、类型化的执行步骤 $\mathcal{V}_{\mathcal{T}}$（包括记忆读取、论断、计划、动作、观测、回答与记忆修改）以及持久化记忆记录 $\mathcal{V}_{\mathcal{M}}$。
+在智能体运行期间，底层系统会记录下完整的细粒度数据流，并据此构建一个异构有向图 $$\mathcal{G}=(\mathcal{V},\mathcal{E})$$。节点集合 $$\mathcal{V}$$ 严格划分为三类：用户输入 $$\mathcal{V}_{\mathcal{U} }$$、类型化的执行步骤 $$\mathcal{V}_{\mathcal{T} }$$（包括记忆读取、论断、计划、动作、观测、回答与记忆修改）以及持久化记忆记录 $$\mathcal{V}_{\mathcal{M} }$$。
 
-边集合 $\mathcal{E}_{\mathrm{prop}}$ 则明确捕捉因果与衍生关系，包括发起、引用、支持、产生、删除、更新、合并、替代与派生等类型：
+边集合 $$\mathcal{E}_{\mathrm{prop} }$$ 则明确捕捉因果与衍生关系，包括发起、引用、支持、产生、删除、更新、合并、替代与派生等类型：
 
 
 
@@ -71,7 +71,7 @@ related_tutorials:
 
 #### 2. 故障血统追踪与受影响子图判定
 
-当上游检测模块识别出一组确诊的故障记忆集合 $\mathcal{F}\subseteq\mathcal{M}$ 后，算法会从这批故障节点的读取事件 $r(m)$ 出发，在传播图上做前向可达性遍历，计算出初始的潜在受影响节点集合：
+当上游检测模块识别出一组确诊的故障记忆集合 $$\mathcal{F}\subseteq\mathcal{M}$$ 后，算法会从这批故障节点的读取事件 $$r(m)$$ 出发，在传播图上做前向可达性遍历，计算出初始的潜在受影响节点集合：
 
 
 
@@ -84,19 +84,19 @@ related_tutorials:
 
 #### 3. 独立证据校验机制
 
-直接将 $\mathcal{A}_{0}$ 中的所有节点全部作废会导致严重的过度无效化。在真实的执行过程中，某个中间结论可能虽然读取了错误记忆，但当前轮次的用户明确输入、或者某个刚刚返回的无误工具观测值，也能完全支撑该结论的成立。
+直接将 $$\mathcal{A}_{0}$$ 中的所有节点全部作废会导致严重的过度无效化。在真实的执行过程中，某个中间结论可能虽然读取了错误记忆，但当前轮次的用户明确输入、或者某个刚刚返回的无误工具观测值，也能完全支撑该结论的成立。
 
-因此，算法引入了独立证据校验。对于 $\mathcal{A}_{0}$ 中的每一个候选节点，检查其是否存在至少一条完全由外部可靠节点（即位于 $\mathcal{F}\cup\mathcal{A}_{0}$ 之外的节点）构成的充分证明路径。动作节点继承其计划节点的校验结果，观测节点继承其生成动作的结果。只有无法获得独立有效支撑的节点，才会被真正打上不安全标记，构成最终的不受支持受影响集合 $\mathcal{A}=\mathcal{A}_{0}\setminus\mathcal{P}_{\mathrm{sup}}$，而获得独立证据保护的节点 $\mathcal{P}_{\mathrm{sup}}$ 则被放行保留。
+因此，算法引入了独立证据校验。对于 $$\mathcal{A}_{0}$$ 中的每一个候选节点，检查其是否存在至少一条完全由外部可靠节点（即位于 $$\mathcal{F}\cup\mathcal{A}_{0}$$ 之外的节点）构成的充分证明路径。动作节点继承其计划节点的校验结果，观测节点继承其生成动作的结果。只有无法获得独立有效支撑的节点，才会被真正打上不安全标记，构成最终的不受支持受影响集合 $$\mathcal{A}=\mathcal{A}_{0}\setminus\mathcal{P}_{\mathrm{sup} }$$，而获得独立证据保护的节点 $$\mathcal{P}_{\mathrm{sup} }$$ 则被放行保留。
 
 #### 4. 规则引导的回滚规划与选择性重放
 
 回滚规划器是一个完全确定性的模块。它对记忆存储与执行轨迹采取正交处置策略：
 
-- **在记忆端**：确诊的故障记忆 $\mathcal{M}_{\mathrm{del}}$ 被执行硬删除，而受其污染且缺乏独立支撑的派生记忆 $\mathcal{M}_{\mathrm{quar}}$ 则被移入隔离区，生成修复后的预重放存储 $\mathcal{M}^{-}=\mathcal{M}\setminus(\mathcal{M}_{\mathrm{del}}\cup\mathcal{M}_{\mathrm{quar}})$。
+- **在记忆端**：确诊的故障记忆 $$\mathcal{M}_{\mathrm{del} }$$ 被执行硬删除，而受其污染且缺乏独立支撑的派生记忆 $$\mathcal{M}_{\mathrm{quar} }$$ 则被移入隔离区，生成修复后的预重放存储 $$\mathcal{M}^{-}=\mathcal{M}\setminus(\mathcal{M}_{\mathrm{del} }\cup\mathcal{M}_{\mathrm{quar} })$$。
 
-- **在轨迹端**：算法首先在剔除故障存储后的依赖图 $\mathcal{G}^{-}$ 中，反向追溯能够影响到最终回答节点 $v_{\mathrm{final}}$ 的受影响节点集合 $\mathcal{A}_{\mathrm{ans}}$。随后，利用执行闭包计算出真正必须重新计算的节点集合 $\mathcal{V}_{\mathrm{replay}}=\mathrm{ExecClosure}(\mathcal{A}_{\mathrm{ans}}\cup\{v_{\mathrm{final}}\})$。
+- **在轨迹端**：算法首先在剔除故障存储后的依赖图 $$\mathcal{G}^{-}$$ 中，反向追溯能够影响到最终回答节点 $$v_{\mathrm{final} }$$ 的受影响节点集合 $$\mathcal{A}_{\mathrm{ans} }$$。随后，利用执行闭包计算出真正必须重新计算的节点集合 $$\mathcal{V}_{\mathrm{replay} }=\mathrm{ExecClosure}(\mathcal{A}_{\mathrm{ans} }\cup\{v_{\mathrm{final} }\})$$。
 
-那些处于受影响子图中、但与修正最终回答无关的节点只做失效处理，并不触发重算；而完全未受污染的安全先验轨迹 $\mathcal{V}_{\mathrm{preserve}}$ 则被固化为只读上下文。最后，执行器在纯净的记忆库 $\mathcal{M}^{-}$ 和固化上下文的约束下，仅对 $\mathcal{V}_{\mathrm{replay}}$ 中的步骤按序重新执行，生成修正后的回答 $y^{\prime}_{\mathrm{final}}$、新轨迹以及最终的记忆增量更新。
+那些处于受影响子图中、但与修正最终回答无关的节点只做失效处理，并不触发重算；而完全未受污染的安全先验轨迹 $$\mathcal{V}_{\mathrm{preserve} }$$ 则被固化为只读上下文。最后，执行器在纯净的记忆库 $$\mathcal{M}^{-}$$ 和固化上下文的约束下，仅对 $$\mathcal{V}_{\mathrm{replay} }$$ 中的步骤按序重新执行，生成修正后的回答 $$y^{\prime}_{\mathrm{final} }$$、新轨迹以及最终的记忆增量更新。
 
 ### 实验对比：恢复率与系统开销的双重检验
 

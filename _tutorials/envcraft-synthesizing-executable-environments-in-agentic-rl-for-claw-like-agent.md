@@ -38,13 +38,13 @@ seo_title: "EnvCraft: Synthesizing Executable Environments in Agentic RL for Cla
 
 ### 为什么现有环境无法训练真正的系统级智能体？
 
-在传统的强化学习设定中，Agent 与环境之间构成典型的状态转移与反馈回路。如图 1 所示，一个健全的 Agentic RL 环境必须同时具备三项要素：环境交互文档 $\mathcal{D}_{\text{doc}}$、工具接口规范 $\mathcal{I}_{\text{tool}}$、显式状态空间 $\mathcal{S}$，以及确定性的沙盒状态转移函数 $\mathcal{T}$。每次智能体执行动作 $a_t$，沙盒必须真实演算出新状态 $\mathcal{S}_{t+1}$ 并返回确定性观测 $\mathcal{O}_{t+1}$。
+在传统的强化学习设定中，Agent 与环境之间构成典型的状态转移与反馈回路。如图 1 所示，一个健全的 Agentic RL 环境必须同时具备三项要素：环境交互文档 $$\mathcal{D}_{\text{doc} }$$、工具接口规范 $$\mathcal{I}_{\text{tool} }$$、显式状态空间 $$\mathcal{S}$$，以及确定性的沙盒状态转移函数 $$\mathcal{T}$$。每次智能体执行动作 $$a_t$$，沙盒必须真实演算出新状态 $$\mathcal{S}_{t+1}$$ 并返回确定性观测 $$\mathcal{O}_{t+1}$$。
 
 以往学术界尝试通过两种路径解决训练环境不足的问题。第一种是用大模型作为模拟器（Simulator）来伪造工具的返回结果。这种方式最大的问题是高昂的上下文开销与无法根除的幻觉，一旦多轮交互深入，模拟器极易产生前后矛盾的系统状态。第二种是合成静态的代码沙盒，但此前的方法如 EnvScaler、ScaleEnv 等，主要将视角局限在孤立的无状态 API 端点或简单的类属性修改上。
 
 Claw 类智能体的运行特征截然不同。它们不仅要在单次任务中操作 Shell 终端、读写本地磁盘文件，还涉及多工具间的数据管道流转与跨环境状态同步。如果缺少可执行的底层工作区，强化学习算法便无法获得客观、确定的后验奖励，模型也就无从学会如何在长序列执行失败后回滚状态或换路重试。
 
-为此，研究团队明确了可执行环境与训练任务的形式化定义。他们将训练数据抽象为一个自包含三元组 $\mathcal{P}=\langle\mathcal{Q},\mathcal{S}_{0},\mathcal{V}_{\text{script}}\rangle$。其中 $\mathcal{Q}$ 为用户分步意图，$\mathcal{S}_0$ 是预先注入的沙盒初始物理状态（包括必要文件与混淆数据），而 $\mathcal{V}_{\text{script}}$ 则是基于代码的确定性验证脚本。这一设计彻底剔除了脆弱的 LLM-as-a-Judge 评判机制，用真实的后验状态断言（如检查特定文件是否被正确修改、数据库记录是否完整变更）来提供绝对可信的强化学习奖励信号。
+为此，研究团队明确了可执行环境与训练任务的形式化定义。他们将训练数据抽象为一个自包含三元组 $$\mathcal{P}=\langle\mathcal{Q},\mathcal{S}_{0},\mathcal{V}_{\text{script} }\rangle$$。其中 $$\mathcal{Q}$$ 为用户分步意图，$$\mathcal{S}_0$$ 是预先注入的沙盒初始物理状态（包括必要文件与混淆数据），而 $$\mathcal{V}_{\text{script} }$$ 则是基于代码的确定性验证脚本。这一设计彻底剔除了脆弱的 LLM-as-a-Judge 评判机制，用真实的后验状态断言（如检查特定文件是否被正确修改、数据库记录是否完整变更）来提供绝对可信的强化学习奖励信号。
 
 <img src="/images/2609.05576/ENV_main_v2.webp" alt="EnvCraft 环境与任务自动化合成全流程架构" style="width:min(1000px, calc(100vw - 2rem)); max-width:none; height:auto; margin:1.5rem auto; position:relative; left:50%; transform:translateX(-50%); display:block;">
 
@@ -84,7 +84,7 @@ Claw 类智能体的运行特征截然不同。它们不仅要在单次任务中
 
 - **意图递进分解与角色注入**：现实中的人类用户极少在一句话里交代完所有长程任务要求。EnvCraft 将复合意图拆解为多轮对话，分步揭示信息，并从 PersonaHub 中检索语义匹配的人物画像注入对话，模拟真实场景下的多样化交互风格。
 
-- **状态注入与验证脚本配对**：模型根据工具链路，在沙盒中预埋必要的数据记录与逼真的干扰项（Distractors），并同步编写断言脚本 $\mathcal{V}_{\text{script}}$。
+- **状态注入与验证脚本配对**：模型根据工具链路，在沙盒中预埋必要的数据记录与逼真的干扰项（Distractors），并同步编写断言脚本 $$\mathcal{V}_{\text{script} }$$。
 
 合成任务同样要经过难度校准筛选：研究团队使用 Qwen3.5-27B 对每个任务进行 8 次独立试跑，直接剔除通过率为 0%（不可解或错误任务）与通过率为 100%（过浅任务）的样本，仅保留处于适度难度区间的样本。最终，管线从 3.5 万个原始候选样本中沉淀出 19,777 条高质量轨迹数据。
 
@@ -92,7 +92,7 @@ Claw 类智能体的运行特征截然不同。它们不仅要在单次任务中
 
 实验团队采用开源的 VERL 框架与 GRPO（Group Relative Policy Optimization）算法，在 64 张 GPU 上对 Qwen3-8B、Qwen3-32B 以及 Qwen3.5-9B 三种骨干模型进行了端到端 Agentic RL 训练。
 
-评测覆盖了两大阵营：一方面是针对真实复杂环境的 Claw 专属基准 **PinchBench** 与 **Claw-Eval**，评测智能体在 OpenClaw 架构下的长程端到端执行力；另一方面是通用多轮工具调用基准 **BFCL-v3** 与 **$\tau^2$-bench**，考察基础能力的迁移性。
+评测覆盖了两大阵营：一方面是针对真实复杂环境的 Claw 专属基准 **PinchBench** 与 **Claw-Eval**，评测智能体在 OpenClaw 架构下的长程端到端执行力；另一方面是通用多轮工具调用基准 **BFCL-v3** 与 **$$\tau^2$$-bench**，考察基础能力的迁移性。
 
 在 PinchBench 和 Claw-Eval 基准上，基于 EnvCraft-Claw 数据的训练展现出极其显著的性能跃迁。具体来看，基座模型 Qwen3-8B 在 PinchBench 上的任务成功率从基准的 12.94% 翻倍提升至 24.85%（绝对提升 +11.91 个百分点），在 Claw-Eval 上的得分从 44.06% 增长至 55.42%（提升 +11.36 个百分点）。在更大参数量的 Qwen3-32B 上，PinchBench 成功率提升了 6.59 个百分点；而 Qwen3.5-9B 也在两个基准上分别取得了 +4.85 与 +4.08 个百分点的稳定增长。
 

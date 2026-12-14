@@ -64,7 +64,7 @@ OnePiece 框架的核心由三部分构成：
 
 <img src="/images/2509.18091v1/x3.jpg" alt="上下文工程细节" style="width:85%; max-width:600px; margin:auto; display:block;">
 
-所有原始特征（用户、物品、查询）首先通过各自的嵌入函数 $$$\phi(\cdot)$$$ 映射为嵌入向量，再通过特定的 MLP 投射层 $$$\text{Proj}(\cdot)$$$ 统一到 $$d$$ 维隐空间。
+所有原始特征（用户、物品、查询）首先通过各自的嵌入函数 $$\phi(\cdot)$$ 映射为嵌入向量，再通过特定的 MLP 投射层 $$\text{Proj}(\cdot)$$ 统一到 $$d$$ 维隐空间。
 
 *   **召回阶段输入**:
     最终的输入 token 序列由 IH、PA 和 SD 三部分拼接而成：
@@ -98,9 +98,9 @@ OnePiece 框架的核心由三部分构成：
 <img src="/images/2509.18091v1/x4.jpg" alt="块级推理机制" style="width:85%; max-width:600px; margin:auto; display:block;">
 
 具体流程如下：
-1.  **初始化**: 第一个推理块 $$$\mathbf{B}\_{0}$$$ 直接从 Transformer 最后一层的输出 $$$\mathbf{H}^{L}$$$ 中提取。
-2.  **迭代推理**: 在第 $$k$$ 步，将前 $$k-1$$ 步优化后的推理块 $$$\tilde{\mathbf{B}}\_{<k}$$$ 和当前块 $$$\tilde{\mathbf{B}}\_{k}$$$ 拼接到原始输入序列 $$$\mathcal{I}$$$ 之后，再次送入 Transformer 进行编码。为了区分不同步骤，引入了可学习的**推理位置编码 (Reasoning Position Embeddings, RPE)**。
-3.  **信息流控制**: 使用**块级因果掩码 (causal block-wise mask)**，确保当前推理块 $$$\tilde{\mathbf{B}}\_{k}$$$ 可以关注所有基础 token 和历史推理块，但不能关注未来的推理块。
+1.  **初始化**: 第一个推理块 $$\mathbf{B}_{0}$$ 直接从 Transformer 最后一层的输出 $$\mathbf{H}^{L}$$ 中提取。
+2.  **迭代推理**: 在第 $$k$$ 步，将前 $$k-1$$ 步优化后的推理块 $$\tilde{\mathbf{B} }_{<k}$$ 和当前块 $$\tilde{\mathbf{B} }_{k}$$ 拼接到原始输入序列 $$\mathcal{I}$$ 之后，再次送入 Transformer 进行编码。为了区分不同步骤，引入了可学习的**推理位置编码 (Reasoning Position Embeddings, RPE)**。
+3.  **信息流控制**: 使用**块级因果掩码 (causal block-wise mask)**，确保当前推理块 $$\tilde{\mathbf{B} }_{k}$$ 可以关注所有基础 token 和历史推理块，但不能关注未来的推理块。
 4.  **任务适配**:
     *   **召回模式**: 块大小 $$M$$ 设为情景描述符 (SD) 的长度。推理过程聚焦于强化用户和查询表示，以平衡个性化与相关性。
     *   **排序模式**: 块大小 $$M$$ 设为候选集分组大小 $$C$$。推理过程聚焦于对组内所有候选物进行比较和区分。
@@ -109,19 +109,19 @@ OnePiece 框架的核心由三部分构成：
 
 为了有效监督多步推理过程，本文引入了渐进式多任务训练范式，它本质上是一种课程学习。
 
-将学习目标 $$$\mathcal{T}$$$ 按照从易到难的顺序排列（例如，点击 → 加购 → 下单），并将第 $$k$$ 个推理步骤与第 $$k$$ 个任务 $$$\tau\_k$$$ 绑定。这样，模型首先学习预测点击等浅层行为，然后在此基础上学习预测购买等深层偏好。
+将学习目标 $$\mathcal{T}$$ 按照从易到难的顺序排列（例如，点击 → 加购 → 下单），并将第 $$k$$ 个推理步骤与第 $$k$$ 个任务 $$\tau_k$$ 绑定。这样，模型首先学习预测点击等浅层行为，然后在此基础上学习预测购买等深层偏好。
 
 *   **召回模式训练**:
-    在第 $$k$$ 步，从推理块 $$$\mathbf{B}\_k$$$ 中提取用户表示 $$$\mathbf{r}\_k$$$。损失函数结合了两种目标：
+    在第 $$k$$ 步，从推理块 $$\mathbf{B}_k$$ 中提取用户表示 $$\mathbf{r}_k$$。损失函数结合了两种目标：
     1.  **二元交叉熵损失 (BCE Loss)**: 点对点的概率校准。
     2.  **双向对比学习损失 (Bidirectional Contrastive Learning, BCL)**: 批次内的全局对比。它包含两个对称部分：$$U2I$$（用户从所有物品中识别正样本）和 $$I2U$$（正样本物品从所有用户中识别对应用户）。
-    总损失为：$$$\mathcal{L}^{\mathrm{retrieval}}=\sum\_{k=1}^{K}\big(\mathcal{L}^{\mathrm{BCE}}\_{k}+\mathcal{L}^{\mathrm{BCL}}\_{k}\big)$$$
+    总损失为：$$\mathcal{L}^{\mathrm{retrieval} }=\sum_{k=1}^{K}\big(\mathcal{L}^{\mathrm{BCE} }_{k}+\mathcal{L}^{\mathrm{BCL} }_{k}\big)$$
 
 *   **排序模式训练**:
-    在第 $$k$$ 步，从推理块 $$$\mathbf{B}\_k$$$ 中提取 $$C$$ 个候选物的隐状态 $$$\mathbf{h}\_{i,k}$$$，并通过特定于任务的 MLP 计算得分 $$$s\_{i,k}$$$。损失函数同样结合了两种目标：
+    在第 $$k$$ 步，从推理块 $$\mathbf{B}_k$$ 中提取 $$C$$ 个候选物的隐状态 $$\mathbf{h}_{i,k}$$，并通过特定于任务的 MLP 计算得分 $$s_{i,k}$$。损失函数同样结合了两种目标：
     1.  **二元交叉熵损失 (BCE Loss)**: 点对点的概率校准。
     2.  **集合式对比学习损失 (Setwise Contrastive Learning, SCL)**: 在候选组内，让正样本的得分高于所有其他负样本。
-    总损失为：$$$\mathcal{L}^{\mathrm{ranking}}=\sum\_{k=1}^{K}\left(\mathcal{L}^{\mathrm{BCE}}\_{k}+\mathcal{L}^{\mathrm{SCL}}\_{k}\right)$$$
+    总损失为：$$\mathcal{L}^{\mathrm{ranking} }=\sum_{k=1}^{K}\left(\mathcal{L}^{\mathrm{BCE} }_{k}+\mathcal{L}^{\mathrm{SCL} }_{k}\right)$$
 
 ## 实验结论
 本文基于 Shopee 平台 30 天的真实日志数据进行了广泛的离线实验和在线 A/B 测试。

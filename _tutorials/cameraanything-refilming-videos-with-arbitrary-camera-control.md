@@ -50,13 +50,13 @@ CameraAnything 选择基于开源视频扩散骨干网络 Wan2.1-T2V-1.3B 进行
 
 <img src="/images/2607.24591v1/overview.webp" alt="CameraAnything 整体架构概览" style="width:min(1000px, calc(100vw - 2rem)); max-width:none; height:auto; margin:1.5rem auto; position:relative; left:50%; transform:translateX(-50%); display:block;">
 
-为了让目标视频能够充分参考源视频，框架借鉴了帧维度拼接（Frame-dimension Conditioning）机制，将源视频潜在 Token $x_s$ 与目标视频潜在 Token $x_t$ 沿时间轴直接拼在一起，构成双倍长度的输入序列。这种设计使得在自注意力机制中，目标帧与源帧的每一个 Patch 都能跨越时空自由交互，远比在通道维度拼接带来更稳定的内容一致性。
+为了让目标视频能够充分参考源视频，框架借鉴了帧维度拼接（Frame-dimension Conditioning）机制，将源视频潜在 Token $$x_s$$ 与目标视频潜在 Token $$x_t$$ 沿时间轴直接拼在一起，构成双倍长度的输入序列。这种设计使得在自注意力机制中，目标帧与源帧的每一个 Patch 都能跨越时空自由交互，远比在通道维度拼接带来更稳定的内容一致性。
 
 面对几何控制难题，研究团队系统对比了多种参数化表达与特征注入路径：
 
 <img src="/images/2607.24591v1/camera.webp" alt="三种不同的相机参数注入机制对比" style="width:min(1000px, calc(100vw - 2rem)); max-width:none; height:auto; margin:1.5rem auto; position:relative; left:50%; transform:translateX(-50%); display:block;">
 
-研究人员放弃了过去粗粒度的 21 维相机矩阵线性投影，转而采用普吕克射线（Plücker Ray）对每个 Token 进行精确的三维几何建模。对于目标画面中坐标为 $(u,v)$ 的任意像素，其在世界坐标系中的光线方向与相机光心均可由外参矩阵与由水平视场角（hfov）构成的内参矩阵 $\mathbf{K}$ 精确推导：
+研究人员放弃了过去粗粒度的 21 维相机矩阵线性投影，转而采用普吕克射线（Plücker Ray）对每个 Token 进行精确的三维几何建模。对于目标画面中坐标为 $$(u,v)$$ 的任意像素，其在世界坐标系中的光线方向与相机光心均可由外参矩阵与由水平视场角（hfov）构成的内参矩阵 $$\mathbf{K}$$ 精确推导：
 
 
 
@@ -64,7 +64,7 @@ CameraAnything 选择基于开源视频扩散骨干网络 Wan2.1-T2V-1.3B 进行
 {% raw %}$$ \mathbf{d}_{i,uv}=\mathbf{R}_i\cdot\hat{\mathbf{d}}_{i,uv},\quad\hat{\mathbf{d}}_{i,uv}=\left[\tfrac{u-c_x}{f_x},\;\tfrac{v-c_y}{f_x},\;1\right]^{\top}\big/\|\cdot\|,\quad\mathbf{o}_i=\mathbf{t}_i $${% endraw %}
 
 
-由光心与方向拼接而成的六维普吕克向量 $\boldsymbol{\pi}_{i,uv}=[\mathbf{o}_i;\,\mathbf{d}_{i,uv}]\in\mathbb{R}^6$，天然且唯一地锁定了从三维世界投影到二维像素的完整几何路径。更关键的是，这一表征原生兼容画幅比例调整：当目标分辨率 $H_t \times W_t$ 发生变化时，内参矩阵改变，对应的射线场也随之自适应重算，从根源上避免了遮罩外绘或后期拉伸裁剪所带来的画质衰减。
+由光心与方向拼接而成的六维普吕克向量 $$\boldsymbol{\pi}_{i,uv}=[\mathbf{o}_i;\,\mathbf{d}_{i,uv}]\in\mathbb{R}^6$$，天然且唯一地锁定了从三维世界投影到二维像素的完整几何路径。更关键的是，这一表征原生兼容画幅比例调整：当目标分辨率 $$H_t \times W_t$$ 发生变化时，内参矩阵改变，对应的射线场也随之自适应重算，从根源上避免了遮罩外绘或后期拉伸裁剪所带来的画质衰减。
 
 在特征注入方式上，研究对比了三种方案：
 
@@ -72,7 +72,7 @@ CameraAnything 选择基于开源视频扩散骨干网络 Wan2.1-T2V-1.3B 进行
 
 2. **自适应层归一化（AdaLN）**：利用相机特征预测 Scale 和 Shift 参数来缩放特征分布，保留了预训练先验，但对复杂几何细节的约束力仍偏弱。
 
-3. **基于 3D RoPE 的相位注入（RoPE Injection）**：最终被证明是最优雅且最有效的方案。团队借鉴了旋转相机编码（RoCE）的思想，将普吕克射线特征经过轻量 MLP 映射为旋转位置编码中的附加相移 $\boldsymbol{\phi}$：
+3. **基于 3D RoPE 的相位注入（RoPE Injection）**：最终被证明是最优雅且最有效的方案。团队借鉴了旋转相机编码（RoCE）的思想，将普吕克射线特征经过轻量 MLP 映射为旋转位置编码中的附加相移 $$\boldsymbol{\phi}$$：
 
    
 
@@ -95,9 +95,9 @@ CameraAnything 选择基于开源视频扩散骨干网络 Wan2.1-T2V-1.3B 进行
 
 - 相机焦距调整：从广角到长焦的连续或离散变焦；
 
-- 目标画幅比例：包含横屏（如 $480\times 832$）、竖屏（如 $832\times 480$）、方形（如 $640\times 640$）等不同比例规格。
+- 目标画幅比例：包含横屏（如 $$480\times 832$$）、竖屏（如 $$832\times 480$$）、方形（如 $$640\times 640$$）等不同比例规格。
 
-这三个维度相互交叉，自然衍生出最多 $3 \times 2 \times 2 = 12$ 种任务组合。在训练批次中，模型不仅需要学会单独改变轨迹或单独缩放焦距，还要处理“大范围运镜 + 焦距拉伸 + 画面转竖屏”的复合指令。通过仅对自注意力层与新增的相机适配模块进行微调（其余权重全部冻结），CameraAnything 在保留原有视频先验的同时，建立了对相机参数极其敏感的几何控制流。
+这三个维度相互交叉，自然衍生出最多 $$3 \times 2 \times 2 = 12$$ 种任务组合。在训练批次中，模型不仅需要学会单独改变轨迹或单独缩放焦距，还要处理“大范围运镜 + 焦距拉伸 + 画面转竖屏”的复合指令。通过仅对自注意力层与新增的相机适配模块进行微调（其余权重全部冻结），CameraAnything 在保留原有视频先验的同时，建立了对相机参数极其敏感的几何控制流。
 
 ### 实验与实测：从合成场景到真实世界的泛化
 

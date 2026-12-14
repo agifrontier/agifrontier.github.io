@@ -34,7 +34,7 @@ related_tutorials:
 <img src="/images/2510.01925v1/main.jpg" alt="主要应用概览" style="width:85%; max-width:600px; margin:auto; display:block;">
 
 ## 奖励模型的基础
-奖励模型（RM）是一个参数化函数 $$$$R_{\theta}:\mathcal{X}\rightarrow\mathbb{R}$$$$，它将问题陈述 $p$、推理步骤 $\tau$ 等输入 $\mathcal{X}$ 映射到一个标量奖励值。RM 旨在评估 LLM 生成的推理轨迹 $\tau$ 的质量。
+奖励模型（RM）是一个参数化函数 $$R_{\theta}:\mathcal{X}\rightarrow\mathbb{R}$$，它将问题陈述 $p$、推理步骤 $\tau$ 等输入 $\mathcal{X}$ 映射到一个标量奖励值。RM 旨在评估 LLM 生成的推理轨迹 $\tau$ 的质量。
 
 ## 分类体系
 本文从三个维度对奖励模型进行分类：输入粒度、奖励生成范式和输出格式。
@@ -95,8 +95,8 @@ PRM 能为复杂推理提供更详细的指导，但面临标签稀缺和推理�
 ### 逐点与成对奖励模型
 根据输出格式，RM 可分为 **逐点 (Pointwise)** 和 **成对 (Pairwise)**。
 
-*   **逐点 RM** [62, 63] 为单个响应独立打分：$$$$R_{\text{pointwise}}(p, \tau) = r$$$$。
-*   **成对 RM** [64, 78] 比较两个响应并输出更优者，这有助于学习更细微的偏好差异：$$$$R_{\text{pairwise}}(p, \tau_1, \tau_2) = \tau^*$$$$。
+*   **逐点 RM** [62, 63] 为单个响应独立打分：$$R_{\text{pointwise}}(p, \tau) = r$$。
+*   **成对 RM** [64, 78] 比较两个响应并输出更优者，这有助于学习更细微的偏好差异：$$R_{\text{pairwise}}(p, \tau_1, \tau_2) = \tau^*$$。
 
 ### 评测基准
 为了评估不同 RM 的能力，学术界已经开发了多个基准，涵盖文本和多模态领域。
