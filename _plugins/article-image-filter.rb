@@ -3,16 +3,8 @@ require 'nokogiri'
 module Jekyll
   module ArticleImageFilter
     LEGACY_GENERATED_STYLE = /\Awidth:(?:80|85|90)%;\s*max-width:(?:300|450|600|700)px;\s*margin:auto;\s*display:block;?\z/i
-    WIDE_LANDSCAPE_STYLE = [
-      'width:min(1000px, calc(100vw - 2rem))',
-      'max-width:none',
-      'height:auto',
-      'margin:1.5rem auto',
-      'position:relative',
-      'left:50%',
-      'transform:translateX(-50%)',
-      'display:block'
-    ].join('; ') + ';'
+    WIDE_BREAKOUT_STYLE = /width\s*:\s*min\(1000px|max-width\s*:\s*none|translateX\(-50%\)/i
+    CONTAINED_FIGURE_STYLE = 'display:block; max-width:100%; height:auto; margin:0 auto;'
     WEAK_ALT_TEXT = [
       '',
       'refer to caption',
@@ -44,8 +36,12 @@ module Jekyll
         image['data-zoomable'] ||= ''
 
         legacy_style = image['style'].to_s.strip
-        if width >= 900 && width > height && LEGACY_GENERATED_STYLE.match?(legacy_style)
-          image['style'] = WIDE_LANDSCAPE_STYLE
+        if WIDE_BREAKOUT_STYLE.match?(legacy_style) || LEGACY_GENERATED_STYLE.match?(legacy_style)
+          image['style'] = CONTAINED_FIGURE_STYLE
+        end
+        existing_cls = image['class'].to_s.split
+        unless existing_cls.include?('article-figure-img')
+          image['class'] = (existing_cls + ['article-figure-img']).join(' ')
         end
       end
 

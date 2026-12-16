@@ -1,89 +1,88 @@
 /*******************************************************************************
  * Plan D Rich Semantic Highlights & Editorial Callouts
- * Supports both light (:root) and dark (html[data-theme="dark"]) themes.
+ * Calibrated for calm Chinese long-form reading across light & dark themes.
+ * Uses subtle 1px borders + soft tinted surfaces (no loud thick side-stripes).
  ******************************************************************************/
 
 :root {
-  --hl-blue-fg: #1d4ed8;
-  --hl-blue-bg: rgba(37, 99, 235, 0.08);
+  --hl-blue-fg: #1e40af;
+  --hl-blue-bg: rgba(37, 99, 235, 0.075);
   --hl-blue-underline: rgba(37, 99, 235, 0.28);
 
-  --hl-red-fg: #b91c1c;
-  --hl-red-bg: rgba(220, 38, 38, 0.08);
-  --hl-red-underline: rgba(220, 38, 38, 0.28);
+  --hl-red-fg: #9f1239;
+  --hl-red-bg: rgba(190, 18, 60, 0.07);
+  --hl-red-underline: rgba(190, 18, 60, 0.26);
 
-  --hl-green-fg: #15803d;
-  --hl-green-bg: rgba(22, 163, 74, 0.09);
+  --hl-green-fg: #166534;
+  --hl-green-bg: rgba(22, 163, 74, 0.08);
   --hl-green-underline: rgba(22, 163, 74, 0.28);
 
-  --hl-mark-fg: #78350f;
-  --hl-mark-bg: linear-gradient(180deg, transparent 34%, rgba(251, 191, 36, 0.36) 34%, rgba(251, 191, 36, 0.44) 94%, transparent 94%);
+  --hl-mark-fg: #713f12;
+  --hl-mark-bg: linear-gradient(180deg, transparent 42%, rgba(251, 191, 36, 0.34) 42%, rgba(251, 191, 36, 0.42) 94%, transparent 94%);
 
-  --callout-info-border: #2563eb;
-  --callout-info-bg: #f1f6fe;
-  --callout-info-badge-bg: rgba(37, 99, 235, 0.13);
-  --callout-info-badge-fg: #1d4ed8;
+  --callout-info-border: rgba(37, 99, 235, 0.24);
+  --callout-info-bg: #f5f8ff;
+  --callout-info-badge-bg: rgba(37, 99, 235, 0.1);
+  --callout-info-badge-fg: #1e40af;
   --callout-info-title: #1e3a8a;
 
-  --callout-warn-border: #d97706;
-  --callout-warn-bg: #fef9ee;
-  --callout-warn-badge-bg: rgba(217, 119, 6, 0.14);
-  --callout-warn-badge-fg: #b45309;
-  --callout-warn-title: #78350f;
+  --callout-warn-border: rgba(217, 119, 6, 0.28);
+  --callout-warn-bg: #fffaf0;
+  --callout-warn-badge-bg: rgba(217, 119, 6, 0.12);
+  --callout-warn-badge-fg: #9a3412;
+  --callout-warn-title: #7c2d12;
 
-  --callout-tip-border: #16a34a;
-  --callout-tip-bg: #f1fbf4;
-  --callout-tip-badge-bg: rgba(22, 163, 74, 0.13);
-  --callout-tip-badge-fg: #15803d;
+  --callout-tip-border: rgba(22, 163, 74, 0.25);
+  --callout-tip-bg: #f3fbf6;
+  --callout-tip-badge-bg: rgba(22, 163, 74, 0.11);
+  --callout-tip-badge-fg: #166534;
   --callout-tip-title: #14532d;
 
-  --callout-body-fg: #1f2937;
-  --callout-ring: rgba(15, 23, 42, 0.07);
+  --callout-body-fg: #334155;
 }
 
 html[data-theme="dark"] {
   --hl-blue-fg: #93c5fd;
-  --hl-blue-bg: rgba(96, 165, 250, 0.14);
-  --hl-blue-underline: rgba(147, 197, 253, 0.35);
+  --hl-blue-bg: rgba(96, 165, 250, 0.13);
+  --hl-blue-underline: rgba(147, 197, 253, 0.34);
 
-  --hl-red-fg: #fca5a5;
-  --hl-red-bg: rgba(248, 113, 113, 0.15);
-  --hl-red-underline: rgba(252, 165, 165, 0.35);
+  --hl-red-fg: #fda4af;
+  --hl-red-bg: rgba(251, 113, 133, 0.13);
+  --hl-red-underline: rgba(253, 164, 175, 0.34);
 
   --hl-green-fg: #86efac;
-  --hl-green-bg: rgba(74, 222, 128, 0.14);
-  --hl-green-underline: rgba(134, 239, 172, 0.35);
+  --hl-green-bg: rgba(74, 222, 128, 0.12);
+  --hl-green-underline: rgba(134, 239, 172, 0.34);
 
   --hl-mark-fg: #fde68a;
-  --hl-mark-bg: linear-gradient(180deg, transparent 22%, rgba(245, 158, 11, 0.28) 22%, rgba(245, 158, 11, 0.34) 94%, transparent 94%);
+  --hl-mark-bg: linear-gradient(180deg, transparent 34%, rgba(245, 158, 11, 0.25) 34%, rgba(245, 158, 11, 0.32) 94%, transparent 94%);
 
-  --callout-info-border: #60a5fa;
-  --callout-info-bg: rgba(30, 58, 138, 0.26);
-  --callout-info-badge-bg: rgba(96, 165, 250, 0.2);
+  --callout-info-border: rgba(96, 165, 250, 0.28);
+  --callout-info-bg: rgba(30, 58, 138, 0.22);
+  --callout-info-badge-bg: rgba(96, 165, 250, 0.16);
   --callout-info-badge-fg: #93c5fd;
   --callout-info-title: #dbeafe;
 
-  --callout-warn-border: #fbbf24;
-  --callout-warn-bg: rgba(120, 53, 15, 0.28);
-  --callout-warn-badge-bg: rgba(251, 191, 36, 0.2);
+  --callout-warn-border: rgba(251, 191, 36, 0.28);
+  --callout-warn-bg: rgba(120, 53, 15, 0.22);
+  --callout-warn-badge-bg: rgba(251, 191, 36, 0.16);
   --callout-warn-badge-fg: #fcd34d;
   --callout-warn-title: #fef3c7;
 
-  --callout-tip-border: #4ade80;
-  --callout-tip-bg: rgba(20, 83, 45, 0.28);
-  --callout-tip-badge-bg: rgba(74, 222, 128, 0.2);
+  --callout-tip-border: rgba(74, 222, 128, 0.28);
+  --callout-tip-bg: rgba(20, 83, 45, 0.22);
+  --callout-tip-badge-bg: rgba(74, 222, 128, 0.16);
   --callout-tip-badge-fg: #86efac;
   --callout-tip-title: #dcfce7;
 
-  --callout-body-fg: #e2e8f0;
-  --callout-ring: rgba(255, 255, 255, 0.08);
+  --callout-body-fg: #cbd5e1;
 }
 
 /* 4-color inline semantic highlights */
 .hl {
-  font-weight: 600;
-  border-radius: 0.22em;
-  padding: 0.03em 0.24em;
+  font-weight: 560;
+  border-radius: 3px;
+  padding: 0.02em 0.22em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
@@ -93,8 +92,8 @@ html[data-theme="dark"] {
   background: var(--hl-blue-bg);
   text-decoration: underline;
   text-decoration-color: var(--hl-blue-underline);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1.25px;
+  text-underline-offset: 0.2em;
 }
 
 .hl.hl-red {
@@ -102,8 +101,8 @@ html[data-theme="dark"] {
   background: var(--hl-red-bg);
   text-decoration: underline;
   text-decoration-color: var(--hl-red-underline);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1.25px;
+  text-underline-offset: 0.2em;
 }
 
 .hl.hl-green {
@@ -111,25 +110,25 @@ html[data-theme="dark"] {
   background: var(--hl-green-bg);
   text-decoration: underline;
   text-decoration-color: var(--hl-green-underline);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1.25px;
+  text-underline-offset: 0.2em;
 }
 
 mark.hl.hl-mark {
   color: var(--hl-mark-fg);
   background: var(--hl-mark-bg);
-  padding: 0.04em 0.26em;
-  border-radius: 0.2em;
+  padding: 0.03em 0.24em;
+  border-radius: 3px;
 }
 
-/* 3-tone editorial callouts */
+/* 3-tone editorial callouts: flat 1px tinted frame aligned with reading column */
 .article-callout {
-  margin: 1.45rem 0;
+  margin: 1.65rem 0;
   padding: 1rem 1.2rem;
-  border-radius: 0.6rem;
-  border: 1px solid var(--callout-ring);
-  border-left-width: 4px;
+  border-radius: 8px;
+  border: 1px solid transparent;
   box-sizing: border-box;
+  width: 100%;
   max-width: 100%;
   overflow-wrap: break-word;
 }
@@ -138,38 +137,39 @@ mark.hl.hl-mark {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   margin-bottom: 0.45rem;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .article-callout__badge {
   display: inline-flex;
   align-items: center;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  padding: 0.14rem 0.5rem;
-  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  padding: 0.12rem 0.48rem;
+  border-radius: 4px;
   white-space: nowrap;
 }
 
 .article-callout__title {
-  font-size: 0.98rem;
-  font-weight: 700;
+  font-size: 0.96rem;
+  font-weight: 680;
   margin: 0;
 }
 
-.article-callout__body {
+.article-callout__body,
+.tutorial-article .article-callout__body {
   margin: 0 !important;
-  font-size: 0.95rem;
-  line-height: 1.72;
+  font-size: 0.94rem;
+  line-height: 1.76;
   color: var(--callout-body-fg);
 }
 
 .article-callout--info {
   background: var(--callout-info-bg);
-  border-left-color: var(--callout-info-border);
+  border-color: var(--callout-info-border);
 
   .article-callout__badge {
     background: var(--callout-info-badge-bg);
@@ -183,7 +183,7 @@ mark.hl.hl-mark {
 
 .article-callout--warn {
   background: var(--callout-warn-bg);
-  border-left-color: var(--callout-warn-border);
+  border-color: var(--callout-warn-border);
 
   .article-callout__badge {
     background: var(--callout-warn-badge-bg);
@@ -197,7 +197,7 @@ mark.hl.hl-mark {
 
 .article-callout--tip {
   background: var(--callout-tip-bg);
-  border-left-color: var(--callout-tip-border);
+  border-color: var(--callout-tip-border);
 
   .article-callout__badge {
     background: var(--callout-tip-badge-bg);
@@ -211,16 +211,17 @@ mark.hl.hl-mark {
 
 @media (max-width: 640px) {
   .article-callout {
-    margin: 1.15rem 0;
-    padding: 0.85rem 0.95rem;
+    margin: 1.3rem 0;
+    padding: 0.85rem 1rem;
   }
 
   .article-callout__title {
-    font-size: 0.93rem;
+    font-size: 0.92rem;
   }
 
-  .article-callout__body {
-    font-size: 0.91rem;
-    line-height: 1.65;
+  .article-callout__body,
+  .tutorial-article .article-callout__body {
+    font-size: 0.9rem;
+    line-height: 1.7;
   }
 }

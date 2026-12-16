@@ -16,7 +16,7 @@
   </head>
 
   <!-- Body -->
-  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
+  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}{% if page.collection == 'tutorials' %} tutorial-detail-page{% endif %}">
     <!-- Header -->
     {% include header.liquid %}
 
@@ -35,7 +35,7 @@
       {% assign rendered_content = rendered_content | optimize_article_images: site.data.image_metadata, page.title %}
     {% endif %}
 
-    <div class="container{% if page.wide %} container--wide{% endif %}{% if page.collection == 'tutorials' and site.promo and site.promo.enabled %} container--has-promo-rail{% endif %} mt-5" role="main">
+    <div class="container{% if page.wide %} container--wide{% endif %}{% if page.collection == 'tutorials' %} container--tutorial-article{% endif %}{% if page.collection == 'tutorials' and site.promo and site.promo.enabled %} container--has-promo-rail{% endif %} mt-5" role="main">
       {% if page.toc and page.toc.sidebar %}
         {% if page.toc.sidebar == 'right' %}
           <div class="row">
@@ -59,7 +59,9 @@
       {% elsif page.collection == 'tutorials' and site.promo and site.promo.enabled %}
         <div class="kb-promo-shell">
           <div class="kb-promo-shell__main">
-            {{ rendered_content }}
+            <article class="tutorial-article">
+              {{ rendered_content }}
+            </article>
             {% if page.reading_guides.size > 0 %}
               <nav class="reading-guide-links reading-guide-backlinks" aria-label="本文所属专题">
                 <span class="reading-guide-links__heading">本文所属专题</span>
@@ -76,6 +78,10 @@
           </div>
           {% include promo-sidebar.liquid %}
         </div>
+      {% elsif page.collection == 'tutorials' %}
+        <article class="tutorial-article">
+          {{ rendered_content }}
+        </article>
       {% else %}
         {{ rendered_content }}
       {% endif %}
