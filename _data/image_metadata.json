@@ -21771,6 +21771,18 @@
     "height": 540,
     "width": 1440
   },
+  "/images/2612.02821v1/fig_01.webp": {
+    "height": 982,
+    "width": 1600
+  },
+  "/images/2612.02821v1/fig_02.webp": {
+    "height": 612,
+    "width": 1567
+  },
+  "/images/2612.02821v1/fig_04.webp": {
+    "height": 853,
+    "width": 1600
+  },
   "/images/2612.03329v1/565c2ae5e731503a25344823dfda18baea46c2b443ce585c58af4a774678a8aa_fig_05.webp": {
     "height": 434,
     "width": 1250
@@ -21795,6 +21807,18 @@
     "height": 1697,
     "width": 1600
   },
+  "/images/2612.04985v1/fig_03.webp": {
+    "height": 1011,
+    "width": 1600
+  },
+  "/images/2612.04985v1/fig_04.webp": {
+    "height": 945,
+    "width": 1600
+  },
+  "/images/2612.04985v1/fig_05.webp": {
+    "height": 927,
+    "width": 1600
+  },
   "/images/2612.06319v1/59457b30845f35ea58f095814967d6c72f0f6e34b33ea335909b287517d86cc3_fig_03.webp": {
     "height": 967,
     "width": 1600
@@ -21813,6 +21837,18 @@
   },
   "/images/2612.06319v1/cf4fcc4212a70b912140e8497f9ab95104e19227e06f984f8ebf9cee19c42183_fig_01.webp": {
     "height": 586,
+    "width": 1600
+  },
+  "/images/2612.06874v1/fig_01.webp": {
+    "height": 666,
+    "width": 1600
+  },
+  "/images/2612.06874v1/fig_02.webp": {
+    "height": 819,
+    "width": 1600
+  },
+  "/images/2612.06874v1/fig_03.webp": {
+    "height": 900,
     "width": 1600
   },
   "/images/2612.07444v1/6034cd33c1cdbea5adeae93457df8062c72ef669596b192f215ed01ced032b3c_fig_02.webp": {
@@ -21853,6 +21889,18 @@
   },
   "/images/2612.09708v1/dfd3357cecc0cec78000e827abb34274df29f8b7a0b2b3c1f4a4593a69e192a2_fig_01.webp": {
     "height": 550,
+    "width": 1600
+  },
+  "/images/2612.11416v2/fig_01.webp": {
+    "height": 736,
+    "width": 1600
+  },
+  "/images/2612.11416v2/fig_02.webp": {
+    "height": 752,
+    "width": 1600
+  },
+  "/images/2612.11416v2/fig_05.webp": {
+    "height": 1000,
     "width": 1600
   },
   "/images/2612.11484v1/48b5ce71eaa9a2060ccb124465c3e0177c2299b04231501cdb93ddcb98326619_fig_02.webp": {
@@ -21907,6 +21955,30 @@
     "height": 984,
     "width": 840
   },
+  "/images/2612.14636v1/fig_02.webp": {
+    "height": 794,
+    "width": 1600
+  },
+  "/images/2612.14636v1/fig_03.webp": {
+    "height": 748,
+    "width": 1600
+  },
+  "/images/2612.14636v1/fig_05.webp": {
+    "height": 748,
+    "width": 1600
+  },
+  "/images/2612.15289v1/fig_01.webp": {
+    "height": 955,
+    "width": 877
+  },
+  "/images/2612.15289v1/fig_02.webp": {
+    "height": 465,
+    "width": 1509
+  },
+  "/images/2612.15289v1/fig_03.webp": {
+    "height": 721,
+    "width": 1600
+  },
   "/images/2612.15402v1/107fa017caedbfcd146407adf1cc25a0aad95dc1b5964ae2237ebe6025017279_fig_04.webp": {
     "height": 752,
     "width": 1412
@@ -21950,6 +22022,14 @@
   "/images/2612.15428v1/9591ee2d8c80b93d3ba99ebacb241f43318f1ce66d63af145439dafb16d36b0c_fig_04.webp": {
     "height": 225,
     "width": 390
+  },
+  "/images/2612.15482v1/fig_01.webp": {
+    "height": 300,
+    "width": 1236
+  },
+  "/images/2612.15482v1/fig_02.webp": {
+    "height": 914,
+    "width": 1600
   },
   "/images/2612.15489v1/0b55459e8237e1cf04745e50213ae439927bbaf6df12a439a81ff905e501caaf_fig_01.webp": {
     "height": 457,
@@ -21995,9 +22075,49 @@
     "height": 880,
     "width": 1600
   },
+  "/images/2612.17228v1/fig_01.webp": {
+    "height": 976,
+    "width": 1600
+  },
+  "/images/2612.17228v1/fig_02.webp": {
+    "height": 976,
+    "width": 1600
+  },
   "/images/2612.17333v1/0b746dde62146364fb5bc55302519f5ee8dde2d822fe568abccac9bc02be45f8_fig_01.webp": {
     "height": 1268,
     "width": 980
+  },
+  "/images/2612.18082v1/fig_01.webp": {
+    "height": 2133,
+    "width": 1600
+  },
+  "/images/2612.18082v1/fig_02.webp": {
+    "height": 2133,
+    "width": 1600
+  },
+  "/images/2612.18082v1/fig_04.webp": {
+    "height": 854,
+    "width": 1600
+  },
+  "/images/2612.18943v1/fig_01.webp": {
+    "height": 1100,
+    "width": 783
+  },
+  "/images/2612.18943v1/fig_03.webp": {
+    "height": 614,
+    "width": 1599
+  },
+  "/images/2612.18943v1/fig_04.webp": {
+    "height": 304,
+    "width": 1600
+  },
+  "/images/2612.18943v1/fig_05.webp": {
+    "height": 763,
+    "width": 1600
+  },
+  "/images/2612.18943v1/fig_06.webp": {
+    "height": 645,
+    "width": 1600
   },
   "/images/openreview_3hXEPbG0dh/page_0_Figure_5.jpg": {
     "height": 483,
