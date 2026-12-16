@@ -203,7 +203,7 @@ def main() -> int:
                 path,
                 f"image alt missing={page.images_missing_alt} empty={page.images_empty_alt}",
             )
-        if page.related_links != 4:
+        if page.related_links != 8:
             add_error(errors, path, f"related links {page.related_links}")
         if len(page.paper_sources) != 1 or not page.paper_sources[0].startswith("https://"):
             add_error(errors, path, "missing or invalid clickable paper source")
@@ -217,6 +217,7 @@ def main() -> int:
                     add_error(errors, path, f"invalid {label} date: {dates[0]}")
         if not page.json_ld_blocks:
             add_error(errors, path, "missing JSON-LD")
+        page_schema_types: set[str] = set()
         for block in page.json_ld_blocks:
             try:
                 schema = json.loads(block)
@@ -226,13 +227,25 @@ def main() -> int:
             schema_type = str(schema.get("@type", ""))
             for issue in identity_issues(schema):
                 add_error(errors, path, issue)
-            if schema.get("author", {}).get("@type") != "Organization":
-                add_error(errors, path, "tutorial author must identify the editorial organization")
-            if page.paper_sources and schema.get("isBasedOn") != page.paper_sources[0]:
-                add_error(errors, path, "schema source differs from visible source")
+            page_schema_types.add(schema_type)
             schema_types[schema_type] += 1
-            if schema_type != "TechArticle":
+            if schema_type == "TechArticle":
+                if schema.get("author", {}).get("@type") != "Organization":
+                    add_error(errors, path, "tutorial author must identify the editorial organization")
+                if page.paper_sources and schema.get("isBasedOn") != page.paper_sources[0]:
+                    add_error(errors, path, "schema source differs from visible source")
+            elif schema_type == "BreadcrumbList":
+                items = schema.get("itemListElement", [])
+                if not isinstance(items, list) or len(items) < 3:
+                    add_error(errors, path, "BreadcrumbList must contain at least 3 items")
+                elif [item.get("position") for item in items] != list(range(1, len(items) + 1)):
+                    add_error(errors, path, "BreadcrumbList positions are not consecutive")
+            else:
                 add_error(errors, path, f"schema type {schema_type!r}")
+        if "TechArticle" not in page_schema_types:
+            add_error(errors, path, "missing TechArticle schema")
+        if "BreadcrumbList" not in page_schema_types:
+            add_error(errors, path, "missing BreadcrumbList schema")
 
     duplicate_descriptions = [
         description for description, count in Counter(descriptions).items() if count > 1
@@ -291,6 +304,13 @@ def main() -> int:
             add_error(errors, path, f"description length {len(description)}")
         if page.canonical != expected_canonical:
             add_error(errors, path, f"canonical {page.canonical!r}")
+        robots = (page.meta_content(name="robots") or "").strip().lower()
+        is_topic_paginated = path in topic_pages and "/page/" in relative_url
+        if is_topic_paginated:
+            if robots != "noindex, follow":
+                add_error(errors, path, f"paginated topic page must set robots='noindex, follow', got {robots!r}")
+        elif "noindex" in robots:
+            add_error(errors, path, f"unexpected noindex on primary page: {robots!r}")
 
         topic_schema_types: set[str] = set()
         for block in page.json_ld_blocks:

@@ -12,7 +12,19 @@ module Jekyll
       git_dates = build_git_date_indexes(site)
 
       site_items(site).each do |item|
+        # For tutorial sitemap lastmod, avoid bulk git commit timestamps (e.g., site-wide
+        # title/math batch edits) that make hundreds of URLs share the exact same second.
+        # Prefer explicit lastmod/last_modified_at, otherwise use the article's true publish date.
+        published = manual_published(item)
+        published ||= git_date(item, git_dates[:earliest])
+        item.data['seo_published'] = published if published
+        item.data['date'] = published if tutorial?(item) && !item.data.key?('date') && published
+
         lastmod = manual_lastmod(item)
+        if tutorial?(item)
+          sitemap_lastmod = lastmod || published || explicit_date(item) || file_mtime(item, site.source)
+          item.data['sitemap_lastmod'] = sitemap_lastmod if sitemap_lastmod
+        end
         lastmod ||= git_date(item, git_dates[:latest])
         lastmod ||= file_mtime(item, site.source)
         lastmod ||= explicit_date(item)
@@ -21,11 +33,6 @@ module Jekyll
         if tutorial?(item)
           item.data['navigation_lastmod'] = navigation_lastmod(item, site, lastmod)
         end
-
-        published = manual_published(item)
-        published ||= git_date(item, git_dates[:earliest])
-        item.data['seo_published'] = published if published
-        item.data['date'] = published if tutorial?(item) && !item.data.key?('date') && published
       end
     end
 

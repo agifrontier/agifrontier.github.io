@@ -22,9 +22,9 @@ pagination:
 <div class="post homepage">
   <header class="homepage-intro">
     <div>
-      <p class="homepage-intro__eyebrow">AGI FRONTIER</p>
-      <h1>AI前沿分享{% if paginator.page and paginator.page > 1 %}<span>第{{ paginator.page }}页</span>{% endif %}</h1>
-      <p class="homepage-intro__description">深度解读 AI 论文，追踪 Agent、推理、多模态与具身智能的最新进展。</p>
+      <p class="homepage-intro__eyebrow">AGI FRONTIER · AI前沿分享</p>
+      <h1>AI论文解读：大模型、Agent 与多模态前沿研究{% if paginator.page and paginator.page > 1 %}<span>第{{ paginator.page }}页</span>{% endif %}</h1>
+      <p class="homepage-intro__description">聚焦 AI论文解读与工程方法提炼，持续拆解大语言模型（LLM）、AI Agent、多模态与视觉、复杂推理、强化学习及具身智能等方向的前沿论文、实验结论与落地边界。</p>
     </div>
     <a class="homepage-intro__link" href="{{ '/topics/' | relative_url }}">按主题浏览全部内容</a>
   </header>
@@ -167,15 +167,23 @@ pagination:
   {% endif %}
 
   {% if site.tutorial_topics and site.tutorial_topics.size > 0 %}
-    <nav class="homepage-topics" aria-label="AI主题导航">
-      {% for topic in site.tutorial_topics %}
-        <a href="{{ '/topics/' | append: topic.slug | append: '/' | relative_url }}">{{ topic.name }}</a>
-      {% endfor %}
-    </nav>
-  {% endif %}
-
-  {% if paginator.page == 1 or page.pagination.enabled == false %}
-    {% include reading-guide-links.liquid %}
+    <section class="homepage-directions" aria-labelledby="homepage-directions-title">
+      <div class="homepage-section-heading homepage-directions__heading">
+        <div>
+          <p class="homepage-card__label">RESEARCH TOPICS</p>
+          <h2 id="homepage-directions-title">AI论文解读覆盖哪些前沿方向</h2>
+        </div>
+        <a href="{{ '/topics/' | relative_url }}">全部 {{ site.tutorial_topics.size }} 个主题 ›</a>
+      </div>
+      <nav class="homepage-topics" aria-label="AI主题导航">
+        {% for topic in site.tutorial_topics %}
+          <a href="{{ '/topics/' | append: topic.slug | append: '/' | relative_url }}">{{ topic.name }}</a>
+        {% endfor %}
+      </nav>
+      {% if paginator.page == 1 or page.pagination.enabled == false %}
+        {% include reading-guide-links.liquid %}
+      {% endif %}
+    </section>
   {% endif %}
 
   <section class="homepage-feed" aria-labelledby="homepage-feed-title">

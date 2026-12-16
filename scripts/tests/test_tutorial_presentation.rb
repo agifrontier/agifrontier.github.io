@@ -38,9 +38,10 @@ class TutorialPresentationTest < Minitest::Test
   end
 
   def prepare(data = {}, content = '', facts = {})
-    document = OpenStruct.new(data: data, content: content)
+    document = OpenStruct.new(data: data, content: content, basename_without_ext: 'sample', url: '/tutorials/sample/')
     site = OpenStruct.new(collections: { 'tutorials' => OpenStruct.new(docs: [document]) },
-                          data: { 'paper_metadata' => facts })
+                          data: { 'paper_metadata' => facts },
+                          config: { 'tutorial_topics' => [{ 'name' => 'AI Agent', 'slug' => 'ai-agent' }] })
     Jekyll::TutorialPresentationGenerator.new.generate(site)
     document.data
   end
@@ -133,5 +134,47 @@ class TutorialPresentationTest < Minitest::Test
     frag2 = Nokogiri::HTML::DocumentFragment.parse(res2)
     assert_equal %w[h1 div p p], frag2.children.select(&:element?).map(&:name)
     assert_equal 'kb-promo-tldr', frag2.children.select(&:element?)[2]['class']
+  end
+
+  def test_heading_anchors_and_toc_extraction
+    renderer = Object.new.extend(Jekyll::TutorialPresentationFilter)
+    html = '<h1>标题</h1><h2 id="intro">引言</h2><h3>背景</h3><h2>引言</h2>'
+    anchored = renderer.ensure_heading_anchors(html)
+    items = renderer.extract_tutorial_toc(anchored)
+    assert_equal 3, items.length
+    assert_equal 'intro', items[0]['id']
+    assert_equal 2, items[0]['level']
+    assert_equal 3, items[1]['level']
+    assert_equal 3, items.map { |i| i['id'] }.uniq.length
+  end
+
+  def test_expands_related_tutorials_to_eight_and_sidebar_to_five
+    docs = (1..12).map do |i|
+      OpenStruct.new(
+        basename_without_ext: "art-#{i}",
+        url: "/tutorials/art-#{i}/",
+        content: '',
+        data: {
+          'title' => "文章 #{i}",
+          'topics' => ['AI Agent'],
+          'tags' => i <= 6 ? ['search'] : ['memory'],
+          'published_at' => format('2026-12-%02dT10:00:00+08:00', i),
+          'related_tutorials' => i == 1 ? %w[art-2 art-3] : []
+        }
+      )
+    end
+    site = OpenStruct.new(
+      collections: { 'tutorials' => OpenStruct.new(docs: docs) },
+      data: { 'paper_metadata' => {} },
+      config: { 'tutorial_topics' => [{ 'name' => 'AI Agent', 'slug' => 'ai-agent' }] }
+    )
+    Jekyll::TutorialPresentationGenerator.new.generate(site)
+    first = docs[0].data
+    assert_equal 'AI Agent', first['primary_topic_name']
+    assert_equal 'ai-agent', first['primary_topic_slug']
+    assert_equal 5, first['sidebar_topic_tutorials'].length
+    assert_equal 8, first['resolved_related_tutorials'].length
+    assert_equal %w[art-2 art-3], first['resolved_related_tutorials'].first(2).map { |r| r['slug'] }
+    refute_includes first['resolved_related_tutorials'].map { |r| r['slug'] }, 'art-1'
   end
 end

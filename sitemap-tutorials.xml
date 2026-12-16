@@ -11,8 +11,9 @@ layout: null
     {% for doc in docs %}
       <url>
         <loc>{{ doc.url | replace:'/index.html','/' | absolute_url | xml_escape }}</loc>
-        {% if doc.seo_lastmod %}
-          <lastmod>{{ doc.seo_lastmod | date_to_xmlschema }}</lastmod>
+        {% assign tutorial_lastmod = doc.sitemap_lastmod | default: doc.seo_published | default: doc.date %}
+        {% if tutorial_lastmod %}
+          <lastmod>{{ tutorial_lastmod | date: '%Y-%m-%d' }}</lastmod>
         {% endif %}
       </url>
     {% endfor %}

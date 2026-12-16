@@ -22,6 +22,7 @@
 
     <!-- Content -->
     {% assign rendered_content = content %}
+    {% assign tutorial_toc_items = nil %}
     {% if page.collection == 'tutorials' %}
       {% assign rendered_content = content | ensure_single_h1: page.title %}
       {% capture paper_information %}{% include paper-information.liquid %}{% endcapture %}
@@ -30,6 +31,8 @@
         {% capture promo_tldr %}{% include promo-tldr.liquid %}{% endcapture %}
         {% assign rendered_content = rendered_content | with_promo_tldr: promo_tldr %}
       {% endif %}
+      {% assign rendered_content = rendered_content | ensure_heading_anchors %}
+      {% assign tutorial_toc_items = rendered_content | extract_tutorial_toc %}
     {% endif %}
     {% if page.collection == 'tutorials' or page.layout == 'post' %}
       {% assign rendered_content = rendered_content | optimize_article_images: site.data.image_metadata, page.title %}
@@ -56,9 +59,25 @@
             <div class="col-sm-9">{{ rendered_content }}</div>
           </div>
         {% endif %}
-      {% elsif page.collection == 'tutorials' and site.promo and site.promo.enabled %}
-        <div class="kb-promo-shell">
-          <div class="kb-promo-shell__main">
+      {% elsif page.collection == 'tutorials' %}
+        <div class="tutorial-shell">
+          <div class="tutorial-shell__main">
+            {% include tutorial-breadcrumb.liquid %}
+            {% if tutorial_toc_items and tutorial_toc_items.size > 0 %}
+              <details class="tutorial-toc-mobile">
+                <summary class="tutorial-toc-mobile__summary">
+                  <span>本文目录</span>
+                  <span class="tutorial-toc-mobile__count">{{ tutorial_toc_items.size }} 节</span>
+                </summary>
+                <ol class="tutorial-toc__list">
+                  {% for item in tutorial_toc_items %}
+                    <li class="tutorial-toc__item tutorial-toc__item--l{{ item.level }}">
+                      <a class="tutorial-toc__link" href="#{{ item.id | escape }}">{{ item.text | escape }}</a>
+                    </li>
+                  {% endfor %}
+                </ol>
+              </details>
+            {% endif %}
             <article class="tutorial-article">
               {{ rendered_content }}
             </article>
@@ -72,35 +91,16 @@
                 </ul>
               </nav>
             {% endif %}
-            {% include promo-footer.liquid %}
+            {% if site.promo and site.promo.enabled %}
+              {% include promo-footer.liquid %}
+            {% endif %}
             {% include related_tutorials.liquid %}
             {% include tutorial-navigation.liquid %}
           </div>
-          {% include promo-sidebar.liquid %}
+          {% include tutorial-sidebar.liquid toc_items=tutorial_toc_items %}
         </div>
-      {% elsif page.collection == 'tutorials' %}
-        <article class="tutorial-article">
-          {{ rendered_content }}
-        </article>
       {% else %}
         {{ rendered_content }}
-      {% endif %}
-
-      {% if page.collection == 'tutorials' %}
-        {% unless site.promo and site.promo.enabled %}
-          {% if page.reading_guides.size > 0 %}
-            <nav class="reading-guide-links reading-guide-backlinks" aria-label="本文所属专题">
-              <span class="reading-guide-links__heading">本文所属专题</span>
-              <ul>
-                {% for guide in page.reading_guides %}
-                  <li><a href="{{ guide.path | relative_url }}">{{ guide.title | escape }} · 阅读路线</a></li>
-                {% endfor %}
-              </ul>
-            </nav>
-          {% endif %}
-          {% include related_tutorials.liquid %}
-          {% include tutorial-navigation.liquid %}
-        {% endunless %}
       {% endif %}
     </div>
 

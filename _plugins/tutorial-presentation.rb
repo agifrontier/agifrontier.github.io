@@ -1,5 +1,6 @@
 require 'date'
 require 'nokogiri'
+require 'time'
 require 'uri'
 
 module Jekyll
@@ -59,12 +60,167 @@ module Jekyll
         data['display_title'] = title
         data['article_has_math'] = document.content.match?(/\$|\\[\[(]/)
       end
+
+      populate_tutorial_links(site)
     end
 
     private
 
     def base_id(value)
       value.to_s.sub(/v\d+\z/, '')
+    end
+
+    def populate_tutorial_links(site)
+      docs = site.collections.fetch('tutorials').docs
+      return if docs.empty?
+
+      topic_configs = Array(site.config['tutorial_topics']).each_with_object({}) do |cfg, map|
+        map[cfg['name']] = cfg if cfg.is_a?(Hash) && cfg['name']
+      end
+
+      by_slug = {}
+      by_topic = Hash.new { |h, k| h[k] = [] }
+      docs.each do |doc|
+        slug = doc_slug(doc)
+        by_slug[slug] = doc if slug
+        Array(doc.data['topics']).each do |topic_name|
+          by_topic[topic_name] << doc
+        end
+      end
+
+      by_topic.each_value do |list|
+        list.sort_by! { |doc| [-doc_sort_ts(doc), doc.url.to_s] }
+      end
+      sorted_all = docs.sort_by { |doc| [-doc_sort_ts(doc), doc.url.to_s] }
+
+      docs.each do |doc|
+        slug = doc_slug(doc)
+        topics = Array(doc.data['topics'])
+        primary_topic = topics.first
+        primary_cfg = primary_topic ? topic_configs[primary_topic] : nil
+        doc.data['primary_topic_name'] = primary_topic if primary_topic
+        doc.data['primary_topic_slug'] = primary_cfg['slug'] if primary_cfg
+
+        # Sidebar: 5 featured/recent tutorials in primary topic (excluding self)
+        sidebar_pool = primary_topic ? by_topic[primary_topic] : sorted_all
+        sidebar_docs = []
+        sidebar_seen = { slug => true }
+        sidebar_pool.each do |cand|
+          cslug = doc_slug(cand)
+          next if !cslug || sidebar_seen[cslug]
+
+          sidebar_seen[cslug] = true
+          sidebar_docs << cand
+          break if sidebar_docs.length >= 5
+        end
+        if sidebar_docs.length < 5
+          sorted_all.each do |cand|
+            cslug = doc_slug(cand)
+            next if !cslug || sidebar_seen[cslug]
+
+            sidebar_seen[cslug] = true
+            sidebar_docs << cand
+            break if sidebar_docs.length >= 5
+          end
+        end
+        doc.data['sidebar_topic_tutorials'] = sidebar_docs.map { |d| tutorial_link_summary(d) }
+
+        # End-of-article related tutorials: preserve curated frontmatter entries first,
+        # then expand to 8 using shared topics + tag/keyword overlap + recency.
+        related_docs = []
+        related_seen = { slug => true }
+        Array(doc.data['related_tutorials']).each do |rel_slug|
+          cand = by_slug[rel_slug.to_s]
+          next unless cand
+          cslug = doc_slug(cand)
+          next if !cslug || related_seen[cslug]
+
+          related_seen[cslug] = true
+          related_docs << cand
+          break if related_docs.length >= 8
+        end
+
+        if related_docs.length < 8
+          doc_tags = normalized_tokens(doc.data['tags'])
+          doc_topics = topics
+          candidates = topics.flat_map { |t| by_topic[t] }.uniq
+          candidates = sorted_all if candidates.length < 16
+
+          scored = []
+          candidates.each do |cand|
+            cslug = doc_slug(cand)
+            next if !cslug || related_seen[cslug]
+
+            cand_topics = Array(cand.data['topics'])
+            shared_topics = (doc_topics & cand_topics).length
+            primary_match = (primary_topic && cand_topics.include?(primary_topic)) ? 1 : 0
+            cand_tags = normalized_tokens(cand.data['tags'])
+            shared_tags = doc_tags.empty? || cand_tags.empty? ? 0 : (doc_tags & cand_tags).length
+            # Light de-dup penalty against sidebar picks so bottom 8 adds fresh internal links
+            sidebar_penalty = sidebar_seen[cslug] ? -1 : 0
+            score = shared_tags * 6 + primary_match * 4 + shared_topics * 3 + sidebar_penalty
+            scored << [score, doc_sort_ts(cand), cand]
+          end
+
+          scored.sort_by! { |score, ts, cand| [-score, -ts, cand.url.to_s] }
+          scored.each do |_score, _ts, cand|
+            cslug = doc_slug(cand)
+            next if related_seen[cslug]
+
+            related_seen[cslug] = true
+            related_docs << cand
+            break if related_docs.length >= 8
+          end
+        end
+
+        if related_docs.length < 8
+          sorted_all.each do |cand|
+            cslug = doc_slug(cand)
+            next if !cslug || related_seen[cslug]
+
+            related_seen[cslug] = true
+            related_docs << cand
+            break if related_docs.length >= 8
+          end
+        end
+
+        doc.data['resolved_related_tutorials'] = related_docs.map { |d| tutorial_link_summary(d) }
+      end
+    end
+
+    def doc_slug(doc)
+      return doc.basename_without_ext if doc.respond_to?(:basename_without_ext) && doc.basename_without_ext
+      return doc.data['slug'] if doc.data['slug']
+
+      path = doc.respond_to?(:path) ? doc.path.to_s : ''
+      return File.basename(path, '.md') unless path.empty?
+
+      nil
+    end
+
+    def doc_sort_ts(doc)
+      val = doc.data['published_at'] || doc.data['seo_published'] || doc.data['paper_published'] || doc.data['date']
+      return val.to_time.to_f if val.respond_to?(:to_time)
+      return 0.0 if val.nil? || val.to_s.strip.empty?
+
+      Time.parse(val.to_s).to_f
+    rescue ArgumentError
+      0.0
+    end
+
+    def normalized_tokens(tags)
+      Array(tags).map { |t| t.to_s.downcase.strip }.reject(&:empty?)
+    end
+
+    def tutorial_link_summary(doc)
+      raw_title = (doc.data['display_title'] || doc.data['seo_title'] || doc.data['title']).to_s
+      clean_title = raw_title.gsub('$', '').gsub(/<[^>]+>/, '').strip
+      {
+        'slug' => doc_slug(doc),
+        'url' => doc.url,
+        'title' => clean_title,
+        'topics' => Array(doc.data['topics'])
+      }
     end
   end
 
@@ -76,6 +232,54 @@ module Jekyll
       anchor = fragment.at_css('p.paper-original-title') || fragment.at_css('h1')
       anchor&.add_next_sibling(Nokogiri::HTML::DocumentFragment.parse(information.to_s))
       fragment.to_html
+    end
+
+    def ensure_heading_anchors(html)
+      fragment = Nokogiri::HTML::DocumentFragment.parse(html.to_s)
+      used_ids = {}
+      fragment.css('[id]').each do |node|
+        id_val = node['id'].to_s.strip
+        used_ids[id_val] = true unless id_val.empty?
+      end
+
+      index = 0
+      fragment.css('h2, h3').each do |heading|
+        existing = heading['id'].to_s.strip
+        next unless existing.empty?
+
+        index += 1
+        base = heading.text.strip.downcase
+                      .gsub(/[^\p{Han}\p{Alnum}\s-]/, '')
+                      .gsub(/\s+/, '-')
+                      .gsub(/\A-+|-+\z/, '')
+        base = "sec-#{index}" if base.empty?
+        candidate = base
+        suffix = 2
+        while used_ids[candidate]
+          candidate = "#{base}-#{suffix}"
+          suffix += 1
+        end
+        heading['id'] = candidate
+        used_ids[candidate] = true
+      end
+      fragment.to_html
+    end
+
+    def extract_tutorial_toc(html)
+      fragment = Nokogiri::HTML::DocumentFragment.parse(html.to_s)
+      items = []
+      fragment.css('h2, h3').each do |heading|
+        id_val = heading['id'].to_s.strip
+        text = heading.text.gsub(/\s+/, ' ').strip
+        next if id_val.empty? || text.empty?
+
+        items << {
+          'id' => id_val,
+          'text' => text,
+          'level' => heading.name.downcase == 'h3' ? 3 : 2
+        }
+      end
+      items
     end
 
     def with_promo_tldr(html, promo_html)

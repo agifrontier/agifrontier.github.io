@@ -1,0 +1,30 @@
+{%- assign bc_topic_name = page.primary_topic_name -%}
+{%- assign bc_topic_slug = page.primary_topic_slug -%}
+{%- if bc_topic_name == nil and page.topics and page.topics.size > 0 -%}
+  {%- assign bc_topic_name = page.topics[0] -%}
+  {%- assign bc_topic_cfg = site.tutorial_topics | where: 'name', bc_topic_name | first -%}
+  {%- if bc_topic_cfg -%}{%- assign bc_topic_slug = bc_topic_cfg.slug -%}{%- endif -%}
+{%- endif -%}
+{%- assign bc_full_title = page.display_title | default: page.seo_title | default: page.title | replace: '$', '' | strip_html | strip -%}
+{%- assign bc_short_title = bc_full_title | truncate: 34 -%}
+<nav class="tutorial-breadcrumb" aria-label="面包屑导航">
+  <ol class="tutorial-breadcrumb__list">
+    <li class="tutorial-breadcrumb__item">
+      <a href="{{ '/' | relative_url }}">首页</a>
+    </li>
+    <li class="tutorial-breadcrumb__sep" aria-hidden="true">›</li>
+    <li class="tutorial-breadcrumb__item">
+      <a href="{{ '/topics/' | relative_url }}">AI 主题导航</a>
+    </li>
+    {%- if bc_topic_name and bc_topic_slug -%}
+      <li class="tutorial-breadcrumb__sep" aria-hidden="true">›</li>
+      <li class="tutorial-breadcrumb__item">
+        <a href="{{ '/topics/' | append: bc_topic_slug | append: '/' | relative_url }}">{{ bc_topic_name | escape }}</a>
+      </li>
+    {%- endif -%}
+    <li class="tutorial-breadcrumb__sep" aria-hidden="true">›</li>
+    <li class="tutorial-breadcrumb__item tutorial-breadcrumb__current" aria-current="page" title="{{ bc_full_title | escape }}">
+      <span>{{ bc_short_title | escape }}</span>
+    </li>
+  </ol>
+</nav>

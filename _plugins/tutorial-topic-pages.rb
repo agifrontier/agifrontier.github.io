@@ -25,7 +25,8 @@ module Jekyll
         'topic_total_pages' => total_pages,
         'topic_first_position' => first_position,
         'schema_type' => 'CollectionPage',
-        'sitemap' => true
+        'sitemap' => page_number == 1,
+        'robots' => (page_number > 1 ? 'noindex, follow' : nil)
       }
     end
   end

@@ -1,0 +1,64 @@
+{%- assign toc_items = include.toc_items -%}
+{%- assign primary_topic_name = page.primary_topic_name -%}
+{%- assign primary_topic_slug = page.primary_topic_slug -%}
+{%- if primary_topic_name == nil and page.topics and page.topics.size > 0 -%}
+  {%- assign primary_topic_name = page.topics[0] -%}
+  {%- assign primary_topic_cfg = site.tutorial_topics | where: 'name', primary_topic_name | first -%}
+  {%- if primary_topic_cfg -%}{%- assign primary_topic_slug = primary_topic_cfg.slug -%}{%- endif -%}
+{%- endif -%}
+{%- assign sidebar_picks = page.sidebar_topic_tutorials -%}
+
+<aside class="tutorial-sidebar" aria-label="文章目录与同主题阅读">
+  <div class="tutorial-sidebar__inner">
+    {%- if toc_items and toc_items.size > 0 -%}
+      <nav class="tutorial-sidebar__box tutorial-toc" aria-label="本文目录" data-tutorial-toc>
+        <div class="tutorial-sidebar__header">
+          <span class="tutorial-sidebar__heading">本文目录</span>
+          <span class="tutorial-sidebar__count">{{ toc_items.size }} 节</span>
+        </div>
+        <ol class="tutorial-toc__list">
+          {%- for item in toc_items -%}
+            <li class="tutorial-toc__item tutorial-toc__item--l{{ item.level }}">
+              <a class="tutorial-toc__link" href="#{{ item.id | escape }}" data-toc-target="{{ item.id | escape }}">{{ item.text | escape }}</a>
+            </li>
+          {%- endfor -%}
+        </ol>
+      </nav>
+    {%- endif -%}
+
+    {%- if primary_topic_name and primary_topic_slug -%}
+      <section class="tutorial-sidebar__box tutorial-topic-rail" aria-label="所属主题与同主题精选">
+        <div class="tutorial-sidebar__header">
+          <span class="tutorial-sidebar__heading">所属主题</span>
+          <a class="tutorial-topic-rail__hub" href="{{ '/topics/' | append: primary_topic_slug | append: '/' | relative_url }}">{{ primary_topic_name | escape }} ↗</a>
+        </div>
+        {%- if page.topics and page.topics.size > 1 -%}
+          <div class="tutorial-topic-rail__tags">
+            {%- for t in page.topics -%}
+              {%- assign t_cfg = site.tutorial_topics | where: 'name', t | first -%}
+              {%- if t_cfg -%}
+                <a class="tutorial-topic-rail__tag" href="{{ '/topics/' | append: t_cfg.slug | append: '/' | relative_url }}">{{ t | escape }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        {%- if sidebar_picks and sidebar_picks.size > 0 -%}
+          <p class="tutorial-topic-rail__sub">同主题精选（{{ sidebar_picks.size }} 篇）</p>
+          <ul class="tutorial-topic-rail__list">
+            {%- for item in sidebar_picks -%}
+              <li>
+                <a class="tutorial-topic-rail__link" href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </section>
+    {%- endif -%}
+
+    {%- if site.promo and site.promo.enabled -%}
+      <div class="tutorial-sidebar__promo">
+        {% include promo-sidebar.liquid %}
+      </div>
+    {%- endif -%}
+  </div>
+</aside>
