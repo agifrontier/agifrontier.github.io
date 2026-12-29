@@ -7,6 +7,7 @@ import argparse
 import json
 import datetime as dt
 import re
+import xml.etree.ElementTree as ET
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
@@ -141,6 +142,69 @@ def identity_issues(schema: object) -> list[str]:
             issues.extend(identity_issues(value))
     elif isinstance(schema, str) and any(marker in schema for marker in ("alberteinstein.com", "qc6CJjYAAAAJ", "you@example.com", "example_pdf.pdf")):
         issues.append("template identity remains in JSON-LD")
+    return issues
+
+
+SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+EXPECTED_SITEMAP_LOCS = [
+    "https://agifrontier.github.io/sitemap-pages.xml",
+    "https://agifrontier.github.io/sitemap-tutorials.xml",
+    "https://agifrontier.github.io/sitemap-content.xml",
+]
+W3C_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def robots_txt_issues(content: str) -> list[str]:
+    lines = [line.strip() for line in content.splitlines() if line.strip()]
+    issues: list[str] = []
+    if "User-agent: *" not in lines:
+        issues.append("robots.txt missing 'User-agent: *'")
+    if "Allow: /" not in lines:
+        issues.append("robots.txt missing 'Allow: /'")
+    if "Sitemap: https://agifrontier.github.io/sitemap.xml" not in lines:
+        issues.append("robots.txt missing 'Sitemap: https://agifrontier.github.io/sitemap.xml'")
+    return issues
+
+
+def sitemap_index_issues(content: str) -> list[str]:
+    issues: list[str] = []
+    try:
+        root = ET.fromstring(content.strip())
+    except ET.ParseError as exc:
+        return [f"invalid sitemap.xml XML: {exc}"]
+
+    if root.tag != f"{SITEMAP_NS}sitemapindex":
+        issues.append(f"sitemap.xml root must be sitemapindex, got {root.tag!r}")
+        return issues
+
+    sitemaps = root.findall(f"{SITEMAP_NS}sitemap")
+    if not sitemaps:
+        return ["sitemap.xml contains no <sitemap> entries"]
+
+    found_locs: list[str] = []
+    for entry in sitemaps:
+        loc_el = entry.find(f"{SITEMAP_NS}loc")
+        loc = (loc_el.text or "").strip() if loc_el is not None else ""
+        if not loc:
+            issues.append("sitemap.xml contains entry with missing or empty <loc>")
+            continue
+        found_locs.append(loc)
+
+        lastmod_el = entry.find(f"{SITEMAP_NS}lastmod")
+        lastmod = (lastmod_el.text or "").strip() if lastmod_el is not None else ""
+        if not lastmod:
+            issues.append(f"sitemap entry {loc} missing or empty <lastmod>")
+        elif not W3C_DATE_RE.match(lastmod):
+            issues.append(f"sitemap entry {loc} has non-YYYY-MM-DD <lastmod>: {lastmod!r}")
+        else:
+            try:
+                dt.date.fromisoformat(lastmod)
+            except ValueError:
+                issues.append(f"sitemap entry {loc} has invalid calendar <lastmod>: {lastmod!r}")
+
+    for expected in EXPECTED_SITEMAP_LOCS:
+        if expected not in found_locs:
+            issues.append(f"sitemap.xml missing expected child sitemap: {expected}")
     return issues
 
 
@@ -341,6 +405,20 @@ def main() -> int:
                     add_error(errors, target, f"missing guide backlink: {relative_url}")
                 if article.paper_sources != [source]:
                     add_error(errors, path, f"guide paper source mismatch: {url}")
+
+    robots_path = build_dir / "robots.txt"
+    if not robots_path.is_file():
+        add_error(errors, robots_path, "missing robots.txt")
+    else:
+        for issue in robots_txt_issues(robots_path.read_text(encoding="utf-8")):
+            add_error(errors, robots_path, issue)
+
+    sitemap_index_path = build_dir / "sitemap.xml"
+    if not sitemap_index_path.is_file():
+        add_error(errors, sitemap_index_path, "missing sitemap.xml")
+    else:
+        for issue in sitemap_index_issues(sitemap_index_path.read_text(encoding="utf-8")):
+            add_error(errors, sitemap_index_path, issue)
 
     report = {
         "tutorial_pages": len(tutorial_pages),

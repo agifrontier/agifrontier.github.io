@@ -1,15 +1,72 @@
 ---
 layout: null
 ---
+{%- assign build_lastmod = site.time | date: '%Y-%m-%d' -%}
+{%- assign pages_lastmod = '' -%}
+{%- assign sitemap_pages = site.html_pages | where_exp:'doc','doc.sitemap != false' | where_exp:'doc','doc.url != "/404.html"' -%}
+{%- for item in sitemap_pages -%}
+  {%- unless item.url contains '/page/' -%}
+    {%- unless item.path contains 'backup' or item.path contains 'sitemap' -%}
+      {%- if item.seo_lastmod -%}
+        {%- assign candidate = item.seo_lastmod | date: '%Y-%m-%d' -%}
+        {%- if candidate > pages_lastmod -%}
+          {%- assign pages_lastmod = candidate -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endunless -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- if pages_lastmod == '' -%}
+  {%- assign pages_lastmod = build_lastmod -%}
+{%- endif -%}
+
+{%- assign tutorials_lastmod = '' -%}
+{%- assign tutorial_collection = site.collections | where_exp:'collection','collection.label == "tutorials"' | first -%}
+{%- if tutorial_collection -%}
+  {%- assign tutorial_docs = tutorial_collection.docs | where_exp:'doc','doc.sitemap != false' -%}
+  {%- for doc in tutorial_docs -%}
+    {%- assign raw_lastmod = doc.sitemap_lastmod | default: doc.seo_published | default: doc.date -%}
+    {%- if raw_lastmod -%}
+      {%- assign candidate = raw_lastmod | date: '%Y-%m-%d' -%}
+      {%- if candidate > tutorials_lastmod -%}
+        {%- assign tutorials_lastmod = candidate -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if tutorials_lastmod == '' -%}
+  {%- assign tutorials_lastmod = build_lastmod -%}
+{%- endif -%}
+
+{%- assign content_lastmod = '' -%}
+{%- assign content_collections = site.collections | where_exp:'collection','collection.output != false' | where_exp:'collection','collection.label != "tutorials"' -%}
+{%- for collection in content_collections -%}
+  {%- assign content_docs = collection.docs | where_exp:'doc','doc.sitemap != false' -%}
+  {%- for doc in content_docs -%}
+    {%- assign raw_lastmod = doc.seo_lastmod | default: doc.date -%}
+    {%- if raw_lastmod -%}
+      {%- assign candidate = raw_lastmod | date: '%Y-%m-%d' -%}
+      {%- if candidate > content_lastmod -%}
+        {%- assign content_lastmod = candidate -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- if content_lastmod == '' -%}
+  {%- assign content_lastmod = build_lastmod -%}
+{%- endif -%}
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>{{ '/sitemap-pages.xml' | absolute_url | xml_escape }}</loc>
+    <lastmod>{{ pages_lastmod }}</lastmod>
   </sitemap>
   <sitemap>
     <loc>{{ '/sitemap-tutorials.xml' | absolute_url | xml_escape }}</loc>
+    <lastmod>{{ tutorials_lastmod }}</lastmod>
   </sitemap>
   <sitemap>
     <loc>{{ '/sitemap-content.xml' | absolute_url | xml_escape }}</loc>
+    <lastmod>{{ content_lastmod }}</lastmod>
   </sitemap>
 </sitemapindex>
