@@ -65,6 +65,32 @@ WEAK_ALT_TEXT = {
 ALLOWED_DEVANAGARI_PAGES = {
     "tutorials/rethinking-cross-lingual-gaps-from-a-statistical-viewpoint/index.html"
 }
+SUSPICIOUS_SCRIPT_RANGES = {
+    "Thai": (0x0E00, 0x0E7F),
+    "Cyrillic": (0x0400, 0x04FF),
+    "Hangul": (0xAC00, 0xD7AF),
+    "Devanagari": (0x0900, 0x097F),
+}
+SCRIPT_TOPIC_PATTERNS = {
+    "Devanagari": re.compile(
+        r"(?:(?<![a-z0-9])(?:hindi|devanagari|indic|sanskrit|marathi|nepali|multilingual|cross[- ]?lingual)(?![a-z0-9])"
+        r"|印地语|天城文|梵文|梵语|马拉地语|尼泊尔语|多语种|跨语言)",
+        re.IGNORECASE,
+    ),
+    "Thai": re.compile(
+        r"(?:(?<![a-z0-9])(?:thai|multilingual|cross[- ]?lingual)(?![a-z0-9])|泰语|泰文|多语种|跨语言)",
+        re.IGNORECASE,
+    ),
+    "Cyrillic": re.compile(
+        r"(?:(?<![a-z0-9])(?:russian|cyrillic|ukrainian|slavic|multilingual|cross[- ]?lingual)(?![a-z0-9])|俄语|西里尔|多语种|跨语言)",
+        re.IGNORECASE,
+    ),
+    "Hangul": re.compile(
+        r"(?:(?<![a-z0-9])(?:korean|hangul|multilingual|cross[- ]?lingual)(?![a-z0-9])|韩语|朝鲜语|谚文|多语种|跨语言)",
+        re.IGNORECASE,
+    ),
+}
+MAX_TOPIC_ALLOWED_SCRIPT_CHARS = 240
 
 
 class PageParser(HTMLParser):
@@ -90,11 +116,13 @@ class PageParser(HTMLParser):
         self.table_parts: list[list[str]] = []
         self.table_header_flags: list[bool] = []
         self.math_blocks: list[tuple[str, list[tuple[str, str]]]] = []
+        self.original_title_parts: list[list[str]] = []
         self._current_h1: list[str] | None = None
         self._current_heading: list[str] | None = None
         self._current_pre: list[str] | None = None
         self._current_json_ld: list[str] | None = None
         self._current_table: list[str] | None = None
+        self._current_original_title: list[str] | None = None
         self._current_table_has_header = False
         self._in_topic_article = False
         self._math_block_stack: list[tuple[str, list[tuple[str, str]]]] = []
@@ -148,6 +176,8 @@ class PageParser(HTMLParser):
             self._current_heading = []
         elif tag == "pre":
             self._current_pre = []
+        elif tag == "p" and "paper-original-title" in attributes.get("class", "").split():
+            self._current_original_title = []
         elif tag == "time" and "topic-page__published" in attributes.get("class", "").split():
             self.topic_published_dates.append(attributes.get("datetime", "").strip())
         elif tag == "article" and "topic-page__article" in attributes.get("class", "").split():
@@ -180,6 +210,9 @@ class PageParser(HTMLParser):
         elif tag == "script" and self._current_json_ld is not None:
             self.json_ld_parts.append(self._current_json_ld)
             self._current_json_ld = None
+        elif tag == "p" and self._current_original_title is not None:
+            self.original_title_parts.append(self._current_original_title)
+            self._current_original_title = None
         elif tag == "article" and self._in_topic_article:
             self._in_topic_article = False
         elif tag == "table" and self._current_table is not None:
@@ -213,6 +246,8 @@ class PageParser(HTMLParser):
             self._current_json_ld.append(data)
         if self._current_table is not None:
             self._current_table.append(data)
+        if self._current_original_title is not None:
+            self._current_original_title.append(data)
         if not any(tag in SKIP_TEXT_TAGS for tag in self.stack):
             self.visible_parts.append(data)
             if self._math_block_stack:
@@ -299,6 +334,46 @@ def inline_math_issues_in_block(tag: str, events: list[tuple[str, str]]) -> list
 def likely_kramdown_math_table(parts: list[str], has_header: bool) -> bool:
     """Identify headerless tables formed when Kramdown splits math on bare pipes."""
     return not has_header and "$" in "".join(parts)
+
+
+def unexpected_script_issues(
+    *,
+    relative_path: str,
+    visible_text: str,
+    title: str = "",
+    h1: str = "",
+    original_title: str = "",
+) -> list[str]:
+    """Flag unexpected non-CJK/Latin scripts while permitting legitimate language-paper examples.
+
+    The gate prevents OCR/LLM script-garbling regressions on unrelated pages, while allowing
+    bounded native-script examples when the page topic (slug, title, H1, or original paper title)
+    explicitly concerns that language/script family or multilingual/cross-lingual NLP.
+    """
+    issues: list[str] = []
+    topic_context = " ".join(part for part in (relative_path, title, h1, original_title) if part)
+    for label, (lower, upper) in SUSPICIOUS_SCRIPT_RANGES.items():
+        if label == "Devanagari" and relative_path in ALLOWED_DEVANAGARI_PAGES:
+            continue
+        char_count = 0
+        longest_run = 0
+        current_run = 0
+        for character in visible_text:
+            if lower <= ord(character) <= upper:
+                char_count += 1
+                current_run += 1
+                if current_run > longest_run:
+                    longest_run = current_run
+            else:
+                current_run = 0
+        if char_count == 0:
+            continue
+        topic_pattern = SCRIPT_TOPIC_PATTERNS.get(label)
+        if topic_pattern is not None and topic_pattern.search(topic_context):
+            if char_count <= MAX_TOPIC_ALLOWED_SCRIPT_CHARS:
+                continue
+        issues.append(f"{relative_path}: unexpected {label} text")
+    return issues
 
 
 def is_user_page(relative_path: str) -> bool:
@@ -407,16 +482,17 @@ def main() -> int:
         if "```" in visible_text:
             issues.append(f"{relative_path}: raw Markdown fence is visible")
 
-        suspicious_ranges = {
-            "Thai": (0x0E00, 0x0E7F),
-            "Cyrillic": (0x0400, 0x04FF),
-            "Hangul": (0xAC00, 0xD7AF),
-        }
-        if relative_path not in ALLOWED_DEVANAGARI_PAGES:
-            suspicious_ranges["Devanagari"] = (0x0900, 0x097F)
-        for label, (lower, upper) in suspicious_ranges.items():
-            if any(lower <= ord(character) <= upper for character in visible_text):
-                issues.append(f"{relative_path}: unexpected {label} text")
+        h1_text = h1_values[0] if h1_values else ""
+        original_title = " ".join(clean_text(parts) for parts in page.original_title_parts if parts)
+        issues.extend(
+            unexpected_script_issues(
+                relative_path=relative_path,
+                visible_text=visible_text,
+                title=title,
+                h1=h1_text,
+                original_title=original_title,
+            )
+        )
 
         for image in page.images:
             source = image.get("src", "")
